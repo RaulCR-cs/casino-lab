@@ -1,5 +1,9 @@
 # Probability casino lab
 
+![Banner](assets/banner.png)
+
+Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
+
 Each experiment works out the answer in theory first, then simulates it to check.
 
 ```
