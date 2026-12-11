@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 314" width="400" height="314" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<rect width="400" height="314" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Blackjack: average return per hand</text>
+<text x="16" y="43" font-size="11.5" fill="#666666">3 million hands per strategy with an infinite deck.</text>
+<text x="16" y="59" font-size="11.5" fill="#666666">The dealer stands on 17 and blackjack pays 3:2.</text>
+<line x1="66.86" x2="66.86" y1="78" y2="256" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="168.57" x2="168.57" y1="78" y2="256" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="270.29" x2="270.29" y1="78" y2="256" stroke="#e7e7e7" stroke-width="1"/>
+<text x="66.86" y="272" font-size="11" text-anchor="middle" fill="#666666">−6%</text>
+<text x="168.57" y="272" font-size="11" text-anchor="middle" fill="#666666">−4%</text>
+<text x="270.29" y="272" font-size="11" text-anchor="middle" fill="#666666">−2%</text>
+<text x="372.00" y="272" font-size="11" text-anchor="middle" fill="#666666">0</text>
+<text x="16" y="292" font-size="11" fill="#666666">Share of the first bet won or lost on each hand.</text>
+<text x="16" y="307" font-size="11" fill="#666666">Below zero means the player loses. Thin lines show the 95% range.</text>
+<text x="16" y="86" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">Full basic strategy with late surrender</text>
+<path d="M372,92 H355.91 A4,4 0 0 0 351.91,96 V106 A4,4 0 0 0 355.91,110 H372 Z" fill="#257de0"/>
+<line x1="345.34" x2="358.49" y1="101.0" y2="101.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="345.34" x2="345.34" y1="97.0" y2="105.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="358.49" x2="358.49" y1="97.0" y2="105.0" stroke="#191919" stroke-width="1.5"/>
+<text x="339.34" y="105.0" font-size="12" font-weight="600" text-anchor="end" fill="#191919">−0.39%</text>
+<text x="16" y="130" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">Full basic strategy</text>
+<path d="M372,136 H350.08 A4,4 0 0 0 346.08,140 V150 A4,4 0 0 0 350.08,154 H372 Z" fill="#257de0"/>
+<line x1="339.42" x2="352.73" y1="145.0" y2="145.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="339.42" x2="339.42" y1="141.0" y2="149.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="352.73" x2="352.73" y1="141.0" y2="149.0" stroke="#191919" stroke-width="1.5"/>
+<text x="333.42" y="149.0" font-size="12" font-weight="600" text-anchor="end" fill="#191919">−0.51%</text>
+<text x="16" y="174" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">Simplified (no splits or soft doubles)</text>
+<path d="M372,180 H310.39 A4,4 0 0 0 306.39,184 V194 A4,4 0 0 0 310.39,198 H372 Z" fill="#257de0"/>
+<line x1="300.21" x2="312.56" y1="189.0" y2="189.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="300.21" x2="300.21" y1="185.0" y2="193.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="312.56" x2="312.56" y1="185.0" y2="193.0" stroke="#191919" stroke-width="1.5"/>
+<text x="294.21" y="193.0" font-size="12" font-weight="600" text-anchor="end" fill="#191919">−1.29%</text>
+<text x="16" y="218" font-size="12" fill="#191919" stroke="#ffffff" stroke-width="4" paint-order="stroke">Copy the dealer (hit below 17)</text>
+<path d="M372,224 H89.62 A4,4 0 0 0 85.62,228 V238 A4,4 0 0 0 89.62,242 H372 Z" fill="#257de0"/>
+<line x1="79.99" x2="91.24" y1="233.0" y2="233.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="79.99" x2="79.99" y1="229.0" y2="237.0" stroke="#191919" stroke-width="1.5"/>
+<line x1="91.24" x2="91.24" y1="229.0" y2="237.0" stroke="#191919" stroke-width="1.5"/>
+<text x="73.99" y="237.0" font-size="12" font-weight="600" text-anchor="end" fill="#191919">−5.63%</text>
+<line x1="372" x2="372" y1="78" y2="256" stroke="#c2c2c2" stroke-width="1"/>
+</svg>
