@@ -12,10 +12,10 @@ python roulette.py   # martingale on red: theory vs simulation, saves out/roulet
 
 ![Blackjack: 3 million hands per strategy](img/blackjack.png)
 
-Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11x faster.
+Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11x faster. The Wizard of Odds house edge calculator gives 0.43% for the same rules with 8 decks, which is inside my margin of error.
 
 Full results are in THEORY.md.
 
 ## Next steps
 - [x] Add splits to blackjack and a new game (roulette martingale), both done Dec 11
-- [ ] Check the -0.51% blackjack figure against a published house edge calculator
+- [x] Check the -0.51% blackjack figure against a published house edge calculator (Wizard of Odds, see THEORY.md)
