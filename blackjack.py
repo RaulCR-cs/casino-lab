@@ -202,6 +202,13 @@ if __name__ == "__main__":
         names.append(name); means.append(m * 100); errs.append(e * 100)
         print(f"{name:26s} average return per hand {m * 100:+.2f}% (+/- {e * 100:.2f}%)")
 
+    # results for chart_blackjack.py, which draws img/blackjack.png
+    import json, pathlib
+    pathlib.Path("out").mkdir(exist_ok=True)
+    pathlib.Path("out/blackjack.json").write_text(json.dumps(
+        {"hands": N, "results": [{"name": n, "mean": m, "ci95": e} for n, m, e in zip(names, means, errs)]}, indent=1))
+    print("saved out/blackjack.json")
+
     fig, ax = plt.subplots(figsize=(8, 4.5))
     y = np.arange(len(names))[::-1]
     ax.barh(y, means, xerr=errs, color=["#2a7f62", "#4aa383", "#9bb8ad", "#c0504d"], capsize=4)
