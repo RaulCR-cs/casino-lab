@@ -1,12 +1,10 @@
 # Theory vs simulation (run on Dec 10, 2026)
 
-Rewrite each of these in your own words before posting. That's the interview practice.
-
 ## 1. Re-roll a die once
 - If you keep the first roll when it's 4 or more: half the time you keep a 4, 5 or 6 (average 5), half the time you re-roll (average 3.5).
 - Expected value = 0.5 x 5 + 0.5 x 3.5 = **4.25**.
 - Simulation (1 million games): keep-if-4+ gave **4.2524**. Every other threshold was worse.
-- Interview follow-up: what if you get two re-rolls? (Work backwards from the last roll.)
+- Follow-up: what if you get two re-rolls? (Work backwards from the last roll.)
 
 ## 2. Kelly betting
 - Win 55% of the time, even-money payout. Kelly fraction = p - (1 - p) = 2p - 1 = **10%** of your bankroll.
@@ -32,7 +30,7 @@ Rewrite each of these in your own words before posting. That's the interview pra
 - Copying the dealer loses about 11x faster than full basic strategy.
 - Why copying the dealer is bad: you bust first, and a bust loses even if the dealer busts later.
 - Correction to Dec 10: the old code let a 3-card 21 tie with a dealer blackjack (it should lose). That bug was worth about +0.5%, which is why the old run showed -0.75% for the simplified strategy. Rerunning the old code with 2 million hands gave -0.88% and -0.76%; the fixed code gives -1.29%.
-- Check against a published number: [look up the house edge for these rules in the Wizard of Odds house edge calculator and compare with -0.51%]. I didn't find an infinite-deck figure online tonight.
+- Not yet checked against a published number. The Wizard of Odds house edge calculator is the place to compare it with -0.51%, but I haven't found an infinite-deck figure for these rules.
 
 ## 4. Roulette martingale
 - Bet 1 on red, double after each loss, back to 1 after a win. European wheel: red wins 18/37.
@@ -46,6 +44,6 @@ Rewrite each of these in your own words before posting. That's the interview pra
   - average profit: **-29.85 units** (± 1.54)
   - profit / total bet: **-2.81%**
   - every losing session lost between 924 and 1,023 units.
-- Interview follow-up: why can't any betting system beat a game where every bet has negative EV? (Each bet loses 2.7% on average, so the total loses 2.7% of everything you bet, however you size them.)
+- Follow-up: why can't any betting system beat a game where every bet has negative EV? (Each bet loses 2.7% on average, so the total loses 2.7% of everything you bet, however you size them.)
 
-Charts: `out/kelly.png`, `out/blackjack.png`, `out/roulette.png`. Post idea (week 7): "Copying the dealer at blackjack loses about 11x faster than basic strategy." Or: "A martingale wins 88% of nights and still loses 2.7% of every dollar bet."
+Charts: `out/kelly.png`, `out/blackjack.png`, `out/roulette.png`.

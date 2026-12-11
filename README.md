@@ -1,6 +1,6 @@
 # Probability casino lab
 
-Each experiment: work out the answer in theory first, then simulate it to check.
+Each experiment works out the answer in theory first, then simulates it to check.
 
 ```
 pip install -r requirements.txt
@@ -14,9 +14,8 @@ python roulette.py   # martingale on red: theory vs simulation, saves out/roulet
 
 Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11x faster.
 
-Full results: THEORY.md
+Full results are in THEORY.md.
 
 ## Next steps
-- [ ] Write the theory for each one in your own words (this is interview prep)
-- [x] Add splits to blackjack, or a new game (craps, roulette martingale): did both on Dec 11
-- [ ] Week 7 post: one result + one chart
+- [x] Add splits to blackjack and a new game (roulette martingale), both done Dec 11
+- [ ] Check the -0.51% blackjack figure against a published house edge calculator
