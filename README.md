@@ -2,7 +2,7 @@
 
 ![Banner](assets/banner.png)
 
-Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
+Side note: I made the banner above and the three posters further down in Blender, from this project's own numbers. No AI images.
 
 Each experiment works out the answer in theory first, then simulates it to check.
 
@@ -32,8 +32,6 @@ Full results are in THEORY.md.
 
 ![Re-roll a die](assets/dice.png)
 
-Side note: I made these posters in Blender, from the numbers in THEORY.md. No AI images.
-
-## Next steps
-- [x] Add splits to blackjack and a new game (roulette martingale), both done Dec 11
-- [x] Check the -0.51% blackjack figure against a published house edge calculator (Wizard of Odds, see THEORY.md)
+## Done on Dec 11
+- [x] Added splits to blackjack and a new game (roulette martingale)
+- [x] Checked the -0.51% blackjack figure against a published house edge calculator (Wizard of Odds, see THEORY.md)
