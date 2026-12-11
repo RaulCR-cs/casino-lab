@@ -30,7 +30,7 @@
 - Copying the dealer loses about 11x faster than full basic strategy.
 - Why copying the dealer is bad: you bust first, and a bust loses even if the dealer busts later.
 - Correction to Dec 10: the old code let a 3-card 21 tie with a dealer blackjack (it should lose). That bug was worth about +0.5%, which is why the old run showed -0.75% for the simplified strategy. Rerunning the old code with 2 million hands gave -0.88% and -0.76%; the fixed code gives -1.29%.
-- Not yet checked against a published number. The Wizard of Odds house edge calculator is the place to compare it with -0.51%, but I haven't found an infinite-deck figure for these rules.
+- Checked against the Wizard of Odds house edge calculator on Dec 11, 2026, with the same rules. It has no infinite-deck option, so I used 8 decks, its closest setting. For basic strategy with a continuous shuffler it gives a house edge of 0.433% without surrender and 0.357% with late surrender. My -0.51% and -0.39% are both within their ± 0.13% margins of those figures. An infinite deck should come out slightly worse for the player than 8 decks, which fits.
 
 ## 4. Roulette martingale
 - Bet 1 on red, double after each loss, back to 1 after a win. European wheel: red wins 18/37.
