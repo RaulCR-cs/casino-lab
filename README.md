@@ -24,6 +24,16 @@ Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with 
 
 Full results are in THEORY.md.
 
+## Posters
+
+![Kelly betting](assets/kelly.png)
+
+![Roulette martingale](assets/roulette.png)
+
+![Re-roll a die](assets/dice.png)
+
+Side note: I made these posters in Blender, from the numbers in THEORY.md. No AI images.
+
 ## Next steps
 - [x] Add splits to blackjack and a new game (roulette martingale), both done Dec 11
 - [x] Check the -0.51% blackjack figure against a published house edge calculator (Wizard of Odds, see THEORY.md)
