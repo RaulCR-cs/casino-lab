@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 394" width="400" height="394" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<rect width="400" height="394" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Blackjack: player edge by Hi-Lo true count</text>
+<text x="16" y="43" font-size="11.5" fill="#666666">40 million rounds from a 6-deck shoe, full basic strategy.</text>
+<text x="16" y="59" font-size="11.5" fill="#666666">Each +1 of true count adds about 0.54% for the player.</text>
+<line x1="44" x2="388" y1="278.67" y2="278.67" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="44" x2="388" y1="232.00" y2="232.00" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="44" x2="388" y1="138.67" y2="138.67" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="44" x2="388" y1="92.00" y2="92.00" stroke="#e7e7e7" stroke-width="1"/>
+<text x="38" y="282.67" font-size="11" text-anchor="end" fill="#666666">−4%</text>
+<text x="38" y="236.00" font-size="11" text-anchor="end" fill="#666666">−2%</text>
+<text x="38" y="189.33" font-size="11" text-anchor="end" fill="#666666">0</text>
+<text x="38" y="142.67" font-size="11" text-anchor="end" fill="#666666">+2%</text>
+<text x="38" y="96.00" font-size="11" text-anchor="end" fill="#666666">+4%</text>
+<path d="M50.33,185.33 V269.68 A4,4 0 0 0 54.33,273.68 H62.33 A4,4 0 0 0 66.33,269.68 V185.33 Z" fill="#257de0"><title>true count -5: −3.79% (± 0.17%), 4.8% of rounds</title></path>
+<line x1="58.33" x2="58.33" y1="277.55" y2="269.82" stroke="#191919" stroke-width="1.5"/>
+<line x1="55.33" x2="61.33" y1="277.55" y2="277.55" stroke="#191919" stroke-width="1.5"/>
+<line x1="55.33" x2="61.33" y1="269.82" y2="269.82" stroke="#191919" stroke-width="1.5"/>
+<text x="58.33" y="318" font-size="11" text-anchor="middle" fill="#191919">≤−5</text>
+<text x="58.33" y="333" font-size="9.5" text-anchor="middle" fill="#666666">5%</text>
+<path d="M79.00,185.33 V234.84 A4,4 0 0 0 83.00,238.84 H91.00 A4,4 0 0 0 95.00,234.84 V185.33 Z" fill="#257de0"><title>true count -4: −2.29% (± 0.18%), 3.9% of rounds</title></path>
+<line x1="87.00" x2="87.00" y1="243.09" y2="234.60" stroke="#191919" stroke-width="1.5"/>
+<line x1="84.00" x2="90.00" y1="243.09" y2="243.09" stroke="#191919" stroke-width="1.5"/>
+<line x1="84.00" x2="90.00" y1="234.60" y2="234.60" stroke="#191919" stroke-width="1.5"/>
+<text x="87.00" y="318" font-size="11" text-anchor="middle" fill="#191919">−4</text>
+<text x="87.00" y="333" font-size="9.5" text-anchor="middle" fill="#666666">4%</text>
+<path d="M107.67,185.33 V220.76 A4,4 0 0 0 111.67,224.76 H119.67 A4,4 0 0 0 123.67,220.76 V185.33 Z" fill="#257de0"><title>true count -3: −1.69% (± 0.14%), 6.7% of rounds</title></path>
+<line x1="115.67" x2="115.67" y1="227.97" y2="221.55" stroke="#191919" stroke-width="1.5"/>
+<line x1="112.67" x2="118.67" y1="227.97" y2="227.97" stroke="#191919" stroke-width="1.5"/>
+<line x1="112.67" x2="118.67" y1="221.55" y2="221.55" stroke="#191919" stroke-width="1.5"/>
+<text x="115.67" y="318" font-size="11" text-anchor="middle" fill="#191919">−3</text>
+<text x="115.67" y="333" font-size="9.5" text-anchor="middle" fill="#666666">7%</text>
+<path d="M136.33,185.33 V206.03 A4,4 0 0 0 140.33,210.03 H148.33 A4,4 0 0 0 152.33,206.03 V185.33 Z" fill="#257de0"><title>true count -2: −1.06% (± 0.10%), 12.4% of rounds</title></path>
+<line x1="144.33" x2="144.33" y1="212.38" y2="207.67" stroke="#191919" stroke-width="1.5"/>
+<line x1="141.33" x2="147.33" y1="212.38" y2="212.38" stroke="#191919" stroke-width="1.5"/>
+<line x1="141.33" x2="147.33" y1="207.67" y2="207.67" stroke="#191919" stroke-width="1.5"/>
+<text x="144.33" y="318" font-size="11" text-anchor="middle" fill="#191919">−2</text>
+<text x="144.33" y="333" font-size="9.5" text-anchor="middle" fill="#666666">12%</text>
+<path d="M165.00,185.33 V197.97 A4,4 0 0 0 169.00,201.97 H177.00 A4,4 0 0 0 181.00,197.97 V185.33 Z" fill="#257de0"><title>true count -1: −0.71% (± 0.08%), 18.9% of rounds</title></path>
+<line x1="173.00" x2="173.00" y1="203.87" y2="200.07" stroke="#191919" stroke-width="1.5"/>
+<line x1="170.00" x2="176.00" y1="203.87" y2="203.87" stroke="#191919" stroke-width="1.5"/>
+<line x1="170.00" x2="176.00" y1="200.07" y2="200.07" stroke="#191919" stroke-width="1.5"/>
+<text x="173.00" y="318" font-size="11" text-anchor="middle" fill="#191919">−1</text>
+<text x="173.00" y="333" font-size="9.5" text-anchor="middle" fill="#666666">19%</text>
+<path d="M193.67,185.33 V186.43 A1.0967084923710217,1.0967084923710217 0 0 0 194.76,187.53 H208.57 A1.0967084923710217,1.0967084923710217 0 0 0 209.67,186.43 V185.33 Z" fill="#257de0"><title>true count +0: −0.09% (± 0.07%), 26.6% of rounds</title></path>
+<line x1="201.67" x2="201.67" y1="189.12" y2="185.93" stroke="#191919" stroke-width="1.5"/>
+<line x1="198.67" x2="204.67" y1="189.12" y2="189.12" stroke="#191919" stroke-width="1.5"/>
+<line x1="198.67" x2="204.67" y1="185.93" y2="185.93" stroke="#191919" stroke-width="1.5"/>
+<text x="201.67" y="318" font-size="11" text-anchor="middle" fill="#191919">0</text>
+<text x="201.67" y="333" font-size="9.5" text-anchor="middle" fill="#666666">27%</text>
+<path d="M222.33,185.33 V176.64 A4,4 0 0 1 226.33,172.64 H234.33 A4,4 0 0 1 238.33,176.64 V185.33 Z" fill="#257de0"><title>true count +1: +0.54% (± 0.10%), 11.8% of rounds</title></path>
+<line x1="230.33" x2="230.33" y1="175.02" y2="170.25" stroke="#191919" stroke-width="1.5"/>
+<line x1="227.33" x2="233.33" y1="175.02" y2="175.02" stroke="#191919" stroke-width="1.5"/>
+<line x1="227.33" x2="233.33" y1="170.25" y2="170.25" stroke="#191919" stroke-width="1.5"/>
+<text x="230.33" y="318" font-size="11" text-anchor="middle" fill="#191919">+1</text>
+<text x="230.33" y="333" font-size="9.5" text-anchor="middle" fill="#666666">12%</text>
+<path d="M251.00,185.33 V167.01 A4,4 0 0 1 255.00,163.01 H263.00 A4,4 0 0 1 267.00,167.01 V185.33 Z" fill="#257de0"><title>true count +2: +0.96% (± 0.14%), 6.5% of rounds</title></path>
+<line x1="259.00" x2="259.00" y1="166.21" y2="159.81" stroke="#191919" stroke-width="1.5"/>
+<line x1="256.00" x2="262.00" y1="166.21" y2="166.21" stroke="#191919" stroke-width="1.5"/>
+<line x1="256.00" x2="262.00" y1="159.81" y2="159.81" stroke="#191919" stroke-width="1.5"/>
+<text x="259.00" y="318" font-size="11" text-anchor="middle" fill="#191919">+2</text>
+<text x="259.00" y="333" font-size="9.5" text-anchor="middle" fill="#666666">6%</text>
+<path d="M279.67,185.33 V154.22 A4,4 0 0 1 283.67,150.22 H291.67 A4,4 0 0 1 295.67,154.22 V185.33 Z" fill="#257de0"><title>true count +3: +1.50% (± 0.18%), 3.7% of rounds</title></path>
+<line x1="287.67" x2="287.67" y1="154.45" y2="146.00" stroke="#191919" stroke-width="1.5"/>
+<line x1="284.67" x2="290.67" y1="154.45" y2="154.45" stroke="#191919" stroke-width="1.5"/>
+<line x1="284.67" x2="290.67" y1="146.00" y2="146.00" stroke="#191919" stroke-width="1.5"/>
+<text x="287.67" y="318" font-size="11" text-anchor="middle" fill="#191919">+3</text>
+<text x="287.67" y="333" font-size="9.5" text-anchor="middle" fill="#666666">4%</text>
+<path d="M308.33,185.33 V140.59 A4,4 0 0 1 312.33,136.59 H320.33 A4,4 0 0 1 324.33,140.59 V185.33 Z" fill="#257de0"><title>true count +4: +2.09% (± 0.24%), 2.1% of rounds</title></path>
+<line x1="316.33" x2="316.33" y1="142.17" y2="131.02" stroke="#191919" stroke-width="1.5"/>
+<line x1="313.33" x2="319.33" y1="142.17" y2="142.17" stroke="#191919" stroke-width="1.5"/>
+<line x1="313.33" x2="319.33" y1="131.02" y2="131.02" stroke="#191919" stroke-width="1.5"/>
+<text x="316.33" y="318" font-size="11" text-anchor="middle" fill="#191919">+4</text>
+<text x="316.33" y="333" font-size="9.5" text-anchor="middle" fill="#666666">2%</text>
+<path d="M337.00,185.33 V131.06 A4,4 0 0 1 341.00,127.06 H349.00 A4,4 0 0 1 353.00,131.06 V185.33 Z" fill="#257de0"><title>true count +5: +2.50% (± 0.32%), 1.2% of rounds</title></path>
+<line x1="345.00" x2="345.00" y1="134.43" y2="119.69" stroke="#191919" stroke-width="1.5"/>
+<line x1="342.00" x2="348.00" y1="134.43" y2="134.43" stroke="#191919" stroke-width="1.5"/>
+<line x1="342.00" x2="348.00" y1="119.69" y2="119.69" stroke="#191919" stroke-width="1.5"/>
+<text x="345.00" y="318" font-size="11" text-anchor="middle" fill="#191919">+5</text>
+<text x="345.00" y="333" font-size="9.5" text-anchor="middle" fill="#666666">1%</text>
+<path d="M365.67,185.33 V114.22 A4,4 0 0 1 369.67,110.22 H377.67 A4,4 0 0 1 381.67,114.22 V185.33 Z" fill="#257de0"><title>true count +6: +3.22% (± 0.29%), 1.4% of rounds</title></path>
+<line x1="373.67" x2="373.67" y1="116.99" y2="103.44" stroke="#191919" stroke-width="1.5"/>
+<line x1="370.67" x2="376.67" y1="116.99" y2="116.99" stroke="#191919" stroke-width="1.5"/>
+<line x1="370.67" x2="376.67" y1="103.44" y2="103.44" stroke="#191919" stroke-width="1.5"/>
+<text x="373.67" y="318" font-size="11" text-anchor="middle" fill="#191919">≥+6</text>
+<text x="373.67" y="333" font-size="9.5" text-anchor="middle" fill="#666666">1%</text>
+<text x="58.33" y="291.55" font-size="11.5" font-weight="600" text-anchor="middle" fill="#191919">−3.8%</text>
+<text x="373.67" y="97.44" font-size="11.5" font-weight="600" text-anchor="middle" fill="#191919">+3.2%</text>
+<line x1="44" x2="388" y1="185.33" y2="185.33" stroke="#c2c2c2" stroke-width="1"/>
+<text x="38" y="318" font-size="10" text-anchor="end" fill="#666666">count</text>
+<text x="38" y="333" font-size="9.5" text-anchor="end" fill="#666666">rounds</text>
+<text x="16" y="358" font-size="11" fill="#666666">Average return per hand at each true count, and how often that</text>
+<text x="16" y="373" font-size="11" fill="#666666">count comes up. Thin lines show the 95% range.</text>
+</svg>

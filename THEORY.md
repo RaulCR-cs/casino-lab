@@ -46,4 +46,41 @@
   - every losing session lost between 924 and 1,023 units.
 - Follow-up: why can't any betting system beat a game where every bet has negative EV? (Each bet loses 2.7% on average, so the total loses 2.7% of everything you bet, however you size them.)
 
-Charts: `out/kelly.png`, `img/blackjack.png`, `out/roulette.png`.
+## 5. Card counting in a 6-deck shoe (Dec 11, 2026)
+- Why: section 3 uses an infinite deck, where every card is a fresh draw. That made me wonder what changes in a real shoe, which remembers what's been dealt.
+- Setup: 6 decks, reshuffled after 75% is dealt, one player, same rules and full basic strategy with surrender as section 3. Hands are played the same way at every count. Only the bet changes.
+- Hi-Lo count: +1 for 2 to 6, 0 for 7 to 9, -1 for 10s and aces. True count = running count / decks left. Rule of thumb from counting books: each +1 of true count is worth about +0.5% to the player.
+- 40,000,000 rounds (`python counting.py 40000000`, output in out/counting.txt):
+  - flat bet, 1 unit every round: **-0.38%** (± 0.035%). Same as the infinite deck's -0.39% within its ± 0.13%.
+  - player edge by true count (rounded down, so +1 means 1.0 to 1.99):
+
+| True count | Share of rounds | Player edge |
+|---|---|---|
+| -5 or lower | 4.8% | -3.79% (± 0.17) |
+| -4 | 3.9% | -2.29% (± 0.18) |
+| -3 | 6.8% | -1.69% (± 0.14) |
+| -2 | 12.4% | -1.06% (± 0.10) |
+| -1 | 19.0% | -0.71% (± 0.08) |
+| 0 | 26.6% | -0.09% (± 0.07) |
+| +1 | 11.8% | +0.54% (± 0.10) |
+| +2 | 6.5% | +0.96% (± 0.14) |
+| +3 | 3.7% | +1.50% (± 0.18) |
+| +4 | 2.1% | +2.09% (± 0.24) |
+| +5 | 1.2% | +2.50% (± 0.32) |
+| +6 or higher | 1.4% | +3.22% (± 0.29) |
+
+  - A straight line through the middle buckets gives edge = -0.36% + **0.54% per true count**, so the rule of thumb holds. The player is ahead from a true count of about +0.7, which happens in only 27% of rounds.
+- Bet spreads: bet 1 unit up to a true count of +1, then 1 unit per count up to a cap. Bet size doesn't change the cards, so all spreads are scored on the same 40 million rounds.
+
+| Spread | Average bet | Win per round | Share of money bet | Rounds until 95% of players are ahead |
+|---|---|---|---|---|
+| 1 to 1 (flat) | 1.00 | -0.0038 units | -0.38% | never |
+| 1 to 4 | 1.28 | +0.0015 (± 0.0005) | +0.11% | 3.5 million |
+| 1 to 8 | 1.33 | +0.0031 (± 0.0006) | +0.23% | 1.0 million |
+| 1 to 12 | 1.33 | +0.0032 (± 0.0006) | +0.24% | 0.9 million |
+
+- So counting works: a 1 to 8 spread turns -0.38% into +0.23% of the money bet. The edge is tiny next to the swings, though. It takes about a million rounds before 95% of counters would be ahead. At 100 rounds an hour (my assumption, not measured) that's 10,000 hours of play.
+- Going from 1 to 8 up to 1 to 12 barely helps, because a true count of +9 or more almost never comes up.
+- Not modelled yet: changing how hands are played at high counts (taking insurance, standing on 16 vs 10), casinos that shuffle early, and bankroll risk.
+
+Charts: `out/kelly.png`, `img/blackjack.png`, `img/counting.png`, `out/roulette.png`.
