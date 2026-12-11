@@ -46,4 +46,4 @@
   - every losing session lost between 924 and 1,023 units.
 - Follow-up: why can't any betting system beat a game where every bet has negative EV? (Each bet loses 2.7% on average, so the total loses 2.7% of everything you bet, however you size them.)
 
-Charts: `out/kelly.png`, `out/blackjack.png`, `out/roulette.png`.
+Charts: `out/kelly.png`, `img/blackjack.png`, `out/roulette.png`.
