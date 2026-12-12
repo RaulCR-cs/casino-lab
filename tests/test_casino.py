@@ -5,6 +5,7 @@ import numpy as np
 import blackjack
 import counting
 import indexes
+import penetration
 from bankroll import kelly_table
 
 
@@ -17,6 +18,16 @@ class Rules(unittest.TestCase):
 
     def test_index_plays(self):
         indexes.self_test()
+
+    def test_penetration(self):
+        penetration.self_test()
+
+    def test_back_counter_only_plays_hot_rounds(self):
+        tcs = np.array([-2.5, 0.4, 1.2, 3.7])
+        res = np.array([-1.0, -1.0, 1.0, 1.0])
+        r = penetration.score(tcs, res)
+        self.assertEqual(r["wong"]["share_played"], 0.5)
+        self.assertAlmostEqual(r["wong"]["per_unit_bet_pct"], 100.0)   # won both rounds it played
 
     def test_insurance_only_when_asked(self):
         class Fixed:

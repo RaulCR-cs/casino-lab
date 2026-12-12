@@ -81,7 +81,7 @@
 
 - So counting works: a 1 to 8 spread turns -0.38% into +0.23% of the money bet. The edge is tiny next to the swings, though. It takes about a million rounds before 95% of counters would be ahead. At 100 rounds an hour (my assumption, not measured) that's 10,000 hours of play.
 - Going from 1 to 8 up to 1 to 12 barely helps, because a true count of +9 or more almost never comes up.
-- Not modelled yet: casinos that shuffle early. Index plays and bankroll risk are in sections 6 and 7.
+- Casinos that shuffle early are in section 8. Index plays and bankroll risk are in sections 6 and 7.
 
 ## 6. Index plays (Dec 12, 2026)
 - Why: section 5 only changes the bet. Counters also change a few plays when the count says so. The best known list is Don Schlesinger's Illustrious 18 (insurance at +3 or more, standing on 16 vs 10 at 0 or more, and so on) plus the Fab 4 surrenders.
@@ -120,4 +120,21 @@
 
 - With this spread, 1,000 units (1,000 minimum bets) still leaves a 17% chance of going broke eventually, and 2,000 units brings it under 3%. After 100,000 rounds, 31% of players are still behind.
 
-Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, and the interactive page in `docs/`.
+## 8. Shuffling early (Dec 12, 2026)
+- Why: section 5 deals 75% of the shoe before shuffling, but the casino picks that number. High true counts need lots of cards gone (the running count gets divided by fewer decks left), so a shallow cut should take away the counter's best rounds.
+- Setup: penetration.py, same counter as section 5 (Hi-Lo, full basic strategy with surrender, 1 to 8 spread, no index plays). Cut card at 3, 4, 4.5 and 5 decks out of 6. 40,000,000 rounds at each depth (`python penetration.py 40000000`, output in out/penetration.txt).
+- Also scored: a back-counter who watches the table and only plays rounds at a true count of +1 or more (called wonging, after Stanford Wong). Same 1 to 8 bets on the rounds played.
+
+| Decks dealt | Flat bet | True count +4 or more | 1 to 8 spread, share of money bet | Rounds until 95% ahead | Back-counter, share of money bet | Rounds the back-counter plays |
+|---|---|---|---|---|---|---|
+| 3 of 6 | -0.38% (± 0.035) | 1.2% | -0.15% (± 0.04) | never | +1.04% (± 0.09) | 20.8% |
+| 4 of 6 | -0.35% | 3.2% | +0.10% (± 0.04) | 4.5 million | +1.47% (± 0.08) | 24.7% |
+| 4.5 of 6 | -0.34% | 4.6% | +0.28% (± 0.04) | 650,000 | +1.74% (± 0.08) | 26.5% |
+| 5 of 6 | -0.35% | 6.3% | +0.48% (± 0.05) | 250,000 | +2.00% (± 0.08) | 27.9% |
+
+- The flat bet stays around -0.35% at every depth. A player who never changes the bet gets nothing from the count, so how deep the dealer goes doesn't matter to them.
+- Shuffling at halfway turns the counter's +0.28% into -0.15%. Each extra deck dealt is worth more the deeper you go: about +0.25% from 3 to 4 decks and about +0.37% from 4 to 5.
+- The back-counter's edge per dollar is much higher because they skip the rounds where the house is ahead. The catch is time: at 3 decks they sit out four rounds in five, and a casino that spots someone joining only at good counts can stop them, which is why some tables have a "no mid-shoe entry" rule.
+- The 4.5 deck row is the same setup as section 5 with different random seeds. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
+
+Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, and the interactive page in `docs/`.
