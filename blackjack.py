@@ -102,15 +102,22 @@ def dealer_play(hand, shoe):
     return total(hand)[0]
 
 
-def play_round(strategy, shoe, max_hands=4):
-    """Returns the player's net result in units of the first bet."""
+def play_round(strategy, shoe, max_hands=4, insure=None):
+    """Returns the player's net result in units of the first bet.
+
+    insure: optional function called when the dealer shows an ace. If it returns True the
+    player puts half a bet on insurance, which pays 2:1 if the dealer has blackjack.
+    """
     player = [shoe.draw(), shoe.draw()]
     dealer = [shoe.draw(), shoe.draw()]
     up = dealer[0]
     p_bj = total(player)[0] == 21
     d_bj = total(dealer)[0] == 21
+    side = 0.0
+    if up == 11 and insure is not None and insure():
+        side = 1.0 if d_bj else -0.5
     if p_bj or d_bj:  # dealer peeks: a dealer blackjack only takes the first bet
-        return 0.0 if (p_bj and d_bj) else (1.5 if p_bj else -1.0)
+        return side + (0.0 if (p_bj and d_bj) else (1.5 if p_bj else -1.0))
 
     hands = [[player, 1.0, False]]  # [cards, bet, came_from_split_aces]
     finished = []
@@ -156,7 +163,7 @@ def play_round(strategy, shoe, max_hands=4):
         elif pt > 21: result -= bet
         elif dt > 21 or pt > dt: result += bet  # 21 after a split is not a blackjack
         elif pt < dt: result -= bet
-    return result
+    return result + side
 
 
 # ---------- quick rule checks ----------
@@ -182,6 +189,10 @@ def self_test():
     assert play_round(fb, Fixed([10, 6, 11, 10])) == -1.0
     # soft 18 (A7) vs 6: double, draws 3 -> 21, dealer 6+10 hits 10 -> bust: +2
     assert play_round(fb, Fixed([11, 7, 6, 10, 3, 10])) == 2.0
+    # insurance: dealer A+10 pays the side bet 2:1 (+1) and takes the main bet (-1)
+    assert play_round(fb, Fixed([10, 7, 11, 10]), insure=lambda: True) == 0.0
+    # no dealer blackjack: the side bet is lost (-0.5), and 17 against the dealer's soft 17 pushes
+    assert play_round(fb, Fixed([10, 7, 11, 6]), insure=lambda: True) == -0.5
     print("rule checks passed")
 
 

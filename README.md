@@ -1,5 +1,7 @@
 # Probability casino lab
 
+![tests](https://github.com/RaulCR-cs/casino-lab/actions/workflows/tests.yml/badge.svg)
+
 ![Banner](assets/banner.png)
 
 Side note: I made the banner above and the three posters further down in Blender, from this project's own numbers. No AI images.
@@ -15,6 +17,9 @@ python roulette.py   # martingale on red: theory vs simulation, saves out/roulet
 python chart_blackjack.py  # redraws img/blackjack.png from the blackjack results (needs Playwright)
 python counting.py   # Hi-Lo card counting in a real 6-deck shoe, saves out/counting.json
 python chart_counting.py   # draws img/counting.png from the counting results (needs Playwright)
+python indexes.py    # what the Illustrious 18 and Fab 4 add, saves out/indexes.json
+python bankroll.py   # Kelly bet by count and risk of ruin, saves out/bankroll.json
+python -m unittest discover -s tests -t .
 ```
 
 <picture>
@@ -35,7 +40,15 @@ blackjack.py uses an infinite deck, so counting cards can't help there. counting
 
 Over 40 million rounds, each +1 of true count was worth 0.54% to the player, close to the 0.5% rule of thumb in counting books. Betting 1 unit at low counts and up to 8 at high ones turned a 0.38% loss into a 0.23% gain on the money bet. It still takes about a million rounds before 95% of counters would be ahead.
 
+Changing a few plays by the count (Don Schlesinger's Illustrious 18 and the Fab 4 surrenders) added another 0.20% with the same spread, measured over 20 million paired rounds. A counter needs a big bankroll for this: with a 1 to 8 spread and 1,000 minimum bets, the textbook formula gives a 17% chance of going broke eventually.
+
 Full results are in THEORY.md.
+
+## Interactive page
+
+[docs/index.html](docs/index.html) has the count chart, a bankroll calculator and a Kelly playground where you can watch 100 players bet on a biased coin. It reads the JSON results from the simulations, and it's plain HTML and JavaScript with no libraries.
+
+<img alt="The bankroll calculator on the interactive page" src="img/page-bankroll.png" width="600">
 
 ## Posters
 
@@ -47,8 +60,10 @@ Full results are in THEORY.md.
 
 ## Next steps
 - [x] Card counting with a real 6-deck shoe and bet spreads (Dec 11)
-- [ ] Change plays at high counts (insurance at +3, the main index plays) and measure what it adds
-- [ ] Bankroll risk for a counter: Kelly sizing by true count, chance of going broke
+- [x] Index plays at high counts: insurance at +3, the Illustrious 18 and Fab 4 (Dec 12)
+- [x] Bankroll risk for a counter: Kelly sizing by true count, chance of going broke (Dec 12)
+- [x] An interactive page for the results (Dec 12)
+- [ ] Casinos that shuffle early (worse penetration)
 
 ## Done on Dec 11
 - [x] Added splits to blackjack and a new game (roulette martingale)
