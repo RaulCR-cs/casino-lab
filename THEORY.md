@@ -81,6 +81,43 @@
 
 - So counting works: a 1 to 8 spread turns -0.38% into +0.23% of the money bet. The edge is tiny next to the swings, though. It takes about a million rounds before 95% of counters would be ahead. At 100 rounds an hour (my assumption, not measured) that's 10,000 hours of play.
 - Going from 1 to 8 up to 1 to 12 barely helps, because a true count of +9 or more almost never comes up.
-- Not modelled yet: changing how hands are played at high counts (taking insurance, standing on 16 vs 10), casinos that shuffle early, and bankroll risk.
+- Not modelled yet: casinos that shuffle early. Index plays and bankroll risk are in sections 6 and 7.
 
-Charts: `out/kelly.png`, `img/blackjack.png`, `img/counting.png`, `out/roulette.png`.
+## 6. Index plays (Dec 12, 2026)
+- Why: section 5 only changes the bet. Counters also change a few plays when the count says so. The best known list is Don Schlesinger's Illustrious 18 (insurance at +3 or more, standing on 16 vs 10 at 0 or more, and so on) plus the Fab 4 surrenders.
+- Setup: indexes.py plays every round twice from the same point in the shoe, once with basic strategy and once with the index plays, and the shoe carries on from where the index version left it. Both versions see the same cards until a deviation changes things, so the difference between them is far less noisy than two separate runs. The count for each decision leaves out the dealer's hole card, since a player can't see it.
+- 20,000,000 rounds (`python indexes.py 20000000`, output in out/indexes.txt). The index plays changed the result in 3.3% of rounds.
+
+| Betting | Gain per round from the index plays | Share of money bet |
+|---|---|---|
+| flat, 1 unit | +0.0010 units (± 0.0001) | +0.10% |
+| spread 1 to 8 | +0.0026 units (± 0.0003) | +0.20% |
+
+- With a 1 to 8 spread that nearly doubles the counter's edge, from +0.23% to about +0.43% of the money bet. The gain is bigger with a spread because most index plays fire at high counts, when the big bets are out.
+
+## 7. Bankroll: Kelly bets and risk of ruin (Dec 12, 2026)
+- Kelly says bet edge / variance. A blackjack hand has a variance of about 1.3 (doubles and splits put more money out), measured per count in bankroll.py. Edges are the 40 million round figures from section 5.
+
+| True count | Edge | Full Kelly (% of bankroll) | Half Kelly |
+|---|---|---|---|
+| +1 | +0.54% | 0.42% | 0.21% |
+| +2 | +0.96% | 0.76% | 0.38% |
+| +3 | +1.50% | 1.20% | 0.60% |
+| +4 | +2.09% | 1.67% | 0.84% |
+| +5 | +2.50% | 2.03% | 1.02% |
+| +6 or higher | +3.22% | 2.66% | 1.33% |
+
+- So with $10,000 and half Kelly you'd bet about $60 at +3. At 0 or below there's no edge and Kelly says don't bet, so a counter bets the table minimum or leaves.
+- Risk of ruin with a 1 to 8 spread (+0.0031 units per round, variance 3.43). The formula is for playing forever. The simulation plays 2,000 bankrolls for 100,000 rounds each, drawing rounds at random from 4 million simulated ones, shifted to the 40 million round average.
+
+| Bankroll (units) | Broke within 100,000 rounds (sim) | Broke ever (formula) |
+|---|---|---|
+| 100 | 78% | 84% |
+| 250 | 51% | 64% |
+| 500 | 23% | 41% |
+| 1,000 | 3.3% | 17% |
+| 2,000 | 0% | 2.8% |
+
+- A counter with this spread needs well over 1,000 units (1,000 minimum bets) to have a decent chance of not going broke. After 100,000 rounds, 31% of players are still behind.
+
+Charts: `out/kelly.png`, `img/blackjack.png`, `img/counting.png`, `out/roulette.png`, and the interactive page in `docs/`.

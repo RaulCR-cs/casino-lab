@@ -1,0 +1,52 @@
+import unittest
+
+import numpy as np
+
+import blackjack
+import counting
+import indexes
+from bankroll import kelly_table
+
+
+class Rules(unittest.TestCase):
+    def test_blackjack_rules(self):
+        blackjack.self_test()
+
+    def test_counting_shoe(self):
+        counting.self_test()
+
+    def test_index_plays(self):
+        indexes.self_test()
+
+    def test_insurance_only_when_asked(self):
+        class Fixed:
+            def __init__(self, cards): self.cards = list(cards)
+            def draw(self): return self.cards.pop(0)
+        # dealer shows an ace and has blackjack: without insurance the hand just loses
+        self.assertEqual(blackjack.play_round(blackjack.full_basic, Fixed([10, 7, 11, 10])), -1.0)
+        self.assertEqual(blackjack.play_round(blackjack.full_basic, Fixed([10, 7, 11, 10]),
+                                              insure=lambda: False), -1.0)
+
+
+class Bankroll(unittest.TestCase):
+    def test_kelly_is_edge_over_variance(self):
+        tcs = np.array([3.2, 3.5, -1.2, -1.6])
+        res = np.array([1.0, -1.0, 1.0, -1.0])            # variance 1 in each bucket
+        edges = {b: 0.0 for b in range(counting.TC_MIN, counting.TC_MAX + 1)}
+        edges[3], edges[-2] = 1.5, -1.0
+        rows = {r["tc"]: r for r in kelly_table(tcs, res, edges)}
+        self.assertAlmostEqual(rows[3]["kelly_pct"], 1.5)
+        self.assertAlmostEqual(rows[3]["half_kelly_pct"], 0.75)
+        self.assertEqual(rows[-2]["kelly_pct"], 0.0)     # no bet without an edge
+
+
+class Simulation(unittest.TestCase):
+    def test_short_index_run_is_paired(self):
+        tcs, basic, index = indexes.run((3000, 1))
+        self.assertEqual(len(tcs), 3000)
+        # both versions see the same cards, so most rounds end the same way
+        self.assertGreater(np.mean(basic == index), 0.9)
+
+
+if __name__ == "__main__":
+    unittest.main()
