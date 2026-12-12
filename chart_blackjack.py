@@ -1,7 +1,7 @@
-"""Draws img/blackjack.png (and a dark-mode version) from the results blackjack.py saves.
+"""Draws assets/blackjack.png (and a dark-mode version) from the results blackjack.py saves.
 
   python blackjack.py 3000000     # writes out/blackjack.json
-  python chart_blackjack.py       # writes img/blackjack.svg, img/blackjack.png, img/blackjack-dark.png
+  python chart_blackjack.py       # writes assets/blackjack.svg, assets/blackjack.png, assets/blackjack-dark.png
 
 The chart is plain SVG built from the numbers; Playwright (pip install playwright,
 then `playwright install chromium`) turns it into PNGs, 400px wide at 3x.
@@ -82,7 +82,7 @@ def svg(data, t):
 
 def main():
     data = json.loads(pathlib.Path("out/blackjack.json").read_text())
-    img = pathlib.Path("img"); img.mkdir(exist_ok=True)
+    img = pathlib.Path("assets"); img.mkdir(exist_ok=True)
     svgs = {mode: svg(data, t) for mode, t in THEMES.items()}
     (img / "blackjack.svg").write_text(svgs["light"], encoding="utf-8")
     from playwright.sync_api import sync_playwright
