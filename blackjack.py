@@ -213,7 +213,7 @@ if __name__ == "__main__":
         names.append(name); means.append(m * 100); errs.append(e * 100)
         print(f"{name:26s} average return per hand {m * 100:+.2f}% (+/- {e * 100:.2f}%)")
 
-    # results for chart_blackjack.py, which draws img/blackjack.png
+    # results for chart_blackjack.py, which draws assets/blackjack.png
     import json, pathlib
     pathlib.Path("out").mkdir(exist_ok=True)
     pathlib.Path("out/blackjack.json").write_text(json.dumps(

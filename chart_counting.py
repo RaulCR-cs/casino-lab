@@ -1,7 +1,7 @@
-"""Draws img/counting.png (and a dark-mode version) from the results counting.py saves.
+"""Draws assets/counting.png (and a dark-mode version) from the results counting.py saves.
 
   python counting.py 40000000   # writes out/counting.json
-  python chart_counting.py      # writes img/counting.svg, img/counting.png, img/counting-dark.png
+  python chart_counting.py      # writes assets/counting.svg, assets/counting.png, assets/counting-dark.png
 
 Same look as chart_blackjack.py: plain SVG from the numbers, Playwright for the PNGs.
 """
@@ -89,7 +89,7 @@ def svg(data, t):
 
 def main():
     data = json.loads(pathlib.Path("out/counting.json").read_text())
-    img = pathlib.Path("img"); img.mkdir(exist_ok=True)
+    img = pathlib.Path("assets"); img.mkdir(exist_ok=True)
     svgs = {mode: svg(data, t) for mode, t in THEMES.items()}
     (img / "counting.svg").write_text(svgs["light"], encoding="utf-8")
     from playwright.sync_api import sync_playwright

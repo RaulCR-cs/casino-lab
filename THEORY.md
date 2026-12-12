@@ -120,4 +120,4 @@
 
 - With this spread, 1,000 units (1,000 minimum bets) still leaves a 17% chance of going broke eventually, and 2,000 units brings it under 3%. After 100,000 rounds, 31% of players are still behind.
 
-Charts: `out/kelly.png`, `img/blackjack.png`, `img/counting.png`, `out/roulette.png`, and the interactive page in `docs/`.
+Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, and the interactive page in `docs/`.
