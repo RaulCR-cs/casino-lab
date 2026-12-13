@@ -24,7 +24,6 @@ html { background: var(--bone); color: var(--ink); font-family: var(--font); lin
 body { margin: 0; }
 main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
 a { color: var(--ink); text-underline-offset: 3px; }
-.kicker { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin: 0 0 14px; }
 h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
 h2 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 4px; }
 .lede { font-size: 17px; color: var(--ink2); max-width: 60ch; margin: 0; }
@@ -80,39 +79,103 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   .controls > div { width: 100%; }
   .panel { padding: 14px; }
 }
+
+:root{--ink3:#4c5157;--r:5px}
+main{max-width:1176px;padding:0 36px 64px}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:12px}
+nav a{display:flex;align-items:center;min-height:44px;font-size:14px;text-decoration-thickness:1px;text-underline-offset:4px}
+nav a:hover{text-decoration-thickness:2px}
+figcaption{color:var(--ink2);font-size:14px;line-height:1.45;margin-top:9px}
+header{display:grid;grid-template-columns:0.86fr 1.14fr;align-items:center;gap:42px;margin:40px 0}
+h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(42px,4.6vw,66px);letter-spacing:-.048em;line-height:1.02;margin-bottom:20px}
+.lede{line-height:1.52;font-size:17px;max-width:45ch}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:4px}
+.tiles{margin:0;gap:0;border-block:1px solid var(--sea);padding:20px 0}
+.tile{border:0;border-radius:0;background:none;padding:0 26px}
+.tile:not(:first-child){border-left:1px solid var(--sea-light)}
+.tile:first-child{padding-left:0}
+.tile:last-child{padding-right:0}
+.tile b,.tile.win b{font-size:34px;letter-spacing:-.045em;font-weight:550;color:var(--ink);line-height:1.15}
+.tile b:before{display:inline-block;content:"";width:10px;height:10px;background:var(--sea);margin:0 10px 5px 0;border-radius:50%}
+.win b:before{background:var(--gold)}
+.tile span{font-size:14px}
+section{display:grid;grid-template-columns:1fr 2.25fr;grid-template-rows:auto 1fr;column-gap:40px;scroll-margin-top:18px;margin-top:56px}
+section .panel{min-width:0;grid-column:2;grid-row:1/3}
+section h2{font-size:clamp(29px,2.6vw,38px);line-height:1.1;letter-spacing:-.035em;margin:8px 0 16px}
+.sub{line-height:1.6}
+.note{font-size:13px}
+button,input{min-height:44px}
+.seg button{min-width:56px}
+.seg button:focus-visible{outline-offset:-4px}
+a:focus-visible,svg [tabindex]:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+svg [tabindex]{cursor:crosshair}
+svg rect[tabindex]:hover,svg rect[tabindex]:focus{fill:rgba(95,122,133,.1)}
+.money input{min-height:44px}
+#kelly{width:100%}
+@media(max-width:900px){
+main{padding-inline:22px}header{gap:20px;margin:26px 0}
+section{display:block;margin-top:36px}.sub{max-width:68ch}
+}
+@media(max-width:740px){
+main{padding-inline:16px}header{display:block;margin:20px 0}
+h1{font-size:clamp(34px,8.7vw,46px);max-width:18ch;margin-bottom:12px}
+.lede{font-size:15px;max-width:100%}
+figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcaption{font-size:13px}
+.tile,.tile:not(:first-child){padding:9px 0;border:0;display:flex;align-items:center;gap:8px}
+.tile b,.tile.win b{font-size:22px;flex:0 0 96px}
+.tile span{margin:0;font-size:13px;line-height:1.35}
+.tile b:before{width:7px;height:7px;margin:0 6px 4px 0}
+.panel{padding:12px}section h2{margin-bottom:10px}
+#kelly td,#kelly th{font-size:12px;white-space:normal;padding:8px 2px}
+#kelly tr td:first-child:before{display:none}
+#kelly th{line-height:1.2}#kelly td:last-child{max-width:64px}
+}
+[hidden]{display:none !important}
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">Probability casino lab</p>
-  <h1>Can counting cards beat a casino?</h1>
-  <p class="lede">I simulated 40 million rounds of 6-deck blackjack to find out. Counting does beat the house, by about a quarter of a percent of the money you bet, and you need a big bankroll to survive the swings.</p>
-
+  <header><div>
+    <h1>Can counting cards beat a casino?</h1>
+    <p class="lede">I simulated 40 million rounds of six-deck blackjack. Counting cards and varying the bet gave the player a small edge. Even then, a bad run could wipe out the bankroll.</p>
+    <nav aria-label="On this page">
+      <a href="#counts">Card counting</a>
+      <a href="#risk">Bankroll</a>
+      <a href="#bets">Kelly bets</a>
+      <a href="#play">Coin toss</a>
+    </nav>
+  </div>
+  <figure><img width="1600" height="900" alt="Four stacks of chips show the average loss for each strategy. The tallest stack belongs to the player who copied the dealer." src="banner.webp">
+    <figcaption>In a separate test of three million hands per strategy, copying the dealer lost 5.63% per hand. Basic strategy with surrender lost 0.39%.</figcaption>
+  </figure></header>
+  <p id="load-error" role="alert" hidden></p>
   <div class="tiles" id="tiles"></div>
 
-  <section>
+  <section id="counts">
     <h2>Player edge at each true count</h2>
-    <p class="sub">The true count is the Hi-Lo running count divided by the decks left. Below +1 the house is ahead, above it the player is. Hover over or tap a bar for the margin of error.</p>
-    <div class="panel"><svg id="edge" viewBox="0 0 700 310" role="img" aria-label="Bar chart of player edge by true count"></svg>
+    <p class="sub"><span id="count-result"></span> The true count is the Hi-Lo running count divided by the number of decks left. Select a bar or use the arrow keys to see its margin of error.</p>
+    <div class="panel"><svg id="edge" viewBox="0 0 700 310" role="group" aria-label="Bar chart of player edge by true count"></svg>
       <p class="note">40,000,000 simulated rounds. Rules: dealer stands on soft 17, blackjack pays 3:2, double after split, late surrender, 75% of the shoe dealt.</p></div>
   </section>
 
-  <section>
+  <section id="risk">
     <h2>How big a bankroll do you need?</h2>
     <p class="sub">Bet 1 unit when the true count is +1 or lower, then one more unit per count up to the spread's cap. Risk of ruin is the chance of losing the whole bankroll if you keep playing forever.</p>
     <div class="panel">
       <div class="controls">
         <div><label for="bank">Bankroll: <span class="out" id="bankOut"></span></label>
           <input id="bank" type="range" min="100" max="3000" step="50" value="1000"></div>
-        <div><label>Bet spread</label><div class="seg" id="spread"></div></div>
+        <div><label>Bet spread</label><div class="seg" id="spread" role="group" aria-label="Bet spread"></div></div>
       </div>
-      <svg id="ruin" viewBox="0 0 700 250" role="img" aria-label="Risk of ruin by bankroll size"></svg>
+      <svg id="ruin" viewBox="0 0 700 250" role="group" aria-label="Risk of ruin by bankroll size"></svg>
       <div class="results" id="ruinStats"></div>
       <p class="note">Line: the textbook formula. Dots: 2,000 simulated bankrolls each, played for 100,000 rounds (spread 1 to 8). Fewer go broke in the simulation because it stops after 100,000 rounds.</p>
     </div>
   </section>
 
-  <section>
+  <section id="bets">
     <h2>Kelly bets by count</h2>
     <p class="sub">The Kelly bet is your edge divided by the variance of a hand (about 1.3, because doubles and splits put more money out). Most counters bet half of it: about three quarters of the growth for half the swings.</p>
     <div class="panel">
@@ -122,7 +185,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
     </div>
   </section>
 
-  <section>
+  <section id="play">
     <h2>Try Kelly yourself on a biased coin</h2>
     <p class="sub">Pick your chance of winning an even-money bet and the share of your bankroll to bet each time, then play 1,000 rounds with 100 players. Kelly says bet 2p minus 1. Bet much more than that and most players go broke even with an edge.</p>
     <div class="panel">
@@ -140,7 +203,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
   </section>
 
   <footer>
-    Every number on this page comes from the Python simulations in <a href="https://github.com/RaulCR-cs/casino-lab">github.com/RaulCR-cs/casino-lab</a> (counting.py, indexes.py, bankroll.py). The page is plain HTML and JavaScript with no libraries. Made by Raahul Chatupa.
+    The blackjack results come from the Python simulations in <a href="https://github.com/RaulCR-cs/casino-lab">github.com/RaulCR-cs/casino-lab</a>. I built the page in plain HTML and JavaScript. Raahul Chatupa.
   </footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -162,18 +225,43 @@ function el(tag, attrs, parent, text) {
 const tip = $("#tip");
 function showTip(evt, html) {
   tip.innerHTML = html; tip.style.opacity = 1;
-  const x = Math.min(evt.clientX + 14, innerWidth - tip.offsetWidth - 8);
-  tip.style.left = x + "px"; tip.style.top = (evt.clientY - tip.offsetHeight - 12) + "px";
+  const x = Math.max(8, Math.min(evt.clientX + 14, innerWidth - tip.offsetWidth - 8));
+  tip.style.left = x + "px"; tip.style.top = Math.max(8, evt.clientY - tip.offsetHeight - 12) + "px";
 }
 const hideTip = () => tip.style.opacity = 0;
 
 // charts are drawn at the width they're shown at, so text stays readable on a phone
 function fit(svg, H) {
-  const W = Math.max(300, Math.round(svg.clientWidth || 700));
+  const W = Math.max(240, Math.round(svg.clientWidth || 700));
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = "";
   return W;
 }
+function inspectMark(mark, html) {
+  const svg = mark.ownerSVGElement;
+  mark.setAttribute('tabindex', svg.querySelector('[tabindex]') ? '-1' : '0');
+  mark.setAttribute('role','button');
+  mark.setAttribute('aria-label',html.replace(/<[^>]+>/g,' '));
+  const reveal = () => {
+    const box = mark.getBoundingClientRect();
+    showTip({clientX:box.x+box.width/2,clientY:box.y+box.height/2},html);
+  };
+  mark.addEventListener('click',reveal);
+  mark.addEventListener('focus',reveal);
+  mark.addEventListener('blur',hideTip);
+  mark.addEventListener('keydown',e => {
+    if(e.key==='Escape') hideTip();
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const marks=Array.from(svg.querySelectorAll('[tabindex]'));
+    const i=marks.indexOf(mark);
+    const next=e.key==='Home'?0:e.key==='End'?marks.length-1:i+(e.key==='ArrowLeft'?-1:1);
+    if(marks[next]){mark.tabIndex=-1;marks[next].tabIndex=0;marks[next].focus();}
+  });
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('svg [tabindex]'))hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
 const redraw = [];
 let resizeTimer;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => redraw.forEach(f => f()), 150); });
@@ -185,22 +273,34 @@ function barPath(x, w, y0, y1, r = 4) {
   return `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 - r}V${y0}Z`;
 }
 
-Promise.all(["counting", "bankroll", "indexes"].map(n => fetch(`data/${n}.json`).then(r => r.json())))
+Promise.all(["counting", "bankroll", "indexes"].map(async name => {
+  const response = await fetch("data/" + name + ".json");
+  if (!response.ok) throw new Error("Could not load " + name);
+  return response.json();
+}))
   .then(([counting, bankroll, indexes]) => {
+    const one = counting.buckets.find(row => row.tc === 1);
+    if (one) $("#count-result").textContent = "At a true count of +1, the player's edge was " + pct(one.edge) + ".";
     tiles(counting, indexes);
     edgeChart(counting);
     ruinTool(counting, bankroll);
     kellyTable(bankroll);
     coinTool();
+  })
+  .catch(() => {
+    const alert = $("#load-error");
+    alert.textContent = "The simulation results didn't load. Refresh the page or use the GitHub link below to check the data.";
+    alert.hidden = false;
+    document.querySelectorAll("section, nav, #tiles").forEach(node => node.hidden = true);
   });
 
 function tiles(c, ix) {
   const s8 = c.spreads["1-8"].per_unit_bet_pct;
   const gain = ix.spreads["1-8"].gain_pct_of_money_bet;
   $("#tiles").innerHTML = `
-    <div class="tile"><b>${pct(c.flat.edge)}</b><span>per hand with perfect basic strategy and the same bet every hand</span></div>
-    <div class="tile win"><b>${pct(s8)}</b><span>per unit bet when you count and spread your bets 1 to 8</span></div>
-    <div class="tile win"><b>${pct(gain)}</b><span>more from 18 count-based plays and 4 surrenders (20 million rounds)</span></div>`;
+    <div class="tile"><b>${pct(c.flat.edge)}</b><span>per hand with basic strategy and a fixed bet</span></div>
+    <div class="tile win"><b>${pct(s8)}</b><span>per unit bet when counting cards with a 1 to 8 spread</span></div>
+    <div class="tile win"><b>${pct(gain)}</b><span>extra from 18 count-based plays and 4 surrenders in a separate test of 20 million rounds</span></div>`;
 }
 
 function edgeChart(c, again) {
@@ -208,7 +308,7 @@ function edgeChart(c, again) {
   const svg = $("#edge"), H = 310, L = 46, R = 10, T = 14, B = 44, W = fit(svg, H);
   const rows = c.buckets, lo = -4.5, hi = 4;
   const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-  const step = (W - L - R) / rows.length, bw = Math.min(30, step - 10);
+  const step = (W - L - R) / rows.length, bw = Math.min(30, step * .62);
   for (let v = -4; v <= 4; v += 2) {
     el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? C("ink2") : C("grid"), "stroke-width": v === 0 ? 1 : 1 }, svg);
     el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg, minus((v > 0 ? "+" : "") + v + "%"));
@@ -220,6 +320,7 @@ function edgeChart(c, again) {
     el("text", { x: x + bw / 2, y: H - B + 18, "text-anchor": "middle" }, svg, r.tc === -5 ? "−5" : r.tc === 6 ? "+6" : minus((r.tc > 0 ? "+" : "") + r.tc));
     const hit = el("rect", { x: L + i * step, y: T, width: step, height: H - T - B, fill: "transparent" }, svg);
     const html = `<b>True count ${lab}</b><br>Player edge ${pct(r.edge)} (±${r.ci95.toFixed(2)}%)<br>${(r.share * 100).toFixed(1)}% of rounds`;
+    inspectMark(hit, html);
     hit.addEventListener("mousemove", e => showTip(e, html));
     hit.addEventListener("mouseleave", hideTip);
   });
@@ -246,7 +347,7 @@ function ruinTool(c, b) {
   function draw() {
     const s = c.spreads[pick], B = +bank.value;
     $("#bankOut").textContent = B.toLocaleString() + " units";
-    const svg = $("#ruin"), H = 250, L = 46, R = 14, T = 12, Bt = 44, xmax = 3000, W = fit(svg, H);
+    const svg = $("#ruin"), H = 250, L = 46, R = 22, T = 12, Bt = 44, xmax = 3000, W = fit(svg, H);
     const narrow = W < 500;
     const x = v => L + v / xmax * (W - L - R), y = v => T + (1 - v) * (H - T - Bt);
     for (let v = 0; v <= 1; v += .25) {
@@ -260,6 +361,7 @@ function ruinTool(c, b) {
     el("path", { d, fill: "none", stroke: C("ink"), "stroke-width": 2 }, svg);
     if (pick === "1-8") b.ruin.forEach(r => {
       const dot = el("circle", { cx: x(r.bankroll), cy: y(r.sim_100k), r: 5, fill: C("sea"), stroke: C("panel"), "stroke-width": 2 }, svg);
+      inspectMark(dot, `<b>${r.bankroll.toLocaleString()} units</b><br>${(r.sim_100k * 100).toFixed(1)}% broke within 100,000 rounds<br>${(r.formula_forever * 100).toFixed(1)}% by the formula`);
       dot.addEventListener("mousemove", e => showTip(e, `<b>${r.bankroll.toLocaleString()} units</b><br>${(r.sim_100k * 100).toFixed(1)}% broke within 100,000 rounds<br>${(r.formula_forever * 100).toFixed(1)}% by the formula`));
       dot.addEventListener("mouseleave", hideTip);
     });
@@ -306,7 +408,7 @@ function coinTool() {
     }
     const med = new Float64Array(N + 1);
     for (let i = 0; i <= N; i++) { const col = paths.map(q => q[i]).sort((a, b) => a - b); med[i] = (col[49] + col[50]) / 2; }
-    const svg = $("#coin"), H = 290, L = 64, R = 12, T = 10, B = 44, lo = -4, hi = 6, W = fit(svg, H);
+    const svg = $("#coin"), H = 290, L = 64, R = 18, T = 10, B = 44, lo = -4, hi = 6, W = fit(svg, H);
     const x = i => L + i / N * (W - L - R);
     const y = v => T + (hi - Math.max(lo, Math.min(hi, Math.log10(Math.max(v, 1e-12))))) / (hi - lo) * (H - T - B);
     const labels = { "-4": "0.0001x", "-2": "0.01x", "0": "1x", "2": "100x", "4": "10,000x", "6": "1Mx" };

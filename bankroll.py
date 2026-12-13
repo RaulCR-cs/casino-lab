@@ -36,7 +36,12 @@ def kelly_table(tcs, res, edges):
     bucket = np.clip(np.floor(tcs), TC_MIN, TC_MAX).astype(int)
     rows = []
     for b in range(TC_MIN, TC_MAX + 1):
-        edge, var = edges[b] / 100, res[bucket == b].var()
+        samples = res[bucket == b]
+        if samples.size == 0:
+            continue
+        edge, var = edges[b] / 100, samples.var()
+        if edge > 0 and (not np.isfinite(var) or var == 0):
+            raise ValueError(f"Cannot estimate a Kelly bet at count {b}. Check the sample variance.")
         rows.append({"tc": b, "edge_pct": edge * 100, "variance": var,
                      "kelly_pct": edge / var * 100 if edge > 0 else 0.0,
                      "half_kelly_pct": edge / var * 50 if edge > 0 else 0.0})

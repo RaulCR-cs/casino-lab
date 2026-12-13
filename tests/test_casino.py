@@ -46,9 +46,14 @@ class Bankroll(unittest.TestCase):
         edges = {b: 0.0 for b in range(counting.TC_MIN, counting.TC_MAX + 1)}
         edges[3], edges[-2] = 1.5, -1.0
         rows = {r["tc"]: r for r in kelly_table(tcs, res, edges)}
+        self.assertEqual(set(rows), {-2, 3})
         self.assertAlmostEqual(rows[3]["kelly_pct"], 1.5)
         self.assertAlmostEqual(rows[3]["half_kelly_pct"], 0.75)
         self.assertEqual(rows[-2]["kelly_pct"], 0.0)     # no bet without an edge
+
+    def test_constant_returns_cannot_size_a_positive_bet(self):
+        with self.assertRaisesRegex(ValueError, "count 3"):
+            kelly_table(np.array([3.2, 3.5]), np.ones(2), {3: 1.5})
 
 
 class Simulation(unittest.TestCase):

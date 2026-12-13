@@ -1,10 +1,10 @@
-# Probability casino lab
+# Blackjack, roulette and dice simulations
 
 [![tests](https://github.com/RaulCR-cs/casino-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/RaulCR-cs/casino-lab/actions/workflows/tests.yml)
 
-![Banner](assets/banner.png)
+![Blackjack results from the interactive page](assets/blackjack-page.png)
 
-Side note: I made the banner above and the three posters further down in Blender, from this project's own numbers. No AI images.
+I made the chip stacks and the three posters in Blender using the simulation results.
 
 Each experiment works out the answer in theory first, then simulates it to check.
 
@@ -78,9 +78,10 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
-docs/            the interactive page (served by GitHub Pages) and its data
+docs/            the interactive page, its JSON results and the link preview
+docs/banner.webp  a smaller copy of the Blender render for the page
 tests/           unit tests, run on every push
-assets/          charts, posters and screenshots used here
+assets/          charts, posters and screenshots, including blackjack-page.png
 THEORY.md        the maths and full results for every experiment
 ```
 Simulation output goes to out/, which isn't committed.
