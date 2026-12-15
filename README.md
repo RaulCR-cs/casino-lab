@@ -21,6 +21,8 @@ python indexes.py    # what the Illustrious 18 and Fab 4 add, saves out/indexes.
 python bankroll.py   # Kelly bet by count and risk of ruin, saves out/bankroll.json
 python penetration.py      # the same counter when the casino shuffles early, saves out/penetration.json
 python chart_penetration.py  # draws assets/penetration.png from those results (needs Playwright)
+python wonging.py    # which true count a back-counter should sit down at, saves out/wonging.json
+python chart_wonging.py      # draws assets/wonging.png from those results (needs Playwright)
 python -m unittest discover -s tests -t .
 ```
 
@@ -57,11 +59,24 @@ Shuffling at the halfway mark is enough to beat this counter: the edge drops to 
 
 A counter who watches and only sits down at +1 or higher stays ahead even in the halfway shoe (+1.04% of the money bet), but only gets to play about one round in five.
 
+## When to sit down
+
+The back-counter above wins more per dollar, but the rounds they only watch still take time. wonging.py scores every choice per round dealt, played or not, for sit-down counts from "every round" up to +4 at each cut card depth.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/wonging-dark.png">
+  <img alt="Units won per 100 rounds dealt for six sit-down counts at four cut card depths. Sitting down at true count +1 is best at every depth." src="assets/wonging.png" width="600">
+</picture>
+
+Sitting down at +1 came out best at every depth. At 4.5 decks it makes 0.99 units per 100 rounds dealt, three times the 0.33 from playing every round, and 95% of counters are ahead after about 68,000 rounds instead of 877,000. Waiting for +4 earns more per dollar (+2.64% against +1.67%) but plays only 4.6% of rounds, so the total drops to 0.62. Rounds at a true count between 0 and +1 lost about 0.1% at every depth, which is why +1 edges out 0.
+
+Even the halfway shuffle that beat the every-round counter leaves a back-counter 0.39 units per 100 rounds dealt. The interactive page has the same numbers with buttons for the depth and the sit-down count.
+
 Full results are in THEORY.md.
 
 ## Interactive page
 
-The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/index.html)) has the count chart, a bankroll calculator and a Kelly playground where you can watch 100 players bet on a biased coin. It reads the JSON results from the simulations, and it's plain HTML and JavaScript with no libraries.
+The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/index.html)) has the count chart, a sit-down chart you can switch between shoe depths, a bankroll calculator and a Kelly playground where you can watch 100 players bet on a biased coin. It reads the JSON results from the simulations, and it's plain HTML and JavaScript with no libraries.
 
 <img alt="The bankroll calculator on the interactive page" src="assets/page-bankroll.png" width="600">
 
@@ -75,7 +90,7 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 
 ## Project layout
 ```
-blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py   the blackjack simulations, in the order they build on each other
+blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
 docs/            the interactive page, its JSON results and the link preview
@@ -92,6 +107,9 @@ Simulation output goes to out/, which isn't committed.
 - [x] Bankroll risk for a counter: Kelly sizing by true count, chance of going broke (Dec 12)
 - [x] An interactive page for the results (Dec 12)
 - [x] Casinos that shuffle early, and back-counting as the answer (Dec 12)
+- [x] Which count to sit down at, scored per round dealt so watching costs time too, with buttons on the page (Dec 15)
+- [ ] Table hopping: a back-counter who watches two or three tables and walks to whichever count is highest
+- [ ] The best-case counter: index plays, 5 decks dealt and sitting down at +1 together, with its risk of ruin
 
 ## Done on Dec 11
 - [x] Added splits to blackjack and a new game (roulette martingale)

@@ -6,6 +6,7 @@ import blackjack
 import counting
 import indexes
 import penetration
+import wonging
 from bankroll import kelly_table
 
 
@@ -28,6 +29,27 @@ class Rules(unittest.TestCase):
         r = penetration.score(tcs, res)
         self.assertEqual(r["wong"]["share_played"], 0.5)
         self.assertAlmostEqual(r["wong"]["per_unit_bet_pct"], 100.0)   # won both rounds it played
+
+    def test_wonging_totals(self):
+        wonging.self_test()
+
+    def test_wonging_matches_round_by_round(self):
+        # scoring from the totals by count has to give the same answer as scoring each round
+        tcs = np.array([-7.2, -0.5, 0.3, 1.9, 2.4, 9.1])
+        res = np.array([-1.0, 1.5, -1.0, 2.0, -0.5, 1.0])
+        g = np.clip(np.floor(tcs), wonging.LO, wonging.HI).astype(int) - wonging.LO
+        k = len(wonging.COUNTS)
+        cnt = np.bincount(g, minlength=k).astype(float)
+        tot = np.bincount(g, res, minlength=k)
+        sq = np.bincount(g, res ** 2, minlength=k)
+        units = np.clip(np.floor(tcs), 1, 8)
+        for entry in (None, 0, 2):
+            play = np.ones(6, bool) if entry is None else np.floor(tcs) >= entry
+            won = np.where(play, units * res, 0.0)
+            s = wonging.score(cnt, tot, sq, entry)
+            self.assertAlmostEqual(s["per_100_dealt"], won.mean() * 100)
+            self.assertAlmostEqual(s["sd_per_round_dealt"], won.std())
+            self.assertAlmostEqual(s["share_played"], play.mean())
 
     def test_insurance_only_when_asked(self):
         class Fixed:

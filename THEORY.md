@@ -137,4 +137,34 @@
 - The back-counter's edge per dollar is much higher because they skip the rounds where the house is ahead. But at 3 decks they sit out four rounds in five, and a casino that spots someone joining only at good counts can stop them, which is why some tables have a "no mid-shoe entry" rule.
 - The 4.5 deck row is the same setup as section 5 with different random seeds. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
 
-Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, and the interactive page in `docs/`.
+## 9. When to sit down (Dec 15, 2026)
+- Why: in section 8 the back-counter made +1.04% to +2.00% of the money bet, far more than the counter who plays every round. But that's per dollar. The rounds they sit out still take time at the table, so it doesn't say who wins more for the hours put in.
+- Setup: wonging.py, same counter and the same four depths as section 8, new random seeds. 40,000,000 rounds per depth (`python wonging.py 40000000`, output in out/wonging.txt). Each choice is scored per round dealt, whether the counter plays it or only watches, so time at the table is the same for everyone. Sit-down counts tried: every round, then 0, +1, +2, +3 and +4 (true count rounded down).
+- How: each worker adds up the rounds by true count (count of rounds, total result, total of squared results). The bet is the same within each group, so any sit-down count is scored exactly from those totals, and the page recomputes them live. A test checks the totals give the same answer as scoring round by round.
+
+Units won per 100 rounds dealt (95% range about ± 0.02 to 0.06):
+
+| Decks dealt | Every round | 0 or more | +1 or more | +2 or more | +3 or more | +4 or more |
+|---|---|---|---|---|---|---|
+| 3 of 6 | -0.15 | +0.35 | **+0.39** | +0.33 | +0.22 | +0.12 |
+| 4 of 6 | +0.12 | +0.71 | **+0.73** | +0.67 | +0.53 | +0.40 |
+| 4.5 of 6 | +0.33 | +0.96 | **+0.99** | +0.92 | +0.77 | +0.62 |
+| 5 of 6 | +0.62 | +1.33 | **+1.35** | +1.28 | +1.14 | +0.99 |
+
+Rounds dealt until 95% of counters are ahead:
+
+| Decks dealt | Every round | +1 or more | +4 or more |
+|---|---|---|---|
+| 3 of 6 | never | 172,683 | 543,398 |
+| 4 of 6 | 5,464,746 | 91,885 | 170,564 |
+| 4.5 of 6 | 876,639 | 67,863 | 109,129 |
+| 5 of 6 | 296,550 | 48,228 | 65,057 |
+
+- Sitting down at +1 wins the most per round dealt at every depth, and it also gets 95% of counters ahead soonest. At 4.5 decks it makes 0.99 units per 100 rounds dealt against 0.33 for playing every round, three times as much, and needs about 68,000 rounds instead of 877,000.
+- 0 and +1 are close (0.96 against 0.99 at 4.5 decks), so I measured the rounds with a true count between 0 and +1 on their own. With a 1 unit bet they lost 0.14% (± 0.06) at 3 decks, 0.09% (± 0.07) at 4, 0.10% (± 0.07) at 4.5 and 0.10% (± 0.07) at 5. All four ranges stay below zero, so those rounds are worth skipping. This fits section 5, where the edge crossed zero at about +0.7.
+- Waiting for a higher count raises the return on the money bet (+1.95% at +1 up to +2.94% at +4, with 5 decks) but the counter plays so few rounds that the total won drops, from 1.35 to 0.99 units per 100 rounds dealt.
+- The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.33).
+- Every-round and +1 rows here repeat section 8 with different seeds: 4.5 decks every round gives +0.24% of the money bet here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
+- What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
+
+Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, and the interactive page in `docs/`.

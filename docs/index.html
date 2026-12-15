@@ -145,6 +145,7 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
 #kelly td,#kelly th{font-size:12px;white-space:normal;padding:8px 2px}
 #kelly tr td:first-child:before{display:none}
 #kelly th{line-height:1.2}#kelly td:last-child{max-width:64px}
+#entry button,#depth button{min-width:40px;padding:7px 10px}
 }
 [hidden]{display:none !important}
 </style>
@@ -163,6 +164,7 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
     <p class="lede">I simulated 40 million rounds of six-deck blackjack. Counting cards and varying the bet gave the player a small edge. Even then, a bad run could wipe out the bankroll.</p>
     <nav aria-label="On this page">
       <a href="#counts">Counting</a>
+      <a href="#wong">Sitting down</a>
       <a href="#risk">Bankroll</a>
       <a href="#bets">Kelly bets</a>
       <a href="#play">Coin toss</a>
@@ -180,6 +182,20 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
     <p class="sub"><span id="count-result"></span> The true count is the Hi-Lo running count divided by the number of decks left. Select a bar or use the arrow keys to see its margin of error.</p>
     <div class="panel"><svg id="edge" viewBox="0 0 700 310" role="group" aria-label="Bar chart of player edge by true count"></svg>
       <p class="note">40,000,000 simulated rounds. Rules: dealer stands on soft 17, blackjack pays 3:2, double after split, late surrender, 75% of the shoe dealt.</p></div>
+  </section>
+
+  <section id="wong">
+    <h2>When should a counter sit down?</h2>
+    <p class="sub">A back-counter watches the table and only bets once the true count is high enough. Their edge per dollar goes up, but the rounds they watch still take time. Here every choice is scored per round dealt, played or not. Pick how deep the dealer goes before shuffling and the count you sit down at.</p>
+    <div class="panel">
+      <div class="controls">
+        <div><label>Decks dealt out of 6</label><div class="seg" id="depth" role="group" aria-label="Decks dealt before the shuffle"></div></div>
+        <div><label>Sit down at</label><div class="seg" id="entry" role="group" aria-label="True count to sit down at"></div></div>
+      </div>
+      <svg id="wongChart" viewBox="0 0 700 260" role="group" aria-label="Units won per 100 rounds dealt for each sit-down count"></svg>
+      <div class="results" id="wongStats"></div>
+      <p class="note" id="wongNote"></p>
+    </div>
   </section>
 
   <section id="risk">
@@ -308,16 +324,17 @@ function barPath(x, w, y0, y1, r = 4) {
   return `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 - r}V${y0}Z`;
 }
 
-Promise.all(["counting", "bankroll", "indexes"].map(async name => {
+Promise.all(["counting", "bankroll", "indexes", "wonging"].map(async name => {
   const response = await fetch("data/" + name + ".json");
   if (!response.ok) throw new Error("Could not load " + name);
   return response.json();
 }))
-  .then(([counting, bankroll, indexes]) => {
+  .then(([counting, bankroll, indexes, wonging]) => {
     const one = counting.buckets.find(row => row.tc === 1);
     if (one) $("#count-result").textContent = "At a true count of +1, the player's edge was " + pct(one.edge) + ".";
     tiles(counting, indexes);
     edgeChart(counting);
+    wongTool(wonging);
     ruinTool(counting, bankroll);
     kellyTable(bankroll);
     coinTool();
@@ -362,6 +379,74 @@ function edgeChart(c, again) {
   el("text", { x: L + 8, y: y(3.4), "font-size": 13, fill: C("ink3") }, svg, "above zero: player ahead");
   el("text", { x: W - R - 8, y: y(-3.9), "font-size": 13, fill: C("ink3"), "text-anchor": "end" }, svg, "below zero: house ahead");
   el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, "true count before the deal");
+}
+
+// scores one sit-down count from the totals by true count, the same sums as score() in wonging.py
+function wongScore(w, row, entry) {
+  const c = row.by_count;
+  let n = 0, won = 0, wonSq = 0, bet = 0, played = 0;
+  w.counts.forEach((tc, i) => {
+    n += c.count[i];
+    if (entry !== null && tc < entry) return;
+    const u = Math.min(Math.max(tc, 1), w.spread_cap);
+    won += u * c.total[i]; wonSq += u * u * c.total_sq[i]; bet += u * c.count[i]; played += c.count[i];
+  });
+  const mean = won / n, sd = Math.sqrt(wonSq / n - mean * mean);
+  return { entry, played: played / n, pctBet: won / bet * 100, per100: mean * 100, ci100: 1.96 * sd / Math.sqrt(n) * 100,
+           r95: mean > 0 ? (1.645 * sd / mean) ** 2 : null };
+}
+
+function wongTool(w) {
+  const entries = [null, 0, 1, 2, 3, 4];
+  const name = e => e === null ? "every round" : e === 0 ? "0 or more" : "+" + e + " or more";
+  let depth = 2, pick = 2;
+  function seg(box, labels, get, set) {
+    labels.forEach((lab, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = lab;
+      btn.setAttribute("aria-pressed", i === get());
+      btn.onclick = () => { set(i); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === btn)); draw(); };
+      box.appendChild(btn);
+    });
+  }
+  seg($("#depth"), w.depths.map(r => String(r.decks_dealt)), () => depth, i => depth = i);
+  seg($("#entry"), entries.map(e => e === null ? "Always" : e === 0 ? "0" : "+" + e), () => pick, i => pick = i);
+
+  function draw() {
+    const row = w.depths[depth], all = entries.map(e => wongScore(w, row, e));
+    const svg = $("#wongChart"), H = 260, L = 46, R = 10, T = 18, B = 48, W = fit(svg, H);
+    const top = Math.max(...w.depths.flatMap(r => entries.map(e => { const s = wongScore(w, r, e); return s.per100 + s.ci100; })));
+    const lo = -0.4, hi = Math.ceil(top * 4) / 4;
+    const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    for (let v = 0; v <= hi + 1e-9; v += 0.25) {
+      el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? C("ink2") : C("grid") }, svg);
+      if (Math.abs(v * 2 - Math.round(v * 2)) < 1e-9) el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg, v === 0 ? "0" : "+" + v.toFixed(1));
+    }
+    const step = (W - L - R) / all.length, bw = Math.min(46, step * .6);
+    all.forEach((s, i) => {
+      const x = L + i * step + (step - bw) / 2, v = Math.max(lo, s.per100);
+      const on = i === pick;
+      el("path", { d: barPath(x, bw, y(0), y(v)), fill: s.per100 > 0 ? C("gold") : C("sea"), opacity: on ? 1 : .45 }, svg);
+      const ly = v >= 0 ? y(v) - 6 : y(v) + 14;
+      el("text", { x: x + bw / 2, y: ly, "text-anchor": "middle", "font-size": 12, fill: C("ink"), "font-weight": on ? 600 : 400 }, svg, minus((s.per100 > 0 ? "+" : "") + s.per100.toFixed(2)));
+      el("text", { x: x + bw / 2, y: H - B + 18, "text-anchor": "middle", fill: on ? C("ink") : C("ink2") }, svg, i === 0 ? "always" : i === 1 ? "0" : "+" + entries[i]);
+      const hit = el("rect", { x: L + i * step, y: T, width: step, height: H - T - B, fill: "transparent" }, svg);
+      const html = `<b>Sit down at ${name(s.entry)}</b><br>${minus((s.per100 > 0 ? "+" : "") + s.per100.toFixed(3))} units per 100 rounds dealt (±${s.ci100.toFixed(3)})<br>plays ${(s.played * 100).toFixed(1)}% of rounds`;
+      inspectMark(hit, html);
+      hit.addEventListener("mousemove", e => showTip(e, html));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+    el("text", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle" }, svg, W < 500 ? "true count to sit down at" : "true count to sit down at (units won per 100 rounds dealt)");
+    const s = all[pick];
+    $("#wongStats").innerHTML = `
+      <div><b>${(s.played * 100).toFixed(1)}%</b><span>of rounds played</span></div>
+      <div><b>${pct(s.pctBet)}</b><span>return on the money bet</span></div>
+      <div><b>${minus((s.per100 > 0 ? "+" : "") + s.per100.toFixed(2))}</b><span>units won per 100 rounds dealt, played or watched</span></div>
+      <div><b>${s.r95 ? Math.round(s.r95).toLocaleString() : "never"}</b><span>rounds dealt until 95% of counters are ahead</span></div>`;
+    $("#wongNote").textContent = `${(row.rounds / 1e6).toFixed(0)} million simulated rounds at each depth. Bets go from 1 unit at true count +1 or lower up to 8 units at +8. Faded bars are the other choices at the same depth.`;
+  }
+  draw();
+  redraw.push(draw);
 }
 
 function ruinTool(c, b) {
