@@ -79,7 +79,7 @@ blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py   the blackja
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
 docs/            the interactive page, its JSON results and the link preview
-docs/banner.webp  a smaller copy of the Blender render for the page
+docs/*.webp      smaller copies of the Blender banner and the three posters for the page
 tests/           unit tests, run on every push
 assets/          charts, posters and screenshots, including blackjack-page.png
 THEORY.md        the maths and full results for every experiment
