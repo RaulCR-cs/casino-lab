@@ -134,7 +134,7 @@
 
 - The flat bet stays around -0.35% at every depth. A player who never changes the bet gets nothing from the count, so how deep the dealer goes doesn't matter to them.
 - Shuffling at halfway turns the counter's +0.28% into -0.15%. Each extra deck dealt is worth more the deeper you go: about +0.25% from 3 to 4 decks and about +0.37% from 4 to 5.
-- The back-counter's edge per dollar is much higher because they skip the rounds where the house is ahead. The catch is time: at 3 decks they sit out four rounds in five, and a casino that spots someone joining only at good counts can stop them, which is why some tables have a "no mid-shoe entry" rule.
+- The back-counter's edge per dollar is much higher because they skip the rounds where the house is ahead. But at 3 decks they sit out four rounds in five, and a casino that spots someone joining only at good counts can stop them, which is why some tables have a "no mid-shoe entry" rule.
 - The 4.5 deck row is the same setup as section 5 with different random seeds. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
 
 Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, and the interactive page in `docs/`.
