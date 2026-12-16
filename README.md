@@ -13,7 +13,7 @@ pip install -r requirements.txt
 python dice.py       # re-roll game, the maths says you average 4.25
 python kelly.py      # how much to bet with an edge, saves out/kelly.png
 python blackjack.py  # full basic strategy (splits, surrender) vs copying the dealer, saves out/blackjack.png
-python roulette.py   # martingale on red: theory vs simulation, saves out/roulette.png
+python roulette.py   # double your bet on red after every loss: theory vs simulation, saves out/roulette.png
 python chart_blackjack.py  # redraws assets/blackjack.png from the blackjack results (needs Playwright)
 python counting.py   # Hi-Lo card counting in a real 6-deck shoe, saves out/counting.json
 python chart_counting.py   # draws assets/counting.png from the counting results (needs Playwright)
@@ -31,7 +31,7 @@ python -m unittest discover -s tests -t .
   <img alt="Blackjack: average return per hand for four strategies, 3 million hands each" src="assets/blackjack.png" width="600">
 </picture>
 
-Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11x faster. The Wizard of Odds house edge calculator gives 0.43% for the same rules with 8 decks, which is inside my margin of error.
+Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11 times faster. The Wizard of Odds house edge calculator gives 0.43% for the same rules with 8 decks, which is inside my margin of error.
 
 ## Card counting
 
@@ -42,7 +42,7 @@ blackjack.py uses an infinite deck, so counting cards can't help there. counting
   <img alt="Blackjack player edge by Hi-Lo true count, 40 million rounds from a 6-deck shoe" src="assets/counting.png" width="600">
 </picture>
 
-Over 40 million rounds, each +1 of true count was worth 0.54% to the player, close to the 0.5% rule of thumb in counting books. Betting 1 unit at low counts and up to 8 at high ones turned a 0.38% loss into a 0.23% gain on the money bet. It still takes about a million rounds before 95% of counters would be ahead.
+Over 40 million rounds, each +1 on the true count (the count divided by the decks left) was worth 0.54% to the player, close to the 0.5% rule of thumb in counting books. Betting 1 unit at low counts and up to 8 at high ones turned a 0.38% loss into a 0.23% gain on the money bet. It still takes about a million rounds before 95% of counters would be ahead.
 
 Changing a few plays when the count is high (the famous list is called the Illustrious 18) added another 0.20%. You need a lot of money behind you though. Even with 1,000 minimum bets in the bank there's still a 17% chance you go broke at some point.
 
@@ -70,7 +70,7 @@ Only sitting down at good counts wins more per dollar, but you spend most of the
 
 Sitting down at +1 came out best at every depth. At 4.5 decks that's 0.99 units per 100 rounds dealt, three times what playing every round makes (0.33). Waiting for +4 wins more per dollar, but you only play 4.6% of rounds so the total drops to 0.62.
 
-Even the halfway shuffle still leaves a back-counter 0.39 units per 100 rounds. The interactive page has buttons to try each depth and sit-down count.
+Even with the halfway shuffle, a counter who waits for good counts still makes 0.39 units per 100 rounds. The interactive page has buttons to try each depth and sit-down count.
 
 Full results are in THEORY.md.
 
@@ -106,9 +106,9 @@ Simulation output goes to out/, which isn't committed.
 - [x] Changing plays at high counts (Dec 12)
 - [x] How big a bankroll a counter needs (Dec 12)
 - [x] An interactive page for the results (Dec 12)
-- [x] Casinos that shuffle early, and back-counting as the answer (Dec 12)
+- [x] Casinos that shuffle early, and only sitting down at good counts as the answer (Dec 12)
 - [x] Which count to sit down at, with buttons on the page (Dec 15)
-- [ ] Table hopping: a back-counter who watches two or three tables and walks to whichever count is highest
+- [ ] Table hopping: a counter who watches two or three tables and walks to whichever count is highest
 - [ ] Everything at once: changed plays, a deep shoe and sitting down at +1, and how likely that counter is to go broke
 
 ## Done on Dec 11

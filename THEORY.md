@@ -27,7 +27,7 @@
   - full basic strategy, no surrender: **-0.51%** (± 0.13%)
   - simplified strategy from Dec 10 (no splits, no soft doubles): **-1.29%** (± 0.12%)
   - copy the dealer (hit under 17): **-5.63%** (± 0.11%)
-- Copying the dealer loses about 11x faster than full basic strategy.
+- Copying the dealer loses about 11 times faster than full basic strategy.
 - Why copying the dealer is bad: you bust first, and a bust loses even if the dealer busts later.
 - Correction to Dec 10: the old code let a 3-card 21 tie with a dealer blackjack (it should lose). That bug was worth about +0.5%, which is why the old run showed -0.75% for the simplified strategy. Rerunning the old code with 2 million hands gave -0.88% and -0.76%; the fixed code gives -1.29%.
 - Checked against the Wizard of Odds house edge calculator on Dec 11, 2026, with the same rules. It has no infinite deck option so I used 8 decks. It gives 0.433% without surrender and 0.357% with it, and my -0.51% and -0.39% are both within ± 0.13% of those. An infinite deck should be a bit worse for the player than 8 decks anyway.
@@ -135,11 +135,11 @@
 - The flat bet stays around -0.35% at every depth. A player who never changes the bet gets nothing from the count, so how deep the dealer goes doesn't matter to them.
 - Shuffling at halfway turns the counter's +0.28% into -0.15%. Each extra deck dealt is worth more the deeper you go: about +0.25% from 3 to 4 decks and about +0.37% from 4 to 5.
 - The back-counter's edge per dollar is much higher because they skip the rounds where the house is ahead. But at 3 decks they sit out four rounds in five, and a casino that spots someone joining only at good counts can stop them, which is why some tables have a "no mid-shoe entry" rule.
-- The 4.5 deck row is the same setup as section 5 with different random seeds. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
+- The 4.5 deck row is the same setup as section 5 on a different random run. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
 
 ## 9. When to sit down (Dec 15, 2026)
 - Why: in section 8 the back-counter made +1.04% to +2.00% of the money bet, far more than the counter who plays every round. But that's per dollar. The rounds they sit out still take time at the table, so it doesn't say who wins more for the hours put in.
-- Setup: wonging.py, same counter and the same four depths as section 8, new random seeds. 40,000,000 rounds per depth (`python wonging.py 40000000`, output in out/wonging.txt). Each choice is scored per round dealt, whether the counter plays it or only watches, so time at the table is the same for everyone. Sit-down counts tried: every round, then 0, +1, +2, +3 and +4 (true count rounded down).
+- Setup: wonging.py, same counter and the same four depths as section 8, on a new random run. 40,000,000 rounds per depth (`python wonging.py 40000000`, output in out/wonging.txt). Each choice is scored per round dealt, whether the counter plays it or only watches, so time at the table is the same for everyone. Sit-down counts tried: every round, then 0, +1, +2, +3 and +4 (true count rounded down).
 - How: rounds get added up by true count, so any sit-down count can be scored straight from the totals. The page does the same live, and a test checks it matches scoring round by round.
 
 Units won per 100 rounds dealt (95% range about ± 0.02 to 0.06):
@@ -164,7 +164,7 @@ Rounds dealt until 95% of counters are ahead:
 - 0 and +1 are close (0.96 against 0.99 at 4.5 decks), so I measured the rounds with a true count between 0 and +1 on their own. With a 1 unit bet they lost 0.14% (± 0.06) at 3 decks, 0.09% (± 0.07) at 4, 0.10% (± 0.07) at 4.5 and 0.10% (± 0.07) at 5. All four ranges stay below zero, so those rounds are worth skipping. This fits section 5, where the edge crossed zero at about +0.7.
 - Waiting for a higher count raises the return on the money bet (+1.95% at +1 up to +2.94% at +4, with 5 decks) but the counter plays so few rounds that the total won drops, from 1.35 to 0.99 units per 100 rounds dealt.
 - The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.33).
-- Every-round and +1 rows here repeat section 8 with different seeds: 4.5 decks every round gives +0.24% of the money bet here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
+- Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the money bet here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
 - What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
 
 Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, and the interactive page in `docs/`.
