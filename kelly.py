@@ -1,5 +1,5 @@
-"""Biased coin: you win 55% of the time, even-money payout. How much should you bet?
-Kelly says bet 2p - 1 = 10% of your bankroll. Simulate a few fractions."""
+"""biased coin: you win 55% of the time, even money. how much should you bet?
+kelly says 2p - 1 = 10% of your bankroll. trying a few fractions."""
 import os
 import numpy as np
 import matplotlib.pyplot as plt

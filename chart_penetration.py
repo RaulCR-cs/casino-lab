@@ -1,9 +1,9 @@
-"""Draws assets/penetration.png (and a dark-mode version) from the results penetration.py saves.
+"""draws assets/penetration.png (and a dark one) from what penetration.py saves
 
   python penetration.py 40000000   # writes out/penetration.json
   python chart_penetration.py      # writes assets/penetration.svg, assets/penetration.png, assets/penetration-dark.png
 
-Same look as chart_counting.py: plain SVG from the numbers, Playwright for the PNGs.
+same look as chart_counting.py
 """
 import json
 import pathlib
@@ -24,7 +24,7 @@ def y(v):
 
 
 def bar_path(x0, v, r=4):
-    """Bar from the zero line to v, BAR wide starting at x0, rounded at the data end."""
+    """bar from the zero line to v, BAR wide starting at x0, rounded at the data end"""
     x1, y0, y1 = x0 + BAR, y(0), y(v)
     r = min(r, abs(y1 - y0) / 2, BAR / 2)
     if v >= 0:
@@ -35,7 +35,7 @@ def bar_path(x0, v, r=4):
 
 
 def pct_of_bet(s):
-    """Edge as % of money bet and its 95% range (the round's range scaled by the average bet)."""
+    """edge as % of money bet plus its 95% range (the round's range scaled by the average bet)"""
     return s["per_unit_bet_pct"], s["per_round_ci95"] / s["avg_bet"] * 100
 
 

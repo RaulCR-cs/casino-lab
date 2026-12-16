@@ -1,17 +1,16 @@
-"""Card counting: can the Hi-Lo count beat a real 6-deck shoe?
+"""card counting: can hi-lo actually beat a real 6-deck shoe?
 
-blackjack.py uses an infinite deck, where every card is a fresh draw and counting is
-useless. A real shoe remembers what has been dealt. When lots of small cards are gone,
-the rest is rich in 10s and aces, and that helps the player (more blackjacks paid 3:2,
-better doubles, the dealer busts more).
+blackjack.py uses an infinite deck, where every card is a fresh draw so counting does nothing.
+a real shoe remembers what's been dealt. once a lot of small cards are gone the rest is rich in
+10s and aces, which helps the player (more 3:2 blackjacks, better doubles, dealer busts more).
 
-Hi-Lo: +1 for 2 to 6, 0 for 7 to 9, -1 for 10s and aces. Running count divided by the
-decks left is the true count. Rule of thumb from counting books: each +1 of true count
-is worth about +0.5% to the player. This script checks that, then tests bet spreads.
+hi-lo: +1 for 2 to 6, 0 for 7 to 9, -1 for 10s and aces. running count over decks left is the
+true count. the counting books say each +1 of true count is worth about +0.5% to the player.
+this checks that, then tries some bet spreads.
 
-Same rules as blackjack.py (S17, 3:2, DAS, split to 4, late surrender), full basic
-strategy with surrender, no count-based changes to how hands are played.
-Shoe: 6 decks, reshuffled once 75% has been dealt. One player at the table.
+same rules as blackjack.py (S17, 3:2, DAS, split to 4, late surrender), full basic strategy with
+surrender, no count-based playing changes. shoe: 6 decks, reshuffled once 75% is dealt. one
+player at the table.
 
   python counting.py            # 2 million rounds, about 10 seconds
   python counting.py 20000000   # the run in THEORY.md (8 processes)
@@ -32,7 +31,7 @@ TC_MIN, TC_MAX = -5, 6           # true counts past these are grouped into the e
 
 
 class CountingShoe:
-    """A finite shoe that keeps the Hi-Lo running count of every card dealt."""
+    """a finite shoe that keeps the hi-lo running count of every card dealt"""
     def __init__(self, decks, penetration, seed):
         self.rng = np.random.default_rng(seed)
         self.cards = DECK * decks
@@ -54,7 +53,7 @@ class CountingShoe:
 
 
 def run(args):
-    """Plays n rounds; returns the true count before each round and the round's result."""
+    """plays n rounds, returns the true count before each round and how the round went"""
     n, seed = args
     shoe = CountingShoe(DECKS, PENETRATION, seed)
     tcs, results = np.empty(n), np.empty(n)
@@ -82,7 +81,7 @@ def self_test():
 
 
 def spread_stats(units, results):
-    """units: bet in units for each round; results: result per unit bet."""
+    """units: bet in units each round. results: result per unit bet"""
     won = units * results
     mean, sd = won.mean(), won.std()
     return {
@@ -92,7 +91,7 @@ def spread_stats(units, results):
         "per_unit_bet_pct": won.sum() / units.sum() * 100,
         "sd_per_round": sd,
         # rounds until the expected win is 1.645 standard deviations above zero,
-        # so about 95% of players would be ahead
+        # i.e. about 95% of players would be ahead
         "rounds_to_95pct_ahead": (1.645 * sd / mean) ** 2 if mean > 0 else None,
     }
 
@@ -131,7 +130,7 @@ if __name__ == "__main__":
     print(f"     break-even true count about {-intercept / slope:+.1f}")
 
     # bet spreads: 1 unit at true count +1 or lower, then one more unit per count, up to a cap.
-    # Bet size doesn't change which cards come out, so every spread is scored on the same rounds.
+    # bet size doesn't change which cards come out, so every spread gets scored on the same rounds.
     spreads = {}
     tc_floor = np.floor(tcs)
     for cap in (1, 4, 8, 12):

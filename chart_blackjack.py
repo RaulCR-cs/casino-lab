@@ -1,10 +1,10 @@
-"""Draws assets/blackjack.png (and a dark-mode version) from the results blackjack.py saves.
+"""draws assets/blackjack.png (and a dark one) from what blackjack.py saves
 
   python blackjack.py 3000000     # writes out/blackjack.json
   python chart_blackjack.py       # writes assets/blackjack.svg, assets/blackjack.png, assets/blackjack-dark.png
 
-The chart is plain SVG built from the numbers; Playwright (pip install playwright,
-then `playwright install chromium`) turns it into PNGs, 400px wide at 3x.
+plain svg from the numbers, then playwright (pip install playwright, then
+`playwright install chromium`) turns it into pngs, 400px wide at 3x
 """
 import json
 import pathlib
@@ -35,7 +35,7 @@ def fmt(v):
 
 
 def bar_path(x_end, y, h, x0=RIGHT, r=4):
-    """Bar growing left from the zero baseline: rounded at the data end, square at the baseline."""
+    """bar growing left from zero: rounded at the data end, square at the baseline"""
     r = min(r, (x0 - x_end) / 2, h / 2)
     return (f"M{x0},{y} H{x_end + r:.2f} A{r},{r} 0 0 0 {x_end:.2f},{y + r} "
             f"V{y + h - r} A{r},{r} 0 0 0 {x_end + r:.2f},{y + h} H{x0} Z")

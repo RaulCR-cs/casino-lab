@@ -1,13 +1,13 @@
-"""Penetration: how much does it hurt a counter when the casino shuffles early?
+"""penetration: how much does it hurt a counter when the casino shuffles early?
 
-counting.py deals 75% of a 6-deck shoe before shuffling. The casino picks that number
-(where the dealer puts the cut card), and it's the cheapest defence they have: big true
-counts only show up late in the shoe, once enough cards are gone for the mix to be lopsided.
+counting.py deals 75% of a 6-deck shoe before shuffling. the casino picks that (where the dealer
+puts the cut card) and it's the cheapest defence they've got. big true counts only show up late
+in the shoe, once enough cards are gone for the mix to get lopsided.
 
-This plays the same counter (Hi-Lo, full basic strategy, 1 to 8 spread, no index plays)
-at several cut card depths and compares what's left of the edge. It also scores a counter
-who only sits down when the true count is +1 or higher (back-counting, or "wonging", after
-Stanford Wong), since that's the usual answer to a shoe that's shuffled early.
+this plays the same counter (hi-lo, full basic strategy, 1 to 8 spread, no index plays) at a few
+cut card depths and compares what's left of the edge. it also scores a counter who only sits
+down at true count +1 or higher (back-counting, or "wonging" after stanford wong), since that's
+the usual answer to a shoe that gets shuffled early.
 
   python penetration.py            # 2 million rounds per depth, about a minute
   python penetration.py 40000000   # the run in THEORY.md
@@ -22,14 +22,14 @@ import numpy as np
 from blackjack import full_basic, play_round
 from counting import DECKS, CountingShoe, spread_stats
 
-# share of the shoe dealt before the shuffle. Above about 85% a round with several splits
-# could run past the end of the shoe, so the deepest setting is 5 decks out of 6.
+# share of the shoe dealt before the shuffle. past about 85% a round with a few splits
+# could run off the end of the shoe, so the deepest setting is 5 decks out of 6.
 DEPTHS = [0.50, 2 / 3, 0.75, 5 / 6]
 CAP = 8                                # the 1 to 8 spread from counting.py
 
 
 def run(args):
-    """Plays n rounds at one cut card depth; returns the true count before each round and its result."""
+    """plays n rounds at one cut card depth, returns the true count before each round and its result"""
     n, depth, seed = args
     shoe = CountingShoe(DECKS, depth, seed)
     tcs, results = np.empty(n), np.empty(n)
@@ -42,7 +42,7 @@ def run(args):
 
 
 def score(tcs, res):
-    """Everything the README and chart need for one depth."""
+    """everything the readme and chart need for one depth"""
     tc = np.floor(tcs)
     units = np.clip(tc, 1, CAP)
     spread = spread_stats(units, res)

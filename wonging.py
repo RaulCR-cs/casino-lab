@@ -1,18 +1,18 @@
-"""Wonging: at what true count should a back-counter sit down?
+"""wonging: what true count should a back-counter sit down at?
 
-penetration.py showed that a counter who only plays at true count +1 or more makes far
-more per dollar bet than one who plays every round. But the rounds they watch still take
-time at the table. Here every option is scored per round dealt, played or not, which is
-the fair way to compare them if time is what the counter is short of.
+penetration.py showed a counter who only plays at true count +1 or more makes way more per dollar
+bet than one who plays every round. but the rounds they sit out watching still take time. so here
+everything's scored per round dealt, played or not, which is the fair way to compare if time is
+what the counter's short on.
 
-The entry counts tried are: play every round, then sit in at 0, +1, +2, +3 and +4. Same
-counter as penetration.py (Hi-Lo, full basic strategy with surrender, 1 to 8 spread, no
-index plays) at the same four cut card depths.
+entry counts tried: play every round, then sit in at 0, +1, +2, +3 and +4. same counter as
+penetration.py (hi-lo, full basic strategy with surrender, 1 to 8 spread, no index plays) at the
+same four cut card depths.
 
-Instead of keeping every round, each worker adds up the rounds by true count (rounded
-down), keeping the count, the total result and the total of squared results. The bet is
-the same for every round in a group, so any entry count and any spread up to 1 to 8 can be
-scored from those totals exactly. The interactive page uses the same totals.
+instead of keeping every round, each worker adds the rounds up by true count (rounded down):
+the count, the total result and the total of squared results. the bet's the same for every
+round in a group, so any entry count and any spread up to 1 to 8 can be scored exactly from
+those totals. the web page uses the same totals.
 
   python wonging.py            # 2 million rounds per depth, about a minute
   python wonging.py 40000000   # the run in THEORY.md
@@ -34,7 +34,7 @@ ENTRIES = [None, 0, 1, 2, 3, 4]        # None means play every round
 
 
 def run(args):
-    """Plays n rounds at one depth; returns rounds, total result and total squared result by true count."""
+    """plays n rounds at one depth, returns rounds, total result and total squared result by true count"""
     n, depth, seed = args
     shoe = CountingShoe(DECKS, depth, seed)
     k = len(COUNTS)
@@ -51,9 +51,9 @@ def run(args):
 
 
 def score(cnt, tot, sq, entry, cap=CAP):
-    """Scores one entry count from the totals. Rounds below the entry are watched, not played.
+    """scores one entry count from the totals. rounds below the entry get watched, not played.
 
-    Everything here is per round dealt, so watching costs the same time as playing.
+    all per round dealt, so watching costs the same time as playing.
     """
     tc = np.array(COUNTS)
     units = np.clip(tc, 1, cap)
@@ -72,7 +72,7 @@ def score(cnt, tot, sq, entry, cap=CAP):
         "per_100_dealt_ci95": 1.96 * (var / n) ** 0.5 * 100,
         "sd_per_round_dealt": var ** 0.5,
         # rounds dealt until the expected win is 1.645 standard deviations above zero,
-        # so about 95% of counters would be ahead (same rule as counting.py)
+        # i.e. about 95% of counters would be ahead (same rule as counting.py)
         "rounds_to_95pct_ahead": 1.645 ** 2 * var / mean ** 2 if mean > 0 else None,
     }
 
@@ -81,7 +81,7 @@ def self_test():
     # every round lands in exactly one group, and no round wins or loses more than 8 units
     cnt, tot, sq = run((3000, 0.75, 5))
     assert cnt.sum() == 3000 and np.all(np.abs(tot) <= 8 * cnt) and np.all(sq <= 64 * cnt)
-    # made-up totals where the answer is easy to work out by hand
+    # made up totals where the answer's easy to work out by hand
     cnt, tot, sq = np.zeros(len(COUNTS)), np.zeros(len(COUNTS)), np.zeros(len(COUNTS))
     i0, i2 = COUNTS.index(0), COUNTS.index(2)
     cnt[i0], tot[i0], sq[i0] = 80, -8, 80       # 80 rounds at count 0, lose 0.1 each on average

@@ -1,11 +1,11 @@
-"""Roulette martingale: bet 1 on red, double after every loss, go back to 1 after a win.
-European wheel (one green zero): red wins 18/37 of the time and pays 1:1.
+"""roulette martingale: bet 1 on red, double after every loss, back to 1 after a win.
+european wheel (one green zero): red wins 18/37 of the time and pays 1:1.
 
-Setup: start with 1,023 units, which covers 10 bets in a row (1+2+4+...+512 = 1,023).
-Goal: win 100 units, then walk away. If you lose 10 spins in a row you can't cover
+start with 1,023 units, enough for 10 bets in a row (1+2+4+...+512 = 1,023).
+goal is +100 units then walk away. lose 10 spins in a row and you can't cover
 the next bet (1,024), so you stop.
 
-Theory first, then a spin-by-spin simulation, then a chart.
+theory first, then a spin by spin sim, then a chart.
 """
 import numpy as np
 import matplotlib
@@ -30,7 +30,7 @@ spins_bet = np.array([Q ** j * 2 ** j for j in range(K)])
 exp_bet_per_cycle = spins_bet.sum()
 # how many cycles you play on average (the last one may be the bust)
 exp_cycles = p_goal * GOAL + np.sum(p_bust_after_n * (n + 1))
-exp_wagered = exp_cycles * exp_bet_per_cycle      # Wald's identity: cycles are independent of the future
+exp_wagered = exp_cycles * exp_bet_per_cycle      # wald's identity: cycles don't depend on the future
 print("THEORY")
 print(f"  chance of losing 10 in a row:   {q_bust:.5f} (1 in {1 / q_bust:,.0f})")
 print(f"  chance of reaching +{GOAL}:        {p_goal:.4f}")

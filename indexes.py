@@ -1,18 +1,17 @@
-"""Index plays: how much do the Illustrious 18 and the Fab 4 add on top of counting?
+"""index plays: how much do the illustrious 18 and fab 4 add on top of counting?
 
-counting.py plays perfect basic strategy at every count and only changes the bet. Counters
-also change a few plays when the count says so. The best known list is Don Schlesinger's
-Illustrious 18 (from Blackjack Attack), plus the Fab 4 surrenders. Insurance at true count
-+3 or more is the first entry.
+counting.py plays perfect basic strategy at every count and only changes the bet. real counters
+also change a few plays when the count says so. the best known list is don schlesinger's
+illustrious 18 (from blackjack attack), plus the fab 4 surrenders. insurance at true count +3
+or more is the first one.
 
-To measure a small gain without billions of rounds, every round is played twice from the
-same point in the shoe: once with basic strategy, once with the index plays. Both see the
-same cards until a deviation changes things, so the difference between them has far less
-noise than two separate runs would. The shoe then carries on from where the index version
-left it.
+to measure a small gain without billions of rounds, every round gets played twice from the same
+spot in the shoe: once with basic strategy, once with the index plays. both see the same cards
+until a deviation changes things, so the difference has way less noise than two separate runs.
+the shoe then carries on from wherever the index version left it.
 
-The count used for each decision is what a player could see: every card dealt so far except
-the dealer's hole card.
+the count used for each decision is what a player could actually see: every card dealt so far
+except the dealer's hole card.
 
   python indexes.py            # 4 million rounds, about a minute
   python indexes.py 20000000   # the run in THEORY.md
@@ -36,7 +35,7 @@ INSURE_AT = 3
 
 
 class VisibleShoe(CountingShoe):
-    """Counts every card, but can also report the count without the dealer's hole card."""
+    """counts every card, but can also give the count without the dealer's hole card"""
     def start_round(self):
         self.round_cards = []
 
@@ -51,7 +50,7 @@ class VisibleShoe(CountingShoe):
 
 
 def with_indexes(shoe):
-    """Basic strategy plus the Illustrious 18 and Fab 4, reading the count from the shoe."""
+    """basic strategy plus the illustrious 18 and fab 4, reading the count off the shoe"""
     def strategy(hand, up, can_double, can_split, can_surrender):
         move = full_basic(hand, up, can_double, can_split, can_surrender)
         t, soft = total(hand)
@@ -80,7 +79,7 @@ def with_indexes(shoe):
 
 
 def run(args):
-    """Returns, per round: true count before the deal, basic result, index result."""
+    """per round: true count before the deal, basic result, index result"""
     n, seed = args
     shoe = VisibleShoe(DECKS, PENETRATION, seed)
     idx = with_indexes(shoe)

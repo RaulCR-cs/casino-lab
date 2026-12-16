@@ -1,9 +1,9 @@
-"""Draws assets/counting.png (and a dark-mode version) from the results counting.py saves.
+"""draws assets/counting.png (and a dark one) from what counting.py saves
 
   python counting.py 40000000   # writes out/counting.json
   python chart_counting.py      # writes assets/counting.svg, assets/counting.png, assets/counting-dark.png
 
-Same look as chart_blackjack.py: plain SVG from the numbers, Playwright for the PNGs.
+same look as chart_blackjack.py
 """
 import json
 import pathlib
@@ -26,7 +26,7 @@ def minus(s):
 
 
 def bar_path(cx, v, r=4):
-    """Bar from the zero line to v: rounded at the data end, square at zero."""
+    """bar from the zero line to v, rounded at the data end, square at zero"""
     x0, x1, y0, y1 = cx - BAR / 2, cx + BAR / 2, y(0), y(v)
     r = min(r, abs(y1 - y0) / 2, BAR / 2)
     if v >= 0:

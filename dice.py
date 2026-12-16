@@ -1,5 +1,5 @@
-"""Roll a die. You may re-roll once and must keep the second roll.
-Best strategy: re-roll if the first roll is 1, 2 or 3. Theory says EV = 4.25. Let's check."""
+"""roll a die. you can re-roll once but have to keep the second roll.
+best play: re-roll on 1, 2 or 3. theory says EV = 4.25, let's check."""
 import numpy as np
 rng = np.random.default_rng(0)
 N = 1_000_000

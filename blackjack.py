@@ -1,10 +1,10 @@
-"""Blackjack, infinite deck. Rules: dealer stands on all 17s, blackjack pays 3:2,
-dealer peeks for blackjack, double on any first two cards (also after a split),
-split up to 4 hands, split aces get one card each, optional late surrender.
+"""blackjack, infinite deck. rules: dealer stands on all 17s, blackjack pays 3:2,
+dealer peeks, double any first two cards (after splits too), split up to 4 hands,
+split aces get one card each, late surrender optional.
 
-Compares four ways to play:
-- full basic strategy (with splits, soft doubles), with and without surrender
-- the old simplified strategy (hit / stand / double on 9-11 only)
+four ways to play:
+- full basic strategy (splits, soft doubles), with and without surrender
+- the old simple strategy (hit / stand / double on 9-11 only)
 - copy the dealer (hit below 17)
 """
 import sys
@@ -17,7 +17,7 @@ CARDS = np.array([2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11])
 
 
 class Shoe:
-    """Infinite deck: every card is drawn independently. Pre-draws in big batches for speed."""
+    """infinite deck, every card is its own draw. pre-draws big batches so it's fast"""
     def __init__(self, seed):
         self.rng = np.random.default_rng(seed)
         self.buf, self.i = [], 0
@@ -39,7 +39,7 @@ def total(hand):
 
 
 # ---------- strategies: return H (hit), S (stand), D (double), P (split), R (surrender) ----------
-# can_double / can_split / can_surrender tell the strategy what's allowed right now.
+# can_double / can_split / can_surrender say what's allowed right now
 
 def full_basic(hand, up, can_double, can_split, can_surrender, surrender=True):
     t, soft = total(hand)
@@ -79,7 +79,7 @@ def full_basic_no_surrender(hand, up, cd, cs, cr):
 
 
 def simplified(hand, up, can_double, can_split, can_surrender):
-    """The Dec 10 version: no splits, no soft doubles, no surrender."""
+    """the dec 10 version: no splits, no soft doubles, no surrender"""
     t, soft = total(hand)
     if soft: return "S" if t >= 19 or (t == 18 and up <= 8) else "H"
     if can_double and t in (10, 11) and up <= 9: return "D"
@@ -103,9 +103,9 @@ def dealer_play(hand, shoe):
 
 
 def play_round(strategy, shoe, max_hands=4, insure=None):
-    """Returns the player's net result in units of the first bet.
+    """returns the player's net result in units of the first bet.
 
-    insure: optional function called when the dealer shows an ace. If it returns True the
+    insure: optional function called when the dealer shows an ace. if it returns True the
     player puts half a bet on insurance, which pays 2:1 if the dealer has blackjack.
     """
     player = [shoe.draw(), shoe.draw()]
@@ -177,7 +177,7 @@ def self_test():
     # pair of 8s vs 10: split, each hand gets 10 -> 18 and 18; dealer 10+7=17 -> win 2
     assert play_round(fb, Fixed([8, 8, 10, 7, 10, 10])) == 2.0
     # split 8s, first new hand gets 3 -> 11, doubles vs 6 (DAS) and gets 10 -> 21; other gets 10 -> 18
-    # dealer 6+10=16, hits 10 -> bust. Win 2 + 1 = 3
+    # dealer 6+10=16, hits 10 -> bust. win 2 + 1 = 3
     assert play_round(fb, Fixed([8, 8, 6, 10, 3, 10, 10, 10])) == 3.0
     # 16 vs 10: surrender = -0.5; without surrender, hit
     assert play_round(fb, Fixed([10, 6, 10, 7])) == -0.5

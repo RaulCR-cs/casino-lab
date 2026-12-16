@@ -1,9 +1,9 @@
-"""Draws assets/wonging.png (and a dark-mode version) from the results wonging.py saves.
+"""draws assets/wonging.png (and a dark one) from what wonging.py saves
 
   python wonging.py 40000000   # writes out/wonging.json
   python chart_wonging.py      # writes assets/wonging.svg, assets/wonging.png, assets/wonging-dark.png
 
-Same look as the other charts: plain SVG from the numbers, Playwright for the PNGs.
+same look as the other charts
 """
 import json
 import math

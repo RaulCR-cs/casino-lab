@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* design tokens: Bone and sea, shared with Drop Desk, Fit Frequency and the train delays app */
+/* design tokens: bone and sea, same as drop desk, fit frequency and the train delays app */
 :root {
   --bone: #e0e2de; --panel: #eceeea; --line: #c9ccc7; --grid: #d6d9d4;
   --ink: #0f0f12; --ink2: #4c5157; --ink3: #6b7076;
@@ -96,7 +96,7 @@ h1{font-size:clamp(44px,5vw,70px);letter-spacing:-.025em;line-height:1.02;margin
 .lede{line-height:1.52;font-size:17px;max-width:45ch}
 figure{margin:0}
 figure img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--sea-light);background:var(--panel)}
-/* portfolio strip, the same on all four project pages */
+/* portfolio strip, same on all four project pages */
 .strip{display:block;margin:0;border-bottom:1px solid var(--line)}
 .strip div{max-width:1176px;margin:0 auto;padding:0 36px;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
 .strip b{font-weight:600;font-size:14px;margin-right:auto}
@@ -281,7 +281,7 @@ function showTip(evt, html) {
 }
 const hideTip = () => tip.style.opacity = 0;
 
-// charts are drawn at the width they're shown at, so text stays readable on a phone
+// charts get drawn at the width they're shown at so the text stays readable on a phone
 function fit(svg, H) {
   const W = Math.max(240, Math.round(svg.clientWidth || 700));
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -381,7 +381,7 @@ function edgeChart(c, again) {
   el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, "true count before the deal");
 }
 
-// scores one sit-down count from the totals by true count, the same sums as score() in wonging.py
+// scores one sit-down count from the totals by true count, same sums as score() in wonging.py
 function wongScore(w, row, entry) {
   const c = row.by_count;
   let n = 0, won = 0, wonSq = 0, bet = 0, played = 0;
