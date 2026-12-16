@@ -12,7 +12,7 @@ from chart_counting import minus
 W = 400
 LEFT, RIGHT = 44, 388
 TOP, PLOT_H = 108, 210
-YMIN, YMAX = -0.45, 2.3                 # % of money bet
+YMIN, YMAX = -0.45, 2.3
 BAR, GAP = 22, 4
 GOLD = {"light": "#a7802f", "dark": "#c49a45"}
 

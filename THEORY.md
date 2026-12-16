@@ -2,12 +2,12 @@
 
 ## 1. Re-roll a die once
 - If you keep the first roll when it's 4 or more: half the time you keep a 4, 5 or 6 (average 5), half the time you re-roll (average 3.5).
-- Expected value = 0.5 x 5 + 0.5 x 3.5 = **4.25**.
+- On average that's 0.5 x 5 + 0.5 x 3.5 = **4.25**.
 - Simulation (1 million games): keep-if-4+ gave **4.2524**. Every other threshold was worse.
 - Follow-up: what if you get two re-rolls? (Work backwards from the last roll.)
 
 ## 2. Kelly betting
-- Win 55% of the time, even-money payout. Kelly fraction = p - (1 - p) = 2p - 1 = **10%** of your bankroll.
+- Win 55% of the time, even-money payout. Kelly says bet 2p - 1 = **10%** of your bankroll.
 - Simulation (2,000 people, 1,000 bets each), median bankroll at the end:
 
 | Bet size | Median result | Ended below start |
@@ -18,7 +18,7 @@
 | 20% | x0.87 | 50.5% |
 | 30% | x0.00 | 95.1% |
 
-- Lesson: even with an edge, betting too big loses. 20% (double Kelly) roughly broke even, 30% wiped people out.
+- Even with an edge, betting too big loses. 20% roughly broke even and 30% wiped people out.
 
 ## 3. Blackjack (updated Dec 11, 2026)
 - Rules now: infinite deck, dealer stands on all 17s, blackjack pays 3:2, dealer checks for blackjack first, double on any two cards (also after splitting), split up to 4 hands, split aces get one card each. Surrender is optional.
@@ -30,7 +30,7 @@
 - Copying the dealer loses about 11x faster than full basic strategy.
 - Why copying the dealer is bad: you bust first, and a bust loses even if the dealer busts later.
 - Correction to Dec 10: the old code let a 3-card 21 tie with a dealer blackjack (it should lose). That bug was worth about +0.5%, which is why the old run showed -0.75% for the simplified strategy. Rerunning the old code with 2 million hands gave -0.88% and -0.76%; the fixed code gives -1.29%.
-- Checked against the Wizard of Odds house edge calculator on Dec 11, 2026, with the same rules. It has no infinite-deck option, so I used 8 decks, its closest setting. For basic strategy with a continuous shuffler it gives a house edge of 0.433% without surrender and 0.357% with late surrender. My -0.51% and -0.39% are both within their ± 0.13% margins of those figures. An infinite deck should come out slightly worse for the player than 8 decks, which fits.
+- Checked against the Wizard of Odds house edge calculator on Dec 11, 2026, with the same rules. It has no infinite deck option so I used 8 decks. It gives 0.433% without surrender and 0.357% with it, and my -0.51% and -0.39% are both within ± 0.13% of those. An infinite deck should be a bit worse for the player than 8 decks anyway.
 
 ## 4. Roulette martingale
 - Bet 1 on red, double after each loss, back to 1 after a win. European wheel: red wins 18/37.
@@ -38,13 +38,13 @@
 - Theory:
   - Lose 10 in a row: (19/37)^10 = **0.00128** (1 in 784).
   - Reach +100 means 100 cycles without that happening: (1 - 0.00128)^100 = **88.0%**.
-  - Expected profit per session: **-28.71 units**. Expected total bet: 1,062.3 units. Ratio: **-2.703%**, the same as the house edge on a single bet (1/37). Doubling doesn't change the edge; it only changes the shape: lots of small wins, rare big losses.
+  - Average profit per session: **-28.71 units** out of 1,062.3 bet, so **-2.703%**. That's the same house edge as a single bet (1/37). Doubling just changes the shape: lots of small wins, rare big losses.
 - Simulation (200,000 sessions, 38.6 million spins):
   - reached +100: **87.9%** (± 0.14%)
   - average profit: **-29.85 units** (± 1.54)
   - profit / total bet: **-2.81%**
   - every losing session lost between 924 and 1,023 units.
-- Follow-up: why can't any betting system beat a game where every bet has negative EV? (Each bet loses 2.7% on average, so the total loses 2.7% of everything you bet, however you size them.)
+- Follow-up: why can't any betting system beat this? Each bet loses 2.7% on average, so you lose 2.7% of everything you bet however you size them.
 
 ## 5. Card counting in a 6-deck shoe (Dec 11, 2026)
 - Why: section 3 uses an infinite deck, where every card is a fresh draw. That made me wonder what changes in a real shoe, which remembers what's been dealt.
@@ -69,7 +69,7 @@
 | +5 | 1.2% | +2.50% (± 0.32) |
 | +6 or higher | 1.4% | +3.22% (± 0.29) |
 
-  - A straight line through the middle buckets gives edge = -0.36% + **0.54% per true count**, so the rule of thumb holds. The player is ahead from a true count of about +0.7, which happens in only 27% of rounds.
+  - A line through the middle rows gives **0.54% per true count**, so the rule of thumb holds. The player's only ahead from about +0.7, and that's just 27% of rounds.
 - Bet spreads: bet 1 unit up to a true count of +1, then 1 unit per count up to a cap. Bet size doesn't change the cards, so all spreads are scored on the same 40 million rounds.
 
 | Spread | Average bet | Win per round | Share of money bet | Rounds until 95% of players are ahead |
@@ -85,7 +85,7 @@
 
 ## 6. Index plays (Dec 12, 2026)
 - Why: section 5 only changes the bet. Counters also change a few plays when the count says so. The best known list is Don Schlesinger's Illustrious 18 (insurance at +3 or more, standing on 16 vs 10 at 0 or more, and so on) plus the Fab 4 surrenders.
-- Setup: indexes.py plays every round twice from the same point in the shoe, once with basic strategy and once with the index plays, and the shoe carries on from where the index version left it. Both versions see the same cards until a deviation changes things, so the difference between them is far less noisy than two separate runs. The count for each decision leaves out the dealer's hole card, since a player can't see it.
+- Setup: indexes.py plays every round twice from the same point in the shoe, once with basic strategy and once with the index plays, and the shoe carries on from where the index version left it. Both see the same cards until a changed play makes them split off, so the gap is way less noisy than two separate runs. The count for each decision leaves out the dealer's hole card, since a player can't see it.
 - 20,000,000 rounds (`python indexes.py 20000000`, output in out/indexes.txt). The index plays changed the result in 3.3% of rounds.
 
 | Betting | Gain per round from the index plays | Share of money bet |
@@ -93,10 +93,10 @@
 | flat, 1 unit | +0.0010 units (± 0.0001) | +0.10% |
 | spread 1 to 8 | +0.0026 units (± 0.0003) | +0.20% |
 
-- With a 1 to 8 spread that nearly doubles the counter's edge, from +0.23% to about +0.43% of the money bet. The gain is bigger with a spread because most index plays fire at high counts, when the big bets are out.
+- With a 1 to 8 spread that nearly doubles the counter's edge, from +0.23% to about +0.43% of the money bet. The gain is bigger with a spread because most changed plays happen at high counts, when the big bets are out.
 
 ## 7. Bankroll: Kelly bets and risk of ruin (Dec 12, 2026)
-- Kelly says bet edge / variance. A blackjack hand has a variance of about 1.3 (doubles and splits put more money out), measured per count in bankroll.py. Edges are the 40 million round figures from section 5.
+- Kelly says bet your edge divided by how much a hand swings. For blackjack that's about 1.3, since doubles and splits put more money out. Edges are the 40 million round figures from section 5.
 
 | True count | Edge | Full Kelly (% of bankroll) | Half Kelly |
 |---|---|---|---|
@@ -108,7 +108,7 @@
 | +6 or higher | +3.22% | 2.66% | 1.33% |
 
 - So with $10,000 and half Kelly you'd bet about $60 at +3. At 0 or below there's no edge and Kelly says don't bet, so a counter bets the table minimum or leaves.
-- Risk of ruin with a 1 to 8 spread (+0.0031 units per round, variance 3.43). The formula is for playing forever. The simulation plays 2,000 bankrolls for 100,000 rounds each, drawing rounds at random from 4 million simulated ones, shifted to the 40 million round average.
+- Chance of going broke with a 1 to 8 spread. The formula assumes you play forever. The sim plays 2,000 bankrolls for 100,000 rounds each, using rounds picked at random from the simulated ones.
 
 | Bankroll (units) | Broke within 100,000 rounds (sim) | Broke ever (formula) |
 |---|---|---|
@@ -121,7 +121,7 @@
 - With this spread, 1,000 units (1,000 minimum bets) still leaves a 17% chance of going broke eventually, and 2,000 units brings it under 3%. After 100,000 rounds, 31% of players are still behind.
 
 ## 8. Shuffling early (Dec 12, 2026)
-- Why: section 5 deals 75% of the shoe before shuffling, but the casino picks that number. High true counts need lots of cards gone (the running count gets divided by fewer decks left), so a shallow cut should take away the counter's best rounds.
+- Why: section 5 deals 75% of the shoe before shuffling, but the casino picks that number. High counts need lots of cards gone, so shuffling early should take away the counter's best rounds.
 - Setup: penetration.py, same counter as section 5 (Hi-Lo, full basic strategy with surrender, 1 to 8 spread, no index plays). Cut card at 3, 4, 4.5 and 5 decks out of 6. 40,000,000 rounds at each depth (`python penetration.py 40000000`, output in out/penetration.txt).
 - Also scored: a back-counter who watches the table and only plays rounds at a true count of +1 or more (called wonging, after Stanford Wong). Same 1 to 8 bets on the rounds played.
 
@@ -140,7 +140,7 @@
 ## 9. When to sit down (Dec 15, 2026)
 - Why: in section 8 the back-counter made +1.04% to +2.00% of the money bet, far more than the counter who plays every round. But that's per dollar. The rounds they sit out still take time at the table, so it doesn't say who wins more for the hours put in.
 - Setup: wonging.py, same counter and the same four depths as section 8, new random seeds. 40,000,000 rounds per depth (`python wonging.py 40000000`, output in out/wonging.txt). Each choice is scored per round dealt, whether the counter plays it or only watches, so time at the table is the same for everyone. Sit-down counts tried: every round, then 0, +1, +2, +3 and +4 (true count rounded down).
-- How: each worker adds up the rounds by true count (count of rounds, total result, total of squared results). The bet is the same within each group, so any sit-down count is scored exactly from those totals, and the page recomputes them live. A test checks the totals give the same answer as scoring round by round.
+- How: rounds get added up by true count, so any sit-down count can be scored straight from the totals. The page does the same live, and a test checks it matches scoring round by round.
 
 Units won per 100 rounds dealt (95% range about ± 0.02 to 0.06):
 

@@ -65,7 +65,7 @@ def self_test():
     assert len(shoe.cards) == 312 and shoe.cut == 234
     for _ in range(52):
         shoe.draw()
-    assert shoe.true_count() == shoe.running / 5         # 5 decks left
+    assert shoe.true_count() == shoe.running / 5
     # every card dealt from a full shoe brings the count back to 0
     shoe.shuffle()
     for _ in range(312):
@@ -115,7 +115,7 @@ if __name__ == "__main__":
 
     # line through the middle buckets, weighted by rounds
     inner = [r for r in rows if TC_MIN < r["tc"] < TC_MAX]
-    x = np.array([r["tc"] for r in inner]) + 0.5   # middle of each floor bucket
+    x = np.array([r["tc"] for r in inner]) + 0.5
     y = np.array([r["edge"] for r in inner])
     w = np.array([1 / r["ci95"] ** 2 for r in inner])
     slope, intercept = np.polyfit(x, y, 1, w=np.sqrt(w))

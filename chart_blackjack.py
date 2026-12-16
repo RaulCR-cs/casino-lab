@@ -22,7 +22,7 @@ THEMES = {
 
 W, LEFT, RIGHT = 400, 16, 372          # bars grow left, zero's on the right
 XMIN = -7.0                            # leaves room for the value label left of the longest bar
-BAR, ROW = 18, 44                      # bar thickness and row pitch
+BAR, ROW = 18, 44
 
 
 def x(v):
@@ -53,7 +53,6 @@ def svg(data, t):
            f'<text x="{LEFT}" y="24" font-size="15" font-weight="600" fill="{t["ink"]}">Blackjack: average return per hand</text>',
            f'<text x="{LEFT}" y="43" font-size="11.5" fill="{t["ink2"]}">{hands} hands per strategy with an infinite deck.</text>',
            f'<text x="{LEFT}" y="59" font-size="11.5" fill="{t["ink2"]}">The dealer stands on 17 and blackjack pays 3:2.</text>']
-    # gridlines and ticks
     for v in (-6, -4, -2):
         out.append(f'<line x1="{x(v):.2f}" x2="{x(v):.2f}" y1="{top - 8}" y2="{plot_bottom}" stroke="{t["grid"]}" stroke-width="1"/>')
     for v in (-6, -4, -2, 0):
@@ -61,7 +60,6 @@ def svg(data, t):
         out.append(f'<text x="{x(v):.2f}" y="{plot_bottom + 16}" font-size="11" text-anchor="middle" fill="{t["ink2"]}">{lab}</text>')
     out += [f'<text x="{LEFT}" y="{plot_bottom + 36}" font-size="11" fill="{t["ink2"]}">Share of the first bet won or lost on each hand.</text>',
             f'<text x="{LEFT}" y="{plot_bottom + 51}" font-size="11" fill="{t["ink2"]}">Below zero means the player loses. Thin lines show the 95% range.</text>']
-    # rows
     for i, r in enumerate(rows):
         y0 = top + i * ROW
         by = y0 + 6

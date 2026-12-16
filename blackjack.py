@@ -45,9 +45,8 @@ def full_basic(hand, up, can_double, can_split, can_surrender, surrender=True):
     two = len(hand) == 2
     # surrender (late): hard 16 vs 9/10/A, hard 15 vs 10
     if surrender and can_surrender and not soft and ((t == 16 and up >= 9) or (t == 15 and up == 10)):
-        if not (two and hand[0] == hand[1] == 8):  # always split 8s
+        if not (two and hand[0] == hand[1] == 8):
             return "R"
-    # pairs
     if two and can_split and hand[0] == hand[1]:
         c = hand[0]
         if c in (11, 8): return "P"
@@ -93,7 +92,6 @@ def copy_dealer(hand, up, can_double, can_split, can_surrender):
     return "H" if total(hand)[0] < 17 else "S"
 
 
-# ---------- one round ----------
 
 def dealer_play(hand, shoe):
     while total(hand)[0] < 17:
@@ -180,7 +178,7 @@ def self_test():
     assert play_round(fb, Fixed([8, 8, 6, 10, 3, 10, 10, 10])) == 3.0
     # 16 vs 10: surrender = -0.5; without surrender, hit
     assert play_round(fb, Fixed([10, 6, 10, 7])) == -0.5
-    assert play_round(full_basic_no_surrender, Fixed([10, 6, 10, 7, 2])) == 1.0  # 18 vs 17
+    assert play_round(full_basic_no_surrender, Fixed([10, 6, 10, 7, 2])) == 1.0
     # split aces get one card each: A+10 = 21 (paid 1:1, not 3:2), A+5 = 16 stands; dealer 9+8=17
     assert play_round(fb, Fixed([11, 11, 9, 8, 10, 5])) == 0.0
     # player blackjack pays 1.5; dealer blackjack takes only the first bet

@@ -95,7 +95,7 @@ def self_test():
     s = with_indexes(shoe)
     shoe.start_round()
     shoe.running, shoe.round_cards = 0, [2, 2, 2, 2]     # hole card is a 2: visible count is -1
-    shoe.i = 52                                          # 5 decks left
+    shoe.i = 52
     assert abs(shoe.visible_tc() + 0.2) < 1e-9
     shoe.running = 16                                    # visible 15, true count +3
     assert s([10, 6], 10, True, False, False) == "S"     # 16 vs 10, no surrender: stand at 0+

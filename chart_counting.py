@@ -10,8 +10,8 @@ from chart_blackjack import THEMES
 
 W = 400
 LEFT, RIGHT = 44, 388                  # plot area
-TOP, PLOT_H = 92, 210                  # top of the plot and its height
-YMIN, YMAX = -5.0, 4.0                 # player edge in %
+TOP, PLOT_H = 92, 210
+YMIN, YMAX = -5.0, 4.0
 BAR = 16
 
 

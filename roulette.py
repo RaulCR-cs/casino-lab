@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 P_WIN = 18 / 37
 Q = 1 - P_WIN
 K = 10            # bets you can afford in one losing streak
-START = 2 ** K - 1  # 1,023
+START = 2 ** K - 1
 GOAL = 100        # each finished cycle wins exactly 1 unit
 
 # ---------- theory ----------
