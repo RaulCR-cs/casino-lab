@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* design tokens: bone and sea, same as drop desk, fit frequency and the train delays app */
+/* colours, same as drop desk, fit frequency and train delays */
 :root {
   --bone: #e0e2de; --panel: #eceeea; --line: #c9ccc7; --grid: #d6d9d4;
   --ink: #0f0f12; --ink2: #4c5157; --ink3: #6b7076;
@@ -317,7 +317,6 @@ const redraw = [];
 let resizeTimer;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => redraw.forEach(f => f()), 150); });
 
-// rounded at the data end, square at the zero line
 function barPath(x, w, y0, y1, r = 4) {
   r = Math.min(r, Math.abs(y1 - y0), w / 2);
   if (y1 < y0) return `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z`;

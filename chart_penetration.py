@@ -1,9 +1,7 @@
-"""draws assets/penetration.png (and a dark one) from what penetration.py saves
+"""draws assets/penetration.png (and a dark one) from out/penetration.json
 
-  python penetration.py 40000000   # writes out/penetration.json
-  python chart_penetration.py      # writes assets/penetration.svg, assets/penetration.png, assets/penetration-dark.png
-
-same look as chart_counting.py
+  python penetration.py 40000000
+  python chart_penetration.py
 """
 import json
 import pathlib
@@ -24,7 +22,7 @@ def y(v):
 
 
 def bar_path(x0, v, r=4):
-    """bar from the zero line to v, BAR wide starting at x0, rounded at the data end"""
+    """bar from zero to v, starting at x0"""
     x1, y0, y1 = x0 + BAR, y(0), y(v)
     r = min(r, abs(y1 - y0) / 2, BAR / 2)
     if v >= 0:

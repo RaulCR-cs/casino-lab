@@ -1,17 +1,9 @@
 """index plays: how much do the illustrious 18 and fab 4 add on top of counting?
 
-counting.py plays perfect basic strategy at every count and only changes the bet. real counters
-also change a few plays when the count says so. the best known list is don schlesinger's
-illustrious 18 (from blackjack attack), plus the fab 4 surrenders. insurance at true count +3
-or more is the first one.
-
-to measure a small gain without billions of rounds, every round gets played twice from the same
-spot in the shoe: once with basic strategy, once with the index plays. both see the same cards
-until a deviation changes things, so the difference has way less noise than two separate runs.
-the shoe then carries on from wherever the index version left it.
-
-the count used for each decision is what a player could actually see: every card dealt so far
-except the dealer's hole card.
+counting.py only changes the bet. real counters also change a few plays when the count says so
+(schlesinger's illustrious 18 plus the fab 4 surrenders). every round gets played twice from the
+same spot in the shoe, once each way, so the gap doesn't get lost in the noise. the count only
+uses cards a player could see, so no hole card.
 
   python indexes.py            # 4 million rounds, about a minute
   python indexes.py 20000000   # the run in THEORY.md

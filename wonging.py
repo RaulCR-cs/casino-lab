@@ -1,18 +1,8 @@
 """wonging: what true count should a back-counter sit down at?
 
-penetration.py showed a counter who only plays at true count +1 or more makes way more per dollar
-bet than one who plays every round. but the rounds they sit out watching still take time. so here
-everything's scored per round dealt, played or not, which is the fair way to compare if time is
-what the counter's short on.
-
-entry counts tried: play every round, then sit in at 0, +1, +2, +3 and +4. same counter as
-penetration.py (hi-lo, full basic strategy with surrender, 1 to 8 spread, no index plays) at the
-same four cut card depths.
-
-instead of keeping every round, each worker adds the rounds up by true count (rounded down):
-the count, the total result and the total of squared results. the bet's the same for every
-round in a group, so any entry count and any spread up to 1 to 8 can be scored exactly from
-those totals. the web page uses the same totals.
+watching still takes time, so everything's per round dealt, played or not. tries playing every
+round, then sitting in at 0 up to +4, at the same four depths as penetration.py. rounds get added
+up by true count so any entry count and spread can be scored from the totals (the web page uses them too).
 
   python wonging.py            # 2 million rounds per depth, about a minute
   python wonging.py 40000000   # the run in THEORY.md
@@ -71,8 +61,7 @@ def score(cnt, tot, sq, entry, cap=CAP):
         "per_100_dealt": mean * 100,
         "per_100_dealt_ci95": 1.96 * (var / n) ** 0.5 * 100,
         "sd_per_round_dealt": var ** 0.5,
-        # rounds dealt until the expected win is 1.645 standard deviations above zero,
-        # i.e. about 95% of counters would be ahead (same rule as counting.py)
+        # rounds dealt until about 95% of counters would be ahead, same as counting.py
         "rounds_to_95pct_ahead": 1.645 ** 2 * var / mean ** 2 if mean > 0 else None,
     }
 

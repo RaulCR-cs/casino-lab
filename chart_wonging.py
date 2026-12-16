@@ -1,9 +1,7 @@
-"""draws assets/wonging.png (and a dark one) from what wonging.py saves
+"""draws assets/wonging.png (and a dark one) from out/wonging.json
 
-  python wonging.py 40000000   # writes out/wonging.json
-  python chart_wonging.py      # writes assets/wonging.svg, assets/wonging.png, assets/wonging-dark.png
-
-same look as the other charts
+  python wonging.py 40000000
+  python chart_wonging.py
 """
 import json
 import math
@@ -16,7 +14,7 @@ W = 400
 LEFT, RIGHT = 44, 336
 TOP, PLOT_H = 80, 220
 GOLD = {"light": "#a7802f", "dark": "#c49a45"}
-# one blue per depth, pale for the shallowest shoe and dark for the deepest
+# pale blue for the shallowest shoe, dark for the deepest
 RAMP = {"light": ["#a9cbf3", "#6aa3e8", "#257de0", "#0d4a94"],
         "dark": ["#24507f", "#2f71bd", "#4f9ef0", "#a6cff8"]}
 LABELS = ["always", "0", "+1", "+2", "+3", "+4"]
@@ -25,7 +23,7 @@ LABELS = ["always", "0", "+1", "+2", "+3", "+4"]
 def scale(rows):
     vals = [e["per_100_dealt"] for r in rows for e in r["entries"]]
     lo = min(-0.25, min(vals) - 0.05)
-    hi = math.ceil((max(vals) + 0.05) * 2) / 2     # top of the axis on a labelled half unit
+    hi = math.ceil((max(vals) + 0.05) * 2) / 2     # round the top up to a half unit
     return lo, hi
 
 

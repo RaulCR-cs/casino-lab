@@ -1,19 +1,7 @@
-"""how big a bankroll does a counter need, and how much should they bet at each count?
+"""how big a bankroll does a counter need, and how much to bet at each count?
 
-both answered from simulated rounds of the 6-deck game in counting.py.
-
-1. kelly bet by true count. kelly says bet edge / variance. the edge comes from the count,
-   the variance is about 1.3 for a blackjack hand (doubles and splits push it over 1).
-   half kelly is what most people use: about three quarters of the growth for half the swings.
-
-2. risk of ruin with a flat 1 to 8 spread. the textbook formula (playing forever) is
-   exp(-2 * win per round * bankroll / variance per round). the sim checks it by playing
-   2,000 bankrolls for 100,000 rounds each (roughly 1,000 hours at a busy table), drawing
-   rounds at random from the simulated ones.
-
-edges and the spread's win per round come from the 40 million round run in counting.py
-(out/counting.json), since a few million rounds isn't enough to pin them down. the rounds
-here give the variance and the shape, shifted so the average matches the 40 million figure.
+kelly bets by true count, then risk of ruin for a flat 1 to 8 spread (2,000 bankrolls, 100k rounds each).
+the edges come from the 40 million round run in counting.py, a few million rounds is too noisy.
 
   python bankroll.py
 """

@@ -39,7 +39,6 @@ def total(hand):
 
 
 # ---------- strategies: return H (hit), S (stand), D (double), P (split), R (surrender) ----------
-# can_double / can_split / can_surrender say what's allowed right now
 
 def full_basic(hand, up, can_double, can_split, can_surrender, surrender=True):
     t, soft = total(hand)
@@ -176,7 +175,7 @@ def self_test():
     fb = full_basic
     # pair of 8s vs 10: split, each hand gets 10 -> 18 and 18; dealer 10+7=17 -> win 2
     assert play_round(fb, Fixed([8, 8, 10, 7, 10, 10])) == 2.0
-    # split 8s, first new hand gets 3 -> 11, doubles vs 6 (DAS) and gets 10 -> 21; other gets 10 -> 18
+    # split 8s: first hand gets 3 -> 11, doubles vs 6, gets 10 -> 21. other hand gets 10 -> 18
     # dealer 6+10=16, hits 10 -> bust. win 2 + 1 = 3
     assert play_round(fb, Fixed([8, 8, 6, 10, 3, 10, 10, 10])) == 3.0
     # 16 vs 10: surrender = -0.5; without surrender, hit

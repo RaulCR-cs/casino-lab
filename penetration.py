@@ -1,13 +1,7 @@
 """penetration: how much does it hurt a counter when the casino shuffles early?
 
-counting.py deals 75% of a 6-deck shoe before shuffling. the casino picks that (where the dealer
-puts the cut card) and it's the cheapest defence they've got. big true counts only show up late
-in the shoe, once enough cards are gone for the mix to get lopsided.
-
-this plays the same counter (hi-lo, full basic strategy, 1 to 8 spread, no index plays) at a few
-cut card depths and compares what's left of the edge. it also scores a counter who only sits
-down at true count +1 or higher (back-counting, or "wonging" after stanford wong), since that's
-the usual answer to a shoe that gets shuffled early.
+big counts only turn up late in the shoe, so cutting it early is the casino's cheapest fix.
+same counter as counting.py at a few cut card depths, plus one who only sits down at +1 or higher.
 
   python penetration.py            # 2 million rounds per depth, about a minute
   python penetration.py 40000000   # the run in THEORY.md

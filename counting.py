@@ -1,19 +1,13 @@
-"""card counting: can hi-lo actually beat a real 6-deck shoe?
+"""card counting: can hi-lo beat a real 6-deck shoe?
 
-blackjack.py uses an infinite deck, where every card is a fresh draw so counting does nothing.
-a real shoe remembers what's been dealt. once a lot of small cards are gone the rest is rich in
-10s and aces, which helps the player (more 3:2 blackjacks, better doubles, dealer busts more).
+blackjack.py uses an infinite deck so counting does nothing there. here the shoe remembers what's
+been dealt. hi-lo is +1 for 2 to 6 and -1 for 10s and aces, divided by decks left. the books say
+each +1 is worth about +0.5% to the player, so this checks that and tries some bet spreads.
 
-hi-lo: +1 for 2 to 6, 0 for 7 to 9, -1 for 10s and aces. running count over decks left is the
-true count. the counting books say each +1 of true count is worth about +0.5% to the player.
-this checks that, then tries some bet spreads.
-
-same rules as blackjack.py (S17, 3:2, DAS, split to 4, late surrender), full basic strategy with
-surrender, no count-based playing changes. shoe: 6 decks, reshuffled once 75% is dealt. one
-player at the table.
+same rules as blackjack.py, 6 decks, shuffled at 75%, one player.
 
   python counting.py            # 2 million rounds, about 10 seconds
-  python counting.py 20000000   # the run in THEORY.md (8 processes)
+  python counting.py 20000000   # the run in THEORY.md
 """
 import json
 import pathlib
@@ -90,8 +84,7 @@ def spread_stats(units, results):
         "per_round_ci95": 1.96 * sd / len(won) ** 0.5,
         "per_unit_bet_pct": won.sum() / units.sum() * 100,
         "sd_per_round": sd,
-        # rounds until the expected win is 1.645 standard deviations above zero,
-        # i.e. about 95% of players would be ahead
+        # rounds until about 95% of players would be ahead
         "rounds_to_95pct_ahead": (1.645 * sd / mean) ** 2 if mean > 0 else None,
     }
 
@@ -120,7 +113,7 @@ if __name__ == "__main__":
         rows.append({"tc": b, "share": len(r) / N, "n": len(r), "edge": m, "ci95": e})
         print(f"  {b:+3d}{'+' if b == TC_MAX else '-' if b == TC_MIN else ' '}      {len(r) / N:7.2%}        {m:+6.2f}% (+/- {e:.2f}%)")
 
-    # straight line through the inner buckets, weighted by how many rounds each has
+    # line through the middle buckets, weighted by rounds
     inner = [r for r in rows if TC_MIN < r["tc"] < TC_MAX]
     x = np.array([r["tc"] for r in inner]) + 0.5   # middle of each floor bucket
     y = np.array([r["edge"] for r in inner])
