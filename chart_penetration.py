@@ -33,7 +33,7 @@ def bar_path(x0, v, r=4):
 
 
 def pct_of_bet(s):
-    """edge as % of money bet plus its 95% range (the round's range scaled by the average bet)"""
+    """edge as % of the starting bets plus its 95% range (the round's range scaled by the average bet)"""
     return s["per_unit_bet_pct"], s["per_round_ci95"] / s["avg_bet"] * 100
 
 
@@ -50,7 +50,7 @@ def svg(data, mode):
            f'<rect width="{W}" height="{H}" fill="{t["surface"]}"/>',
            f'<text x="16" y="24" font-size="15" font-weight="600" fill="{t["ink"]}">Card counting when the casino shuffles early</text>',
            f'<text x="16" y="43" font-size="11.5" fill="{t["ink2"]}">Hi-Lo with a 1 to 8 bet spread, 6-deck shoe, {n / 1e6:.0f} million rounds</text>',
-           f'<text x="16" y="59" font-size="11.5" fill="{t["ink2"]}">at each depth. Return as a share of the money bet.</text>',
+           f'<text x="16" y="59" font-size="11.5" fill="{t["ink2"]}">at each depth. Return as a share of the starting bets.</text>',
            f'<rect x="16" y="72" width="10" height="10" rx="2" fill="{t["series"]}"/>',
            f'<text x="31" y="81" font-size="11" fill="{t["ink"]}">plays every round</text>',
            f'<rect x="140" y="72" width="10" height="10" rx="2" fill="{gold}"/>',

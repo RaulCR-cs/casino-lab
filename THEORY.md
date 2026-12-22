@@ -72,14 +72,14 @@
   - A line through the middle rows gives **0.54% per true count**, so the rule of thumb holds. The player's only ahead from about +0.7, and that's just 27% of rounds.
 - Bet spreads: bet 1 unit up to a true count of +1, then 1 unit per count up to a cap. Bet size doesn't change the cards, so all spreads are scored on the same 40 million rounds.
 
-| Spread | Average bet | Win per round | Share of money bet | Rounds until 95% of players are ahead |
+| Spread | Average bet | Win per round | Share of starting bets | Rounds until 95% of players are ahead |
 |---|---|---|---|---|
 | 1 to 1 (flat) | 1.00 | -0.0038 units | -0.38% | never |
 | 1 to 4 | 1.28 | +0.0015 (± 0.0005) | +0.11% | 3.5 million |
 | 1 to 8 | 1.33 | +0.0031 (± 0.0006) | +0.23% | 1.0 million |
 | 1 to 12 | 1.33 | +0.0032 (± 0.0006) | +0.24% | 0.9 million |
 
-- So counting works: a 1 to 8 spread turns -0.38% into +0.23% of the money bet. The edge is tiny next to the swings, though. It takes about a million rounds before 95% of counters would be ahead. At 100 rounds an hour (my assumption, not measured) that's 10,000 hours of play.
+- So counting works: a 1 to 8 spread turns -0.38% into +0.23% of the starting bets. The edge is tiny next to the swings, though. It takes about a million rounds before 95% of counters would be ahead. At 100 rounds an hour (my assumption, not measured) that's 10,000 hours of play.
 - Going from 1 to 8 up to 1 to 12 barely helps, because a true count of +9 or more almost never comes up.
 - Casinos that shuffle early are in section 8. Index plays and bankroll risk are in sections 6 and 7.
 
@@ -88,12 +88,12 @@
 - Setup: indexes.py plays every round twice from the same point in the shoe, once with basic strategy and once with the index plays, and the shoe carries on from where the index version left it. Both see the same cards until a changed play makes them split off, so the gap is way less noisy than two separate runs. The count for each decision leaves out the dealer's hole card, since a player can't see it.
 - 20,000,000 rounds (`python indexes.py 20000000`, output in out/indexes.txt). The index plays changed the result in 3.3% of rounds.
 
-| Betting | Gain per round from the index plays | Share of money bet |
+| Betting | Gain per round from the index plays | Share of starting bets |
 |---|---|---|
 | flat, 1 unit | +0.0010 units (± 0.0001) | +0.10% |
 | spread 1 to 8 | +0.0026 units (± 0.0003) | +0.20% |
 
-- With a 1 to 8 spread that nearly doubles the counter's edge, from +0.23% to about +0.43% of the money bet. The gain is bigger with a spread because most changed plays happen at high counts, when the big bets are out.
+- With a 1 to 8 spread that nearly doubles the counter's edge, from +0.23% to about +0.43% of the starting bets. The gain is bigger with a spread because most changed plays happen at high counts, when the big bets are out.
 
 ## 7. Bankroll: Kelly bets and risk of ruin (Dec 12, 2026)
 - Kelly says bet your edge divided by how much a hand swings. For blackjack that's about 1.3, since doubles and splits put more money out. Edges are the 40 million round figures from section 5.
@@ -125,7 +125,7 @@
 - Setup: penetration.py, same counter as section 5 (Hi-Lo, full basic strategy with surrender, 1 to 8 spread, no index plays). Cut card at 3, 4, 4.5 and 5 decks out of 6. 40,000,000 rounds at each depth (`python penetration.py 40000000`, output in out/penetration.txt).
 - Also scored: a back-counter who watches the table and only plays rounds at a true count of +1 or more (called wonging, after Stanford Wong). Same 1 to 8 bets on the rounds played.
 
-| Decks dealt | Flat bet | True count +4 or more | 1 to 8 spread, share of money bet | Rounds until 95% ahead | Back-counter, share of money bet | Rounds the back-counter plays |
+| Decks dealt | Flat bet | True count +4 or more | 1 to 8 spread, share of starting bets | Rounds until 95% ahead | Back-counter, share of starting bets | Rounds the back-counter plays |
 |---|---|---|---|---|---|---|
 | 3 of 6 | -0.38% (± 0.035) | 1.2% | -0.15% (± 0.04) | never | +1.04% (± 0.09) | 20.8% |
 | 4 of 6 | -0.35% | 3.2% | +0.10% (± 0.04) | 4.5 million | +1.47% (± 0.08) | 24.7% |
@@ -138,7 +138,7 @@
 - The 4.5 deck row is the same setup as section 5 on a different random run. Section 5 got +0.23% (± 0.04) and -0.38% flat; this run got +0.28% and -0.34%. Both gaps are inside the combined margin of error, so I've left section 5 as it was.
 
 ## 9. When to sit down (Dec 15, 2026)
-- Why: in section 8 the back-counter made +1.04% to +2.00% of the money bet, far more than the counter who plays every round. But that's per dollar. The rounds they sit out still take time at the table, so it doesn't say who wins more for the hours put in.
+- Why: in section 8 the back-counter made +1.04% to +2.00% of the starting bets, far more than the counter who plays every round. But that's per dollar. The rounds they sit out still take time at the table, so it doesn't say who wins more for the hours put in.
 - Setup: wonging.py, same counter and the same four depths as section 8, on a new random run. 40,000,000 rounds per depth (`python wonging.py 40000000`, output in out/wonging.txt). Each choice is scored per round dealt, whether the counter plays it or only watches, so time at the table is the same for everyone. Sit-down counts tried: every round, then 0, +1, +2, +3 and +4 (true count rounded down).
 - How: rounds get added up by true count, so any sit-down count can be scored straight from the totals. The page does the same live, and a test checks it matches scoring round by round.
 
@@ -162,9 +162,9 @@ Rounds dealt until 95% of counters are ahead:
 
 - Sitting down at +1 wins the most per round dealt at every depth, and it also gets 95% of counters ahead soonest. At 4.5 decks it makes 0.99 units per 100 rounds dealt against 0.33 for playing every round, three times as much, and needs about 68,000 rounds instead of 877,000.
 - 0 and +1 are close (0.96 against 0.99 at 4.5 decks), so I measured the rounds with a true count between 0 and +1 on their own. With a 1 unit bet they lost 0.14% (± 0.06) at 3 decks, 0.09% (± 0.07) at 4, 0.10% (± 0.07) at 4.5 and 0.10% (± 0.07) at 5. All four ranges stay below zero, so those rounds are worth skipping. This fits section 5, where the edge crossed zero at about +0.7.
-- Waiting for a higher count raises the return on the money bet (+1.95% at +1 up to +2.94% at +4, with 5 decks) but the counter plays so few rounds that the total won drops, from 1.35 to 0.99 units per 100 rounds dealt.
+- Waiting for a higher count raises the return on the starting bets (+1.95% at +1 up to +2.94% at +4, with 5 decks) but the counter plays so few rounds that the total won drops, from 1.35 to 0.99 units per 100 rounds dealt.
 - The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.33).
-- Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the money bet here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
+- Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the starting bets here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
 - What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
 
 Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, and the interactive page in `docs/`.
