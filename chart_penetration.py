@@ -14,7 +14,7 @@ LEFT, RIGHT = 44, 388
 TOP, PLOT_H = 108, 210
 YMIN, YMAX = -0.45, 2.3
 BAR, GAP = 22, 4
-GOLD = {"light": "#a7802f", "dark": "#c49a45"}
+GOLD = {"light": "#a07820", "dark": "#c4952a"}
 
 
 def y(v):

@@ -16,8 +16,8 @@ LABELS = {
 }
 
 THEMES = {
-    "light": dict(surface="#ffffff", ink="#191919", ink2="#666666", grid="#e7e7e7", base="#c2c2c2", series="#257de0"),
-    "dark": dict(surface="#191919", ink="#efefef", ink2="#9c9c9c", grid="#303030", base="#474747", series="#338ced"),
+    "light": dict(surface="#efdfe3", ink="#240a13", ink2="#5e2d3a", grid="#e0c6cd", base="#cfb2ba", series="#a3324f"),
+    "dark": dict(surface="#240a13", ink="#efdfe3", ink2="#c49aa5", grid="#3d1b26", base="#5a3341", series="#d66a89"),
 }
 
 W, LEFT, RIGHT = 400, 16, 372          # bars grow left, zero's on the right

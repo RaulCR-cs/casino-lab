@@ -13,10 +13,10 @@ from chart_counting import minus
 W = 400
 LEFT, RIGHT = 44, 336
 TOP, PLOT_H = 80, 220
-GOLD = {"light": "#a7802f", "dark": "#c49a45"}
-# pale blue for the shallowest shoe, dark for the deepest
-RAMP = {"light": ["#a9cbf3", "#6aa3e8", "#257de0", "#0d4a94"],
-        "dark": ["#24507f", "#2f71bd", "#4f9ef0", "#a6cff8"]}
+GOLD = {"light": "#a07820", "dark": "#c4952a"}
+# one wine shade per shoe, further from the background as the shoe gets deeper
+RAMP = {"light": ["#d18398", "#bd5b77", "#a3324f", "#5c1428"],
+        "dark": ["#7a3850", "#a84d6b", "#d66a89", "#f4b9c9"]}
 LABELS = ["always", "0", "+1", "+2", "+3", "+4"]
 
 
