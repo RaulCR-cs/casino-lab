@@ -148,7 +148,7 @@ Units won per 100 rounds dealt (95% range about ± 0.02 to 0.06):
 |---|---|---|---|---|---|---|
 | 3 of 6 | -0.15 | +0.35 | **+0.39** | +0.33 | +0.22 | +0.12 |
 | 4 of 6 | +0.12 | +0.71 | **+0.73** | +0.67 | +0.53 | +0.40 |
-| 4.5 of 6 | +0.33 | +0.96 | **+0.99** | +0.92 | +0.77 | +0.62 |
+| 4.5 of 6 | +0.32 | +0.96 | **+0.99** | +0.92 | +0.77 | +0.62 |
 | 5 of 6 | +0.62 | +1.33 | **+1.35** | +1.28 | +1.14 | +0.99 |
 
 Rounds dealt until 95% of counters are ahead:
@@ -160,10 +160,10 @@ Rounds dealt until 95% of counters are ahead:
 | 4.5 of 6 | 876,639 | 67,863 | 109,129 |
 | 5 of 6 | 296,550 | 48,228 | 65,057 |
 
-- Sitting down at +1 wins the most per round dealt at every depth, and it also gets 95% of counters ahead soonest. At 4.5 decks it makes 0.99 units per 100 rounds dealt against 0.33 for playing every round, three times as much, and needs about 68,000 rounds instead of 877,000.
+- Sitting down at +1 wins the most per round dealt at every depth, and it also gets 95% of counters ahead soonest. At 4.5 decks it makes 0.99 units per 100 rounds dealt against 0.32 for playing every round, three times as much, and needs about 68,000 rounds instead of 877,000.
 - 0 and +1 are close (0.96 against 0.99 at 4.5 decks), so I measured the rounds with a true count between 0 and +1 on their own. With a 1 unit bet they lost 0.14% (± 0.06) at 3 decks, 0.09% (± 0.07) at 4, 0.10% (± 0.07) at 4.5 and 0.10% (± 0.07) at 5. All four ranges stay below zero, so those rounds are worth skipping. This fits section 5, where the edge crossed zero at about +0.7.
 - Waiting for a higher count raises the return on the starting bets (+1.95% at +1 up to +2.94% at +4, with 5 decks) but the counter plays so few rounds that the total won drops, from 1.35 to 0.99 units per 100 rounds dealt.
-- The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.33).
+- The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.32).
 - Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the starting bets here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
 - What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
 

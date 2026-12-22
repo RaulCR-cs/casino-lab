@@ -1,4 +1,4 @@
-"""draws assets/penetration.png (and a dark one) from out/penetration.json
+"""draws assets/penetration.png (and a dark one) from results/penetration.json
 
   python penetration.py 40000000
   python chart_penetration.py
@@ -88,7 +88,7 @@ def svg(data, mode):
 
 
 def main():
-    data = json.loads(pathlib.Path("out/penetration.json").read_text())
+    data = json.loads(pathlib.Path("results/penetration.json").read_text())
     img = pathlib.Path("assets"); img.mkdir(exist_ok=True)
     svgs = {mode: svg(data, mode) for mode in THEMES}
     (img / "penetration.svg").write_text(svgs["light"], encoding="utf-8")

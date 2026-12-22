@@ -91,6 +91,5 @@ if __name__ == "__main__":
             print(f"  back-counting (plays {w['share_played']:.1%} of rounds): {w['per_unit_bet_pct']:+.2f}% of money bet, "
                   f"{w['per_round']:+.4f} units per round played (+/- {w['per_round_ci95']:.4f})")
 
-    out = pathlib.Path("out"); out.mkdir(exist_ok=True)
-    (out / "penetration.json").write_text(json.dumps({"decks": DECKS, "spread_cap": CAP, "depths": rows}, indent=1))
-    print("\nsaved out/penetration.json")
+    (pathlib.Path("results") / "penetration.json").write_text(json.dumps({"decks": DECKS, "spread_cap": CAP, "depths": rows}, indent=1))
+    print("\nsaved results/penetration.json")

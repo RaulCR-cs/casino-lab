@@ -1,0 +1,79 @@
+"""prints the simulation results the README quotes, worked out from the saved files.
+
+tests/test_readme.py fails if one of these isn't in the README any more, so after rerunning
+a simulation, run this and fix the README.
+
+  python readme_numbers.py
+"""
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).parent
+
+
+def load(path):
+    return json.loads((HERE / path).read_text())
+
+
+def quotes():
+    """bits of README sentences, numbers filled in"""
+    hands = load("results/blackjack.json")
+    lose = {r["name"]: -r["mean"] for r in hands["results"]}
+    basic, copy = lose["full basic, no surrender"], lose["copy the dealer"]
+    count, index, bank = (load(f"docs/data/{n}.json") for n in ("counting", "indexes", "bankroll"))
+    cut = {d["decks_dealt"]: d for d in load("results/penetration.json")["depths"]}
+    sit = {d["decks_dealt"]: {e["entry"]: e for e in d["entries"]} for d in load("docs/data/wonging.json")["depths"]}
+    broke = next(r for r in bank["ruin"] if r["bankroll"] == 1000)
+
+    def edge(decks):
+        return f"{cut[decks]['spread']['per_unit_bet_pct']:+.2f}%"
+
+    return [
+        f"Over {hands['hands'] // 10**6} million hands each, full basic strategy loses {basic:.2f}% of the first bet "
+        f"per hand ({lose['full basic + surrender']:.2f}% with late surrender).",
+        f"Copying the dealer loses {copy:.2f}%, about {copy / basic:.0f} times faster.",
+        f"Over {count['rounds'] // 10**6} million rounds, each +1 on the true count (the count divided by the decks left) "
+        f"was worth {count['fit']['slope']:.2f}% to the player",
+        f"turned a {-count['spreads']['1-1']['per_unit_bet_pct']:.2f}% loss into a "
+        f"{count['spreads']['1-8']['per_unit_bet_pct']:.2f}% gain.",
+        f"added another {index['spreads']['1-8']['gain_pct_of_money_bet']:.2f}%.",
+        f"the formula gives a {broke['formula_forever']:.0%} chance you go broke",
+        f"which stops after 100,000 rounds, {broke['sim_100k']:.1%} did.",
+        f"the edge drops to {edge(3)}.",
+        f"almost doubles it ({edge(4.5)} to {edge(5)}).",
+        f"a count of +4 or more comes up in {cut[5]['share_tc_plus4']:.1%} of rounds at 5 decks and only "
+        f"{cut[3]['share_tc_plus4']:.1%} at 3.",
+        f"At 4.5 decks that's {sit[4.5][1]['per_100_dealt']:.2f} units per 100 rounds dealt, three times what "
+        f"playing every round makes ({sit[4.5][None]['per_100_dealt']:.2f}).",
+        f"you only play {sit[4.5][4]['share_played']:.1%} of rounds so the total drops to {sit[4.5][4]['per_100_dealt']:.2f}.",
+        f"still makes {sit[3][1]['per_100_dealt']:.2f} units per 100 rounds.",
+    ]
+
+
+def claims():
+    """things the README says in words, as (what it says, still true?)"""
+    basic = next(r for r in load("results/blackjack.json")["results"] if r["name"] == "full basic, no surrender")
+    count = load("docs/data/counting.json")
+    cut = {d["decks_dealt"]: d for d in load("results/penetration.json")["depths"]}
+    sit = {d["decks_dealt"]: {e["entry"]: e for e in d["entries"]} for d in load("docs/data/wonging.json")["depths"]}
+    mid = sit[4.5]
+    return [
+        ("the calculator's 0.43% is inside my margin of error", abs(-basic["mean"] - 0.43) < basic["ci95"]),
+        ("about a million rounds before 95% of counters are ahead",
+         0.9e6 < count["spreads"]["1-8"]["rounds_to_95pct_ahead"] < 1.1e6),
+        ("sitting down at +1 stays ahead even with the halfway shuffle", cut[3]["wong"]["per_unit_bet_pct"] > 0),
+        ("and plays about one round in five", 0.18 < cut[3]["wong"]["share_played"] < 0.22),
+        ("sitting down at +1 is best at every depth",
+         all(max(d.values(), key=lambda e: e["per_100_dealt"])["entry"] == 1 for d in sit.values())),
+        ("three times what playing every round makes", 2.75 < mid[1]["per_100_dealt"] / mid[None]["per_100_dealt"] < 3.25),
+        ("waiting for +4 wins more per dollar", mid[4]["per_unit_bet_pct"] > mid[1]["per_unit_bet_pct"]),
+    ]
+
+
+if __name__ == "__main__":
+    print("In the README, word for word:")
+    for q in quotes():
+        print("  " + q)
+    print("\nSaid in words:")
+    for text, ok in claims():
+        print(f"  {'yes' if ok else 'NO '}  {text}")

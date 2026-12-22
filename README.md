@@ -19,10 +19,11 @@ python counting.py   # Hi-Lo card counting in a real 6-deck shoe, saves out/coun
 python chart_counting.py   # draws assets/counting.png from the counting results (needs Playwright)
 python indexes.py    # what changing a few plays at high counts adds, saves out/indexes.json
 python bankroll.py   # how much to bet at each count and the chance of going broke, saves out/bankroll.json
-python penetration.py      # the same counter when the casino shuffles early, saves out/penetration.json
+python penetration.py      # the same counter when the casino shuffles early, saves results/penetration.json
 python chart_penetration.py  # draws assets/penetration.png from those results (needs Playwright)
 python wonging.py    # which count to sit down at, saves out/wonging.json
 python chart_wonging.py      # draws assets/wonging.png from those results (needs Playwright)
+python readme_numbers.py     # prints the simulation results quoted here, from the saved files
 python -m unittest discover -s tests -t .
 ```
 
@@ -68,7 +69,7 @@ Only sitting down at good counts wins more per dollar, but you spend most of the
   <img alt="Units won per 100 rounds dealt for six sit-down counts at four cut card depths. Sitting down at true count +1 is best at every depth." src="assets/wonging.png" width="600">
 </picture>
 
-Sitting down at +1 came out best at every depth. At 4.5 decks that's 0.99 units per 100 rounds dealt, three times what playing every round makes (0.33). Waiting for +4 wins more per dollar, but you only play 4.6% of rounds so the total drops to 0.62.
+Sitting down at +1 came out best at every depth. At 4.5 decks that's 0.99 units per 100 rounds dealt, three times what playing every round makes (0.32). Waiting for +4 wins more per dollar, but you only play 4.6% of rounds so the total drops to 0.62.
 
 Even with the halfway shuffle, a counter who waits for good counts still makes 0.39 units per 100 rounds. The interactive page has buttons to try each depth and sit-down count.
 
@@ -93,13 +94,15 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
+readme_numbers.py   prints the simulation results quoted here, and the tests fail if one stops matching
+results/         the saved blackjack and early shuffle results
 docs/            the interactive page, its JSON results and the link preview
 docs/*.webp      smaller copies of the Blender banner and the three posters for the page
 tests/           unit tests, run on every push
 assets/          charts, posters and screenshots, including blackjack-page.png
 THEORY.md        the maths and full results for every experiment
 ```
-Simulation output goes to out/, which isn't committed. The 3 million hand blackjack results are the exception, they're in results/ because the chart reads them.
+Other simulation output goes to out/, which isn't committed.
 
 ## Next steps
 - [x] Card counting with a real 6-deck shoe and bet spreads (Dec 11)
