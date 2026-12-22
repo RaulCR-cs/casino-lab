@@ -1,4 +1,4 @@
-"""draws assets/blackjack.png (and a dark one) from out/blackjack.json
+"""draws assets/blackjack.png (and a dark one) from results/blackjack.json
 
   python blackjack.py 3000000
   python chart_blackjack.py
@@ -78,7 +78,7 @@ def svg(data, t):
 
 
 def main():
-    data = json.loads(pathlib.Path("out/blackjack.json").read_text())
+    data = json.loads(pathlib.Path("results/blackjack.json").read_text())
     img = pathlib.Path("assets"); img.mkdir(exist_ok=True)
     svgs = {mode: svg(data, t) for mode, t in THEMES.items()}
     (img / "blackjack.svg").write_text(svgs["light"], encoding="utf-8")

@@ -241,8 +241,8 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
     <h2>Roulette and dice</h2>
     <p class="sub">Two smaller experiments from the same repo, drawn as Blender posters from their simulation results.</p>
     <div class="posters">
-      <figure><img src="roulette.webp" width="1600" height="900" loading="lazy" alt="A grid of 100 chips for 100 roulette sessions of doubling the bet after each loss. 88 sessions reached 100 units up and won 8,790 in total. The 12 black chips lost 924 to 1,023 units each, 11,775 in total.">
-        <figcaption>Doubling up on red after every loss: 88 of 100 sessions got to 100 units up, but the 12 that lost ten in a row lost more than all the winners made. Overall it lost 29.85 units a session.</figcaption></figure>
+      <figure><img src="roulette.webp" width="1600" height="900" loading="lazy" alt="A grid of 100 chips for 100 roulette sessions of doubling the bet after each loss. 88 sessions reached 100 units up and won 8,800 in total. The 12 black chips lost 924 to 1,023 units each, about 11,700 in total.">
+        <figcaption>Doubling up on red after every loss: 88 of 100 sessions got to 100 units up, but the 12 that lost ten in a row lost more than all the winners made. Over 200,000 simulated sessions it lost 29.85 units a session on average.</figcaption></figure>
       <figure><img src="dice.webp" width="1600" height="900" loading="lazy" alt="Six columns with a die on each show the average final roll for each re-roll rule over 1 million games: 3.50 never re-rolling, 3.92 keeping 2 or more, 4.17 keeping 3 or more, 4.25 keeping 4 or more, 4.17 keeping 5 or more and 3.92 keeping only a 6.">
         <figcaption>Re-roll a die once: keeping a 4 or more gives the best average, 4.25, against 3.50 for never re-rolling.</figcaption></figure>
     </div>
@@ -434,7 +434,7 @@ function wongTool(w) {
     const s = all[pick];
     $("#wongStats").innerHTML = `
       <div><b>${(s.played * 100).toFixed(1)}%</b><span>of rounds played</span></div>
-      <div><b>${pct(s.pctBet)}</b><span>return on the money bet</span></div>
+      <div><b>${pct(s.pctBet)}</b><span>return on the starting bets</span></div>
       <div><b>${minus((s.per100 > 0 ? "+" : "") + s.per100.toFixed(2))}</b><span>units won per 100 rounds dealt, played or watched</span></div>
       <div><b>${s.r95 ? Math.round(s.r95).toLocaleString() : "never"}</b><span>rounds dealt until 95% of counters are ahead</span></div>`;
     $("#wongNote").textContent = `${(row.rounds / 1e6).toFixed(0)} million simulated rounds at each depth. Bets go from 1 unit at true count +1 or lower up to 8 units at +8. Faded bars are the other choices at the same depth.`;

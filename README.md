@@ -14,7 +14,7 @@ python dice.py       # re-roll game, the maths says you average 4.25
 python kelly.py      # how much to bet with an edge, saves out/kelly.png
 python blackjack.py  # full basic strategy (splits, surrender) vs copying the dealer, saves out/blackjack.png
 python roulette.py   # double your bet on red after every loss: theory vs simulation, saves out/roulette.png
-python chart_blackjack.py  # redraws assets/blackjack.png from the blackjack results (needs Playwright)
+python chart_blackjack.py  # redraws assets/blackjack.png from results/blackjack.json (needs Playwright)
 python counting.py   # Hi-Lo card counting in a real 6-deck shoe, saves out/counting.json
 python chart_counting.py   # draws assets/counting.png from the counting results (needs Playwright)
 python indexes.py    # what changing a few plays at high counts adds, saves out/indexes.json
@@ -31,7 +31,7 @@ python -m unittest discover -s tests -t .
   <img alt="Blackjack: average return per hand for four strategies, 3 million hands each" src="assets/blackjack.png" width="600">
 </picture>
 
-Over 3 million hands each, full basic strategy loses 0.51% per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11 times faster. The Wizard of Odds house edge calculator gives 0.43% for the same rules with 8 decks, which is inside my margin of error.
+Over 3 million hands each, full basic strategy loses 0.51% of the first bet per hand (0.39% with late surrender). Copying the dealer loses 5.63%, about 11 times faster. The Wizard of Odds house edge calculator gives 0.43% for the same rules with 8 decks, which is inside my margin of error.
 
 ## Card counting
 
@@ -42,9 +42,9 @@ blackjack.py uses an infinite deck, so counting cards can't help there. counting
   <img alt="Blackjack player edge by Hi-Lo true count, 40 million rounds from a 6-deck shoe" src="assets/counting.png" width="600">
 </picture>
 
-Over 40 million rounds, each +1 on the true count (the count divided by the decks left) was worth 0.54% to the player, close to the 0.5% rule of thumb in counting books. Betting 1 unit at low counts and up to 8 at high ones turned a 0.38% loss into a 0.23% gain on the money bet. It still takes about a million rounds before 95% of counters would be ahead.
+Over 40 million rounds, each +1 on the true count (the count divided by the decks left) was worth 0.54% to the player, close to the 0.5% rule of thumb in counting books. Betting 1 unit at low counts and up to 8 at high ones turned a 0.38% loss into a 0.23% gain. Those are shares of the starting bets, so extra money put out on doubles and splits isn't counted in the total. It still takes about a million rounds before 95% of counters would be ahead.
 
-Changing a few plays when the count is high (the famous list is called the Illustrious 18) added another 0.20%. You need a lot of money behind you though. Even with 1,000 minimum bets in the bank there's still a 17% chance you go broke at some point.
+Changing a few plays when the count is high (the famous list is called the Illustrious 18) added another 0.20%. You need a lot of money behind you though. Even with 1,000 minimum bets in the bank, the formula gives a 17% chance you go broke at some point if you play forever. In the sim, which stops after 100,000 rounds, 3.3% did.
 
 ## When the casino shuffles early
 
@@ -99,7 +99,7 @@ tests/           unit tests, run on every push
 assets/          charts, posters and screenshots, including blackjack-page.png
 THEORY.md        the maths and full results for every experiment
 ```
-Simulation output goes to out/, which isn't committed.
+Simulation output goes to out/, which isn't committed. The 3 million hand blackjack results are the exception, they're in results/ because the chart reads them.
 
 ## Next steps
 - [x] Card counting with a real 6-deck shoe and bet spreads (Dec 11)
