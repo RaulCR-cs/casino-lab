@@ -10,6 +10,7 @@ import pathlib
 import sys
 from multiprocessing import Pool
 
+import onethread  # noqa: F401  has to come before numpy
 import numpy as np
 
 from counting import TC_MAX, TC_MIN, run

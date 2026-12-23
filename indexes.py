@@ -13,6 +13,7 @@ import pathlib
 import sys
 from multiprocessing import Pool
 
+import onethread  # noqa: F401  has to come before numpy
 import numpy as np
 
 from blackjack import full_basic, play_round, total

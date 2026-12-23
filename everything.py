@@ -12,6 +12,7 @@ import pathlib
 import sys
 from multiprocessing import Pool
 
+import onethread  # noqa: F401  has to come before numpy
 import numpy as np
 
 from bankroll import BANKROLLS, PATHS, ROUNDS
