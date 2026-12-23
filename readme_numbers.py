@@ -23,6 +23,8 @@ def quotes():
     count, index, bank = (load(f"docs/data/{n}.json") for n in ("counting", "indexes", "bankroll"))
     cut = {d["decks_dealt"]: d for d in load("results/penetration.json")["depths"]}
     sit = {d["decks_dealt"]: {e["entry"]: e for e in d["entries"]} for d in load("docs/data/wonging.json")["depths"]}
+    hop = {d["decks_dealt"]: [t["entries"][2] for t in d["tables"]] for d in load("results/hopping.json")["depths"]}
+    one, two, three = hop[4.5]          # sit down at +1 with 1, 2 and 3 tables
     broke = next(r for r in bank["ruin"] if r["bankroll"] == 1000)
 
     def edge(decks):
@@ -47,6 +49,9 @@ def quotes():
         f"playing every round makes ({sit[4.5][None]['per_100_dealt']:.2f}).",
         f"you only play {sit[4.5][4]['share_played']:.1%} of rounds so the total drops to {sit[4.5][4]['per_100_dealt']:.2f}.",
         f"still makes {sit[3][1]['per_100_dealt']:.2f} units per 100 rounds.",
+        f"one table makes {one['per_100_dealt']:.2f} units per 100 rounds, two make {two['per_100_dealt']:.2f} "
+        f"and three make {three['per_100_dealt']:.2f}.",
+        f"With three tables you're playing {three['share_played']:.0%} of the time instead of {one['share_played']:.0%}.",
     ]
 
 
@@ -66,6 +71,10 @@ def claims():
         ("sitting down at +1 is best at every depth",
          all(max(d.values(), key=lambda e: e["per_100_dealt"])["entry"] == 1 for d in sit.values())),
         ("three times what playing every round makes", 2.75 < mid[1]["per_100_dealt"] / mid[None]["per_100_dealt"] < 3.25),
+        ("walking between shoes agrees with the worked out numbers", all(
+            abs(w["per_100_dealt"] - d["entries"][2]["per_100_dealt"]) < w["per_100_dealt_ci95"]
+            for hop in [load("results/hopping.json")]
+            for w, d in zip(hop["walked"]["tables"], next(x for x in hop["depths"] if x["dealt"] == 0.75)["tables"]))),
         ("waiting for +4 wins more per dollar", mid[4]["per_unit_bet_pct"] > mid[1]["per_unit_bet_pct"]),
     ]
 

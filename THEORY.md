@@ -166,5 +166,22 @@ Rounds dealt until 95% of counters are ahead:
 - The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.32).
 - Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the starting bets here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
 - What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
+## 10. Walking between tables (Dec 23, 2026)
+- Why: section 9 had the counter standing at one table. Real back-counters walk off when the count drops.
+- How: the tables are separate shoes, so how often the highest of 2 or 3 of them is at each count follows from how often one table is. hopping.py works it out from the 40,000,000 rounds per depth saved in section 9, so nothing big had to be run again. The counter sits down at +1.
 
-Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, and the interactive page in `docs/`.
+Units won per 100 rounds:
+
+| Decks dealt | 1 table | 2 tables | 3 tables |
+|---|---|---|---|
+| 3 of 6 | +0.39 | +0.75 | +1.07 |
+| 4 of 6 | +0.73 | +1.39 | +1.99 |
+| 4.5 of 6 | +0.99 | +1.87 | +2.67 |
+| 5 of 6 | +1.35 | +2.57 | +3.67 |
+
+- Check: 2,000,000 rounds at 4.5 decks, really walking between three shoes dealt card by card, gave +0.96, +1.88 and +2.79 (95% range up to ± 0.36). All three agree with the table above.
+- With 3 tables at 4.5 decks the counter plays 60% of rounds against 27% with one, and makes 2.7 times as much.
+- +1 is still the best count to sit down at with 2 or 3 tables, at all four depths.
+- What this leaves out: time spent walking, mistakes from keeping three counts at once, tables that don't let you join mid-shoe, and a casino noticing someone who follows the good counts around. So the real gain would be smaller.
+
+Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, `assets/hopping.png`, and the interactive page in `docs/`.

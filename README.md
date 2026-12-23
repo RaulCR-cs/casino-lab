@@ -23,6 +23,8 @@ python penetration.py      # the same counter when the casino shuffles early, sa
 python chart_penetration.py  # draws assets/penetration.png from those results (needs Playwright)
 python wonging.py    # which count to sit down at, saves out/wonging.json
 python chart_wonging.py      # draws assets/wonging.png from those results (needs Playwright)
+python hopping.py    # watching 2 or 3 tables, saves results/hopping.json
+python chart_hopping.py      # draws assets/hopping.png from those results
 python readme_numbers.py     # prints the simulation results quoted here, from the saved files
 python -m unittest discover -s tests -t .
 ```
@@ -73,6 +75,17 @@ Sitting down at +1 came out best at every depth. At 4.5 decks that's 0.99 units 
 
 Even with the halfway shuffle, a counter who waits for good counts still makes 0.39 units per 100 rounds. The interactive page has buttons to try each depth and sit-down count.
 
+## Walking between tables
+
+A counter doesn't have to stick to one table. hopping.py lets them watch up to three and walk to whichever count is highest.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hopping-dark.png">
+  <img alt="Units won per 100 rounds for a counter watching one, two or three tables, at four cut card depths. Every line goes up with more tables." src="assets/hopping.png" width="600">
+</picture>
+
+At 4.5 decks one table makes 0.99 units per 100 rounds, two make 1.87 and three make 2.67. With three tables you're playing 60% of the time instead of 27%. This is the best case: walking takes no time and you never lose a count.
+
 Full results are in THEORY.md.
 
 ## Interactive page
@@ -91,7 +104,7 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 
 ## Project layout
 ```
-blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py   the blackjack simulations, in the order they build on each other
+blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py, hopping.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
 readme_numbers.py   prints the simulation results quoted here, and the tests fail if one stops matching
@@ -111,7 +124,7 @@ Other simulation output goes to out/, which isn't committed.
 - [x] An interactive page for the results (Dec 12)
 - [x] Casinos that shuffle early, and only sitting down at good counts as the answer (Dec 12)
 - [x] Which count to sit down at, with buttons on the page (Dec 15)
-- [ ] Table hopping: a counter who watches two or three tables and walks to whichever count is highest
+- [x] Table hopping: a counter who watches two or three tables and walks to whichever count is highest (Dec 23)
 - [ ] Everything at once: changed plays, a deep shoe and sitting down at +1, and how likely that counter is to go broke
 
 ## Done on Dec 11

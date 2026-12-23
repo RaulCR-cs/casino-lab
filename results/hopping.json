@@ -1,0 +1,626 @@
+{
+ "rounds": 39999984,
+ "depths": [
+  {
+   "decks_dealt": 3.0,
+   "dealt": 0.5,
+   "tables": [
+    {
+     "tables": 1,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": -0.13067256318978288,
+       "per_100_dealt": -0.14887880955152288,
+       "sd_per_round_dealt": 1.4203873843994193
+      },
+      {
+       "entry": 0,
+       "share_played": 0.5359048893619558,
+       "per_unit_bet_pct": 0.5143955368811481,
+       "per_100_dealt": 0.34733638893455643,
+       "sd_per_round_dealt": 1.1856238354890103
+      },
+      {
+       "entry": 1,
+       "share_played": 0.20834183333673326,
+       "per_unit_bet_pct": 1.1279049457756418,
+       "per_100_dealt": 0.39213765685506363,
+       "sd_per_round_dealt": 0.9905990626012936
+      },
+      {
+       "entry": 2,
+       "share_played": 0.08753346001338401,
+       "per_unit_bet_pct": 1.4542355525816317,
+       "per_100_dealt": 0.32990888196355367,
+       "sd_per_round_dealt": 0.9091895239264209
+      },
+      {
+       "entry": 3,
+       "share_played": 0.03404241361696547,
+       "per_unit_bet_pct": 1.8571608515451725,
+       "per_100_dealt": 0.22263383905353656,
+       "sd_per_round_dealt": 0.7450858066226328
+      },
+      {
+       "entry": 4,
+       "share_played": 0.01227132990853197,
+       "per_unit_bet_pct": 2.2722534869901443,
+       "per_100_dealt": 0.12398629959452069,
+       "sd_per_round_dealt": 0.5556057099863626
+      }
+     ]
+    },
+    {
+     "tables": 2,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.4170358579223734,
+       "per_100_dealt": 0.5294961888234614,
+       "sd_per_round_dealt": 1.6384411618822539
+      },
+      {
+       "entry": 0,
+       "share_played": 0.7846157282818613,
+       "per_unit_bet_pct": 0.6552195326034583,
+       "per_100_dealt": 0.6907858857728494,
+       "sd_per_round_dealt": 1.5498851810834315
+      },
+      {
+       "entry": 1,
+       "share_played": 0.3732773471553553,
+       "per_unit_bet_pct": 1.1619148053798247,
+       "per_100_dealt": 0.7470452247912803,
+       "sd_per_round_dealt": 1.3671783476221082
+      },
+      {
+       "entry": 2,
+       "share_played": 0.16740481340485336,
+       "per_unit_bet_pct": 1.4665812176268873,
+       "per_100_dealt": 0.6409996320341044,
+       "sd_per_round_dealt": 1.2671314907444104
+      },
+      {
+       "entry": 3,
+       "share_played": 0.06692594130906236,
+       "per_unit_bet_pct": 1.8613619141718947,
+       "per_100_dealt": 0.43949160327458864,
+       "sd_per_round_dealt": 1.0467530394077533
+      },
+      {
+       "entry": 4,
+       "share_played": 0.024392074279339867,
+       "per_unit_bet_pct": 2.2740968931344856,
+       "per_100_dealt": 0.24676526119848316,
+       "sd_per_round_dealt": 0.7837106758789462
+      }
+     ]
+    },
+    {
+     "tables": 3,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.6837944349862869,
+       "per_100_dealt": 0.951655809221438,
+       "sd_per_round_dealt": 1.8226989927267694
+      },
+      {
+       "entry": 0,
+       "share_played": 0.9000412125872759,
+       "per_unit_bet_pct": 0.7867489247007069,
+       "per_100_dealt": 1.0162979789129762,
+       "sd_per_round_dealt": 1.786451274620308
+      },
+      {
+       "entry": 1,
+       "share_played": 0.5038498936426695,
+       "per_unit_bet_pct": 1.1953016386356554,
+       "per_100_dealt": 1.0704856325611023,
+       "sd_per_round_dealt": 1.6364788761097429
+      },
+      {
+       "entry": 2,
+       "share_played": 0.2402847508780156,
+       "per_unit_bet_pct": 1.4789614705756247,
+       "per_100_dealt": 0.9347223945738531,
+       "sd_per_round_dealt": 1.529921567175414
+      },
+      {
+       "entry": 3,
+       "share_played": 0.09869003435028,
+       "per_unit_bet_pct": 1.86557953627459,
+       "per_100_dealt": 0.65075750110784,
+       "sd_per_round_dealt": 1.2736094912863958
+      },
+      {
+       "entry": 4,
+       "share_played": 0.03636408099723664,
+       "per_unit_bet_pct": 2.275942039675432,
+       "per_100_dealt": 0.3683507075345165,
+       "sd_per_round_dealt": 0.9573671008955579
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decks_dealt": 4.0,
+   "dealt": 0.6666666666666666,
+   "tables": [
+    {
+     "tables": 1,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.09417597444386627,
+       "per_100_dealt": 0.11796629718651924,
+       "sd_per_round_dealt": 1.6763976001442484
+      },
+      {
+       "entry": 0,
+       "share_played": 0.5320121378048551,
+       "per_unit_bet_pct": 0.9013306251266133,
+       "per_100_dealt": 0.7072090328836136,
+       "sd_per_round_dealt": 1.4802922619585834
+      },
+      {
+       "entry": 1,
+       "share_played": 0.2472628489051396,
+       "per_unit_bet_pct": 1.4655467873653845,
+       "per_100_dealt": 0.7325952930381175,
+       "sd_per_round_dealt": 1.3499559518323399
+      },
+      {
+       "entry": 2,
+       "share_played": 0.12809555123822047,
+       "per_unit_bet_pct": 1.7476641239901063,
+       "per_100_dealt": 0.6653552661421067,
+       "sd_per_round_dealt": 1.2922195433389905
+      },
+      {
+       "entry": 3,
+       "share_played": 0.06504957601983041,
+       "per_unit_bet_pct": 2.09085825740702,
+       "per_100_dealt": 0.5323727129490855,
+       "sd_per_round_dealt": 1.1619664465926705
+      },
+      {
+       "entry": 4,
+       "share_played": 0.03246601298640517,
+       "per_unit_bet_pct": 2.515538893330864,
+       "per_100_dealt": 0.3946089078435633,
+       "sd_per_round_dealt": 0.9907066491838438
+      }
+     ]
+    },
+    {
+     "tables": 2,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.7953316405736781,
+       "per_100_dealt": 1.1796652889140113,
+       "sd_per_round_dealt": 2.0501461966354873
+      },
+      {
+       "entry": 0,
+       "share_played": 0.7809873608380178,
+       "per_unit_bet_pct": 1.0757070814298346,
+       "per_100_dealt": 1.359935060064674,
+       "sd_per_round_dealt": 1.9787707990513612
+      },
+      {
+       "entry": 1,
+       "share_played": 0.4333867813615932,
+       "per_unit_bet_pct": 1.517443452676009,
+       "per_100_dealt": 1.390924702829165,
+       "sd_per_round_dealt": 1.8615111478291329
+      },
+      {
+       "entry": 2,
+       "share_played": 0.23978263222941734,
+       "per_unit_bet_pct": 1.7726819058104075,
+       "per_100_dealt": 1.2816837579584262,
+       "sd_per_round_dealt": 1.7937109719253266
+      },
+      {
+       "entry": 3,
+       "share_played": 0.12586770469930106,
+       "per_unit_bet_pct": 2.1030394908653833,
+       "per_100_dealt": 1.0414035837319504,
+       "sd_per_round_dealt": 1.6247575943849257
+      },
+      {
+       "entry": 4,
+       "share_played": 0.06387798397357689,
+       "per_unit_bet_pct": 2.520240055063505,
+       "per_100_dealt": 0.7793100921195115,
+       "sd_per_round_dealt": 1.392292593236148
+      }
+     ]
+    },
+    {
+     "tables": 3,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 1.1145341640641493,
+       "per_100_dealt": 1.8883322878070037,
+       "sd_per_round_dealt": 2.3477579848622443
+      },
+      {
+       "entry": 0,
+       "share_played": 0.8975047432048673,
+       "per_unit_bet_pct": 1.2304502463424773,
+       "per_100_dealt": 1.9586112055232636,
+       "sd_per_round_dealt": 2.318985186498801
+      },
+      {
+       "entry": 1,
+       "share_played": 0.5734891800294365,
+       "per_unit_bet_pct": 1.5677136866589507,
+       "per_100_dealt": 1.9874981727661438,
+       "sd_per_round_dealt": 2.226641568192712
+      },
+      {
+       "entry": 2,
+       "share_played": 0.3371630950148592,
+       "per_unit_bet_pct": 1.7976294430564814,
+       "per_100_dealt": 1.8541514188855253,
+       "sd_per_round_dealt": 2.157646163666345
+      },
+      {
+       "entry": 3,
+       "share_played": 0.18272963989385282,
+       "per_unit_bet_pct": 2.1152191259119903,
+       "per_100_dealt": 1.5284057215706426,
+       "sd_per_round_dealt": 1.9678607838882634
+      },
+      {
+       "entry": 4,
+       "share_played": 0.0942701335027506,
+       "per_unit_bet_pct": 2.5249452081364065,
+       "per_100_dealt": 1.1543975694942972,
+       "sd_per_round_dealt": 1.6945995519911856
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decks_dealt": 4.5,
+   "dealt": 0.75,
+   "tables": [
+    {
+     "tables": 1,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.24461277501287584,
+       "per_100_dealt": 0.32461387984555135,
+       "sd_per_round_dealt": 1.8476149109891538
+      },
+      {
+       "entry": 0,
+       "share_played": 0.531096137438455,
+       "per_unit_bet_pct": 1.119555071994734,
+       "per_100_dealt": 0.9607441342976533,
+       "sd_per_round_dealt": 1.670982310717416
+      },
+      {
+       "entry": 1,
+       "share_played": 0.2653439811375925,
+       "per_unit_bet_pct": 1.6677553954533173,
+       "per_100_dealt": 0.9879716451886575,
+       "sd_per_round_dealt": 1.5645654074335908
+      },
+      {
+       "entry": 2,
+       "share_played": 0.1476635090654036,
+       "per_unit_bet_pct": 1.932731899231823,
+       "per_100_dealt": 0.9174978669991461,
+       "sd_per_round_dealt": 1.5156669410522174
+      },
+      {
+       "entry": 3,
+       "share_played": 0.0829852581941033,
+       "per_unit_bet_pct": 2.2384032958177698,
+       "per_100_dealt": 0.7730528092211232,
+       "sd_per_round_dealt": 1.40329380891983
+      },
+      {
+       "entry": 4,
+       "share_played": 0.04629514351805741,
+       "per_unit_bet_pct": 2.6386956274124613,
+       "per_100_dealt": 0.6208552483420988,
+       "sd_per_round_dealt": 1.2467943698501203
+      }
+     ]
+    },
+    {
+     "tables": 2,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 1.0197744928240928,
+       "per_100_dealt": 1.6544488806352138,
+       "sd_per_round_dealt": 2.313894007644121
+      },
+      {
+       "entry": 0,
+       "share_played": 0.7801291676748635,
+       "per_unit_bet_pct": 1.312053025761064,
+       "per_100_dealt": 1.840149849959928,
+       "sd_per_round_dealt": 2.2505940081106557
+      },
+      {
+       "entry": 1,
+       "share_played": 0.4602805339492379,
+       "per_unit_bet_pct": 1.7299435496548405,
+       "per_100_dealt": 1.8729197897393746,
+       "sd_per_round_dealt": 2.1565624307390117
+      },
+      {
+       "entry": 2,
+       "share_played": 0.27352250622129864,
+       "per_unit_bet_pct": 1.9657308808536116,
+       "per_100_dealt": 1.7610784316155248,
+       "sd_per_round_dealt": 2.1004166728364577
+      },
+      {
+       "entry": 3,
+       "share_played": 0.15908396331066463,
+       "per_unit_bet_pct": 2.2570846778492517,
+       "per_100_dealt": 1.5055043905727084,
+       "sd_per_round_dealt": 1.9574015157701676
+      },
+      {
+       "entry": 4,
+       "share_played": 0.09044704672275726,
+       "per_unit_bet_pct": 2.647538450147644,
+       "per_100_dealt": 1.2207854306247103,
+       "sd_per_round_dealt": 1.7480278627465595
+      }
+     ]
+    },
+    {
+     "tables": 3,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 1.3610786024962134,
+       "per_100_dealt": 2.5722426133648106,
+       "sd_per_round_dealt": 2.6767121329184627
+      },
+      {
+       "entry": 0,
+       "share_played": 0.8969017174581219,
+       "per_unit_bet_pct": 1.4790862756868735,
+       "per_100_dealt": 2.6427688721677467,
+       "sd_per_round_dealt": 2.6513501345258237
+      },
+      {
+       "entry": 1,
+       "share_played": 0.603491845768603,
+       "per_unit_bet_pct": 1.7898241076347594,
+       "per_100_dealt": 2.6728300411462222,
+       "sd_per_round_dealt": 2.578661712583785
+      },
+      {
+       "entry": 2,
+       "share_played": 0.3807967222097017,
+       "per_unit_bet_pct": 1.9985534857255665,
+       "per_100_dealt": 2.5394675004865577,
+       "sd_per_round_dealt": 2.5227988370344616
+      },
+      {
+       "entry": 3,
+       "share_played": 0.22886759773489124,
+       "per_unit_bet_pct": 2.275733085959799,
+       "per_100_dealt": 2.2001662536640914,
+       "sd_per_round_dealt": 2.3651883413755503
+      },
+      {
+       "entry": 4,
+       "share_played": 0.13255493123200027,
+       "per_unit_bet_pct": 2.6563778636784283,
+       "per_100_dealt": 1.8006430291410254,
+       "sd_per_round_dealt": 2.1226214888591066
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "decks_dealt": 5.0,
+   "dealt": 0.8333333333333334,
+   "tables": [
+    {
+     "tables": 1,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 0.4376226623993339,
+       "per_100_dealt": 0.619932747973099,
+       "sd_per_round_dealt": 2.052237158085077
+      },
+      {
+       "entry": 0,
+       "share_played": 0.5306983872793549,
+       "per_unit_bet_pct": 1.4021551320650254,
+       "per_100_dealt": 1.3282480312992122,
+       "sd_per_round_dealt": 1.8941861209933224
+      },
+      {
+       "entry": 1,
+       "share_played": 0.2788885115554047,
+       "per_unit_bet_pct": 1.9451811856038461,
+       "per_100_dealt": 1.3528355411342163,
+       "sd_per_round_dealt": 1.8060363163236617
+      },
+      {
+       "entry": 2,
+       "share_played": 0.16696161678464674,
+       "per_unit_bet_pct": 2.200488609995984,
+       "per_100_dealt": 1.2841030136412055,
+       "sd_per_round_dealt": 1.7659447097616843
+      },
+      {
+       "entry": 3,
+       "share_played": 0.10138824055529627,
+       "per_unit_bet_pct": 2.526349911081103,
+       "per_100_dealt": 1.1429379571751828,
+       "sd_per_round_dealt": 1.6691824634541592
+      },
+      {
+       "entry": 4,
+       "share_played": 0.06272192508877006,
+       "per_unit_bet_pct": 2.938457868464682,
+       "per_100_dealt": 0.9885203954081578,
+       "sd_per_round_dealt": 1.5327365755388094
+      }
+     ]
+    },
+    {
+     "tables": 2,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 1.3073918467347476,
+       "per_100_dealt": 2.3386177583191747,
+       "sd_per_round_dealt": 2.621089761917517
+      },
+      {
+       "entry": 0,
+       "share_played": 0.7797559962978017,
+       "per_unit_bet_pct": 1.6184528967100833,
+       "per_100_dealt": 2.5385785651492574,
+       "sd_per_round_dealt": 2.5652254181624166
+      },
+      {
+       "entry": 1,
+       "share_played": 0.47999822123322017,
+       "per_unit_bet_pct": 2.0238972067115597,
+       "per_100_dealt": 2.5678478589818754,
+       "sd_per_round_dealt": 2.4883915851645177
+      },
+      {
+       "entry": 2,
+       "share_played": 0.30604705208995014,
+       "per_unit_bet_pct": 2.2478977261637967,
+       "per_100_dealt": 2.4610272101997483,
+       "sd_per_round_dealt": 2.4432670614779384
+      },
+      {
+       "entry": 3,
+       "share_played": 0.19249690578769393,
+       "per_unit_bet_pct": 2.5545081968370233,
+       "per_100_dealt": 2.2165787200317455,
+       "sd_per_round_dealt": 2.3225039679309685
+      },
+      {
+       "entry": 4,
+       "share_played": 0.12150981029069881,
+       "per_unit_bet_pct": 2.9523962962968637,
+       "per_100_dealt": 1.9330850881376351,
+       "sd_per_round_dealt": 2.142895797269603
+      }
+     ]
+    },
+    {
+     "tables": 3,
+     "entries": [
+      {
+       "entry": null,
+       "share_played": 1.0,
+       "per_unit_bet_pct": 1.680781417173823,
+       "per_100_dealt": 3.5675231409247545,
+       "sd_per_round_dealt": 3.0550489459121724
+      },
+      {
+       "entry": 0,
+       "share_played": 0.8966391338705066,
+       "per_unit_bet_pct": 1.8038536425271985,
+       "per_100_dealt": 3.6423007933480225,
+       "sd_per_round_dealt": 3.0327829807986446
+      },
+      {
+       "entry": 1,
+       "share_played": 0.6250207433196502,
+       "per_unit_bet_pct": 2.0993981416028653,
+       "per_100_dealt": 3.668822468996512,
+       "sd_per_round_dealt": 2.9742105030541066
+      },
+      {
+       "entry": 2,
+       "share_played": 0.4219105582454839,
+       "per_unit_bet_pct": 2.294731500858747,
+       "per_100_dealt": 3.5440957318855313,
+       "sd_per_round_dealt": 2.9302069850358117
+      },
+      {
+       "entry": 3,
+       "share_played": 0.2743682237528373,
+       "per_unit_bet_pct": 2.5824889519863437,
+       "per_100_dealt": 3.2264695369655767,
+       "sd_per_round_dealt": 2.799707251466477
+      },
+      {
+       "entry": 4,
+       "share_played": 0.17661040616086499,
+       "per_unit_bet_pct": 2.966312751846201,
+       "per_100_dealt": 2.8360645124866792,
+       "sd_per_round_dealt": 2.5949862564780664
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "walked": {
+  "dealt": 0.75,
+  "rounds": 2000000,
+  "tables": [
+   {
+    "entry": 1,
+    "share_played": 0.265484,
+    "per_unit_bet_pct": 1.6089128658442877,
+    "per_100_dealt": 0.9579249999999999,
+    "per_100_dealt_ci95": 0.21769243022190035,
+    "sd_per_round_dealt": 1.570732587988623,
+    "rounds_to_95pct_ahead": 72756.7510689465
+   },
+   {
+    "entry": 1,
+    "share_played": 0.45752,
+    "per_unit_bet_pct": 1.7422208621385153,
+    "per_100_dealt": 1.87875,
+    "per_100_dealt_ci95": 0.2985372209679033,
+    "sd_per_round_dealt": 2.1540580957448086,
+    "rounds_to_95pct_ahead": 35572.02933474404
+   },
+   {
+    "entry": 1,
+    "share_played": 0.6019885,
+    "per_unit_bet_pct": 1.8724237503828143,
+    "per_100_dealt": 2.7941000000000003,
+    "per_100_dealt_ci95": 0.35747151454678033,
+    "sd_per_round_dealt": 2.5792911430311625,
+    "rounds_to_95pct_ahead": 23059.434231613668
+   }
+  ]
+ }
+}
