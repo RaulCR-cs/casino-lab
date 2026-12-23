@@ -18,6 +18,7 @@ import numpy as np
 
 from blackjack import full_basic, play_round, total
 from counting import DECKS, HI_LO, PENETRATION, CountingShoe
+from split import shares
 
 # (player hard total, dealer up card): stand at this true count or higher, hit below it
 STAND_AT = {(16, 10): 0, (15, 10): 4, (12, 3): 2, (12, 2): 3, (16, 9): 5,
@@ -116,7 +117,7 @@ if __name__ == "__main__":
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 4_000_000
     workers = 8
     with Pool(workers) as pool:
-        parts = pool.map(run, [(N // workers, 900 + w) for w in range(workers)])
+        parts = pool.map(run, [(k, 900 + w) for w, k in enumerate(shares(N, workers))])
     tcs = np.concatenate([p[0] for p in parts])
     basic = np.concatenate([p[1] for p in parts])
     index = np.concatenate([p[2] for p in parts])

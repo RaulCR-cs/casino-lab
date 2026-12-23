@@ -18,6 +18,7 @@ import onethread  # noqa: F401  has to come before numpy
 import numpy as np
 
 from blackjack import full_basic, play_round
+from split import shares
 
 DECK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11] * 4
 HI_LO = {2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 0, 8: 0, 9: 0, 10: -1, 11: -1}
@@ -95,7 +96,7 @@ if __name__ == "__main__":
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 2_000_000
     workers = 8
     with Pool(workers) as pool:
-        parts = pool.map(run, [(N // workers, 500 + w) for w in range(workers)])
+        parts = pool.map(run, [(k, 500 + w) for w, k in enumerate(shares(N, workers))])
     tcs = np.concatenate([p[0] for p in parts])
     res = np.concatenate([p[1] for p in parts])
     N = len(res)

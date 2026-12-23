@@ -18,6 +18,7 @@ import numpy as np
 from blackjack import full_basic, play_round
 from counting import DECKS, CountingShoe
 from penetration import CAP, DEPTHS
+from split import shares
 
 LO, HI = -6, 8                         # true counts at or below -6 share a group, and so do +8 and up
 COUNTS = list(range(LO, HI + 1))
@@ -92,7 +93,7 @@ def main():
     rows = []
     with Pool(workers) as pool:
         for d in DEPTHS:
-            parts = pool.map(run, [(N // workers, d, 1300 + w) for w in range(workers)])
+            parts = pool.map(run, [(k, d, 1300 + w) for w, k in enumerate(shares(N, workers))])
             cnt = sum(p[0] for p in parts)
             tot = sum(p[1] for p in parts)
             sq = sum(p[2] for p in parts)

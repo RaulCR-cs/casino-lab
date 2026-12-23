@@ -16,6 +16,7 @@ import numpy as np
 
 from blackjack import full_basic, play_round
 from counting import DECKS, CountingShoe, spread_stats
+from split import shares
 
 # share of the shoe dealt before the shuffle. past about 85% a round with a few splits
 # could run off the end of the shoe, so the deepest setting is 5 decks out of 6.
@@ -76,7 +77,7 @@ if __name__ == "__main__":
     rows = []
     with Pool(workers) as pool:
         for d in DEPTHS:
-            parts = pool.map(run, [(N // workers, d, 900 + w) for w in range(workers)])
+            parts = pool.map(run, [(k, d, 900 + w) for w, k in enumerate(shares(N, workers))])
             tcs = np.concatenate([p[0] for p in parts])
             res = np.concatenate([p[1] for p in parts])
             r = {"dealt": d, "decks_dealt": d * DECKS, **score(tcs, res)}

@@ -14,6 +14,7 @@ import onethread  # noqa: F401  has to come before numpy
 import numpy as np
 
 from counting import TC_MAX, TC_MIN, run
+from split import shares
 
 BANKROLLS = (100, 250, 500, 1000, 2000)
 PATHS, ROUNDS, CHUNK = 2000, 100_000, 5000
@@ -39,8 +40,8 @@ def ruin(won, bankrolls, rng):
     """share of bankrolls that hit zero within ROUNDS rounds, resampling rounds from `won`"""
     level = np.zeros(PATHS)
     low = np.zeros(PATHS)
-    for _ in range(ROUNDS // CHUNK):
-        steps = won[rng.integers(0, len(won), (PATHS, CHUNK))]
+    for start in range(0, ROUNDS, CHUNK):
+        steps = won[rng.integers(0, len(won), (PATHS, min(CHUNK, ROUNDS - start)))]
         path = level[:, None] + np.cumsum(steps, axis=1)
         low = np.minimum(low, path.min(axis=1))
         level = path[:, -1]
@@ -51,7 +52,7 @@ def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 4_000_000
     workers = 8
     with Pool(workers) as pool:
-        parts = pool.map(run, [(n // workers, 700 + w) for w in range(workers)])
+        parts = pool.map(run, [(k, 700 + w) for w, k in enumerate(shares(n, workers))])
     tcs = np.concatenate([p[0] for p in parts])
     res = np.concatenate([p[1] for p in parts])
 

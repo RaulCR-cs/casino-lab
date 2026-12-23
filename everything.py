@@ -20,6 +20,7 @@ from blackjack import full_basic, play_round
 from counting import DECKS
 from indexes import INSURE_AT, VisibleShoe, with_indexes
 from penetration import CAP
+from split import shares
 
 DEPTHS = (0.75, 5 / 6)
 WAYS = (("basic strategy, every round", 0, False), ("basic strategy, sit down at +1", 0, True),
@@ -81,8 +82,9 @@ def ruin(hist, bankrolls, rng, paths=PATHS, rounds=ROUNDS, chunk=1000):
     values, cdf = VALUES[used], np.cumsum(hist[used])
     cdf = cdf / cdf[-1]
     level, low = np.zeros(paths), np.zeros(paths)
-    for _ in range(rounds // chunk):
-        path = level[:, None] + np.cumsum(values[np.searchsorted(cdf, rng.random((paths, chunk)), "right")], axis=1)
+    for start in range(0, rounds, chunk):
+        size = (paths, min(chunk, rounds - start))
+        path = level[:, None] + np.cumsum(values[np.searchsorted(cdf, rng.random(size), "right")], axis=1)
         low = np.minimum(low, path.min(axis=1))
         level = path[:, -1]
     return {b: float((low <= -b).mean()) for b in bankrolls}
@@ -103,7 +105,7 @@ def main():
     depths = []
     with Pool(workers) as pool:
         for d in DEPTHS:
-            hist = sum(pool.map(deal, [(n // workers, d, 1700 + w) for w in range(workers)]))
+            hist = sum(pool.map(deal, [(k, d, 1700 + w) for w, k in enumerate(shares(n, workers))]))
             rounds = hist[0].sum()
             share = hist[0, 1].sum() / rounds
             jobs = [(name, dealt(hist[way], sit), sit, share) for name, way, sit in WAYS]
