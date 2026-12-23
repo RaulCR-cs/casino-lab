@@ -1,4 +1,4 @@
-# Theory vs simulation (run on Dec 10, 2026)
+# Theory vs simulation (Dec 2026)
 
 ## 1. Re-roll a die once
 - If you keep the first roll when it's 4 or more: half the time you keep a 4, 5 or 6 (average 5), half the time you re-roll (average 3.5).
@@ -166,6 +166,7 @@ Rounds dealt until 95% of counters are ahead:
 - The halfway shuffle beat the counter who plays every round in section 8. A back-counter at that same table still makes 0.39 units per 100 rounds dealt, about what the every-round counter makes at 4.5 decks (0.32).
 - Every-round and +1 rows here repeat section 8 on a different random run: 4.5 decks every round gives +0.24% of the starting bets here against +0.28% there, and +1 or more gives +1.67% against +1.74%. Both gaps are inside the margin.
 - What this leaves out: it watches one table, so a real back-counter who walks to another table when the count drops would see more good rounds per hour. It also assumes they can join any round, which a "no mid-shoe entry" table stops, and that a casino doesn't notice someone who only ever bets at good counts.
+
 ## 10. Walking between tables (Dec 23, 2026)
 - Why: section 9 had the counter standing at one table. Real back-counters walk off when the count drops.
 - How: the tables are separate shoes, so how often the highest of 2 or 3 of them is at each count follows from how often one table is. hopping.py works it out from the 40,000,000 rounds per depth saved in section 9, so nothing big had to be run again. The counter sits down at +1.

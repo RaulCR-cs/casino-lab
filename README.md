@@ -122,17 +122,3 @@ assets/          charts, posters and screenshots, including blackjack-page.png
 THEORY.md        the maths and full results for every experiment
 ```
 Other simulation output goes to out/, which isn't committed.
-
-## Next steps
-- [x] Card counting with a real 6-deck shoe and bet spreads (Dec 11)
-- [x] Changing plays at high counts (Dec 12)
-- [x] How big a bankroll a counter needs (Dec 12)
-- [x] An interactive page for the results (Dec 12)
-- [x] Casinos that shuffle early, and only sitting down at good counts as the answer (Dec 12)
-- [x] Which count to sit down at, with buttons on the page (Dec 15)
-- [x] Table hopping: a counter who watches two or three tables and walks to whichever count is highest (Dec 23)
-- [x] Everything at once: changed plays, a deep shoe and sitting down at +1, and how likely that counter is to go broke (Dec 23)
-
-## Done on Dec 11
-- [x] Added splits to blackjack and a new game (roulette martingale)
-- [x] Checked the -0.51% blackjack figure against a published house edge calculator (Wizard of Odds, see THEORY.md)
