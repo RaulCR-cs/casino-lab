@@ -95,7 +95,7 @@ Full results are in THEORY.md.
 
 ## Interactive page
 
-The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/index.html)) has the count chart, a sit-down chart you can switch between shoe depths, a bankroll calculator and a Kelly playground where you can watch 100 players bet on a biased coin. It reads the JSON results from the simulations, and it's plain HTML and JavaScript with no libraries.
+The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/index.html)) has the count chart, a sit-down chart you can switch between shoe depths, a bankroll calculator and a Kelly playground where you can watch 100 players bet on a biased coin. It reads the JSON results from the simulations, and it's plain HTML and JavaScript with no libraries. You can also practice keeping the count: 20 cards flash by and you say where you ended up.
 
 <img alt="The bankroll calculator on the interactive page" src="assets/page-bankroll.png" width="600">
 
@@ -115,6 +115,7 @@ chart_*.py       draw the README charts from saved results
 readme_numbers.py   prints the simulation results quoted here, and the tests fail if one stops matching
 results/         the saved blackjack and early shuffle results
 docs/            the interactive page, its JSON results and the link preview
+docs/trainer.js  the count practice on the page
 docs/*.webp      smaller copies of the Blender banner and the three posters for the page
 tests/           unit tests, run on every push
 assets/          charts, posters and screenshots, including blackjack-page.png

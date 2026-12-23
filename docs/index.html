@@ -59,6 +59,15 @@ input[type=range] { width: 220px; accent-color: var(--wine); }
 
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: var(--font); fill: var(--ink2); font-size: 13px; }
+.card { width: 116px; height: 164px; margin: 4px auto 0; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 800 40px var(--num); font-variant-emoji: text; }
+.card.red { color: var(--wine); }
+.card.back { background: repeating-linear-gradient(45deg, var(--wine) 0 6px, var(--ink) 6px 12px); border-color: var(--ink); }
+.count-line { text-align: center; margin: 12px 0 0; min-height: 1.5em; }
+#count-form { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; }
+#count-form[hidden] { display: none; }
+#count-form label { margin: 0; }
+#count-guess { width: 80px; font: inherit; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+#count-guess:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; line-height: 1.4; padding: 7px 9px; border-radius: 6px; opacity: 0; transition: opacity .1s; max-width: 220px; z-index: 5; }
 .note { font-size: 12px; color: var(--ink3); margin: 10px 0 0; }
 
@@ -179,7 +188,26 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
       <p class="note">40,000,000 simulated rounds. Rules: dealer stands on soft 17, blackjack pays 3:2, double after split, late surrender, 75% of the shoe dealt.</p></div>
   </section>
 
-  <section id="wong">
+  <section id="practice">
+  <h2>Practice the count</h2>
+  <p class="sub">Add 1 for every 2 to 6, take 1 away for every 10, J, Q, K or ace, and ignore 7, 8 and 9. Watch 20 cards go by, then say where you ended up.</p>
+  <div class="panel">
+    <div class="controls">
+      <div><label>Speed</label><div class="seg" id="count-speed"><button type="button" data-gap="1500" aria-pressed="false">Slow</button><button type="button" data-gap="1000" aria-pressed="true">Normal</button><button type="button" data-gap="500" aria-pressed="false">Fast</button></div></div>
+      <button type="button" class="btn" id="count-start">Deal</button>
+    </div>
+    <div class="card back" id="card" aria-live="assertive"></div>
+    <p class="count-line num" id="count-status">Press Deal to start.</p>
+    <form id="count-form" hidden>
+      <label for="count-guess">Your count</label>
+      <input id="count-guess" type="number" step="1" inputmode="text" autocomplete="off">
+      <button type="submit" class="btn">Check</button>
+    </form>
+    <p class="count-line" id="count-answer" role="status"></p>
+  </div>
+</section>
+
+<section id="wong">
     <h2>When should a counter sit down?</h2>
     <p class="sub">Some counters just watch the table and only jump in once the count is good. That wins more per dollar, but the watching takes time too, so this counts every round dealt. Pick how deep the dealer goes before shuffling and the count you sit down at.</p>
     <div class="panel">
@@ -253,6 +281,7 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
   </footer>
 </main>
 <div class="tip" id="tip"></div>
+<script src="trainer.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
