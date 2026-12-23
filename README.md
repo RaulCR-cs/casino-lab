@@ -103,7 +103,7 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 
 ![Kelly betting](assets/kelly.png)
 
-![Roulette martingale](assets/roulette.png)
+![Doubling up on red](assets/roulette.png)
 
 ![Re-roll a die](assets/dice.png)
 
