@@ -1,0 +1,300 @@
+{
+ "decks": 6,
+ "spread_cap": 8,
+ "depths": [
+  {
+   "dealt": 0.75,
+   "decks_dealt": 4.5,
+   "rounds": 40000000,
+   "ways": [
+    {
+     "name": "basic strategy, every round",
+     "share_played": 1.0,
+     "per_100_dealt": 0.39555500000000005,
+     "per_100_dealt_ci95": 0.05746709537040026,
+     "per_round": 0.00395555,
+     "variance": 3.4386370786241973,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.732,
+       "formula_forever": 0.7944819686224271
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.4765,
+       "formula_forever": 0.5626134528492533
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.1915,
+       "formula_forever": 0.3165338973269591
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.027,
+       "formula_forever": 0.10019370815699385
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 0.010038779154248858
+      }
+     ]
+    },
+    {
+     "name": "basic strategy, sit down at +1",
+     "share_played": 0.267778925,
+     "per_100_dealt": 1.059745,
+     "per_100_dealt_ci95": 0.04876474775090074,
+     "per_round": 0.01059745,
+     "variance": 2.4760522940534977,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.4085,
+       "formula_forever": 0.4248599673774615
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.113,
+       "formula_forever": 0.1176561216796156
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.012,
+       "formula_forever": 0.013842962968688513
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0005,
+       "formula_forever": 0.0001916276237524815
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 3.672114618502261e-08
+      }
+     ]
+    },
+    {
+     "name": "index plays, every round",
+     "share_played": 1.0,
+     "per_100_dealt": 0.6438475,
+     "per_100_dealt_ci95": 0.05855827488012692,
+     "per_round": 0.006438475,
+     "variance": 3.570461846039674,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.667,
+       "formula_forever": 0.6972214342594597
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.373,
+       "formula_forever": 0.405907265259083
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.1285,
+       "formula_forever": 0.16476070799010756
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0165,
+       "formula_forever": 0.027146090897401495
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 0.0007369102510099843
+      }
+     ]
+    },
+    {
+     "name": "index plays, sit down at +1",
+     "share_played": 0.267778925,
+     "per_100_dealt": 1.26471375,
+     "per_100_dealt_ci95": 0.04997227259419966,
+     "per_round": 0.0126471375,
+     "variance": 2.6001957811630563,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.364,
+       "formula_forever": 0.3780293353083084
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.086,
+       "formula_forever": 0.08786456366263214
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.0085,
+       "formula_forever": 0.007720181547624734
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0,
+       "formula_forever": 5.960120312828544e-05
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 3.552303414339142e-09
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dealt": 0.8333333333333334,
+   "decks_dealt": 5.0,
+   "rounds": 40000000,
+   "ways": [
+    {
+     "name": "basic strategy, every round",
+     "share_played": 1.0,
+     "per_100_dealt": 0.727405,
+     "per_100_dealt_ci95": 0.06383109812664993,
+     "per_round": 0.00727405,
+     "variance": 4.242408463196598,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.6735,
+       "formula_forever": 0.7096944345510949
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.3925,
+       "formula_forever": 0.4243053411789322
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.1465,
+       "formula_forever": 0.18003502255297008
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.022,
+       "formula_forever": 0.03241260934564844
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 0.0010505772445936166
+      }
+     ]
+    },
+    {
+     "name": "basic strategy, sit down at +1",
+     "share_played": 0.2814518,
+     "per_100_dealt": 1.45778375,
+     "per_100_dealt_ci95": 0.05626171192116209,
+     "per_round": 0.0145778375,
+     "variance": 3.2958977804038234,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.3965,
+       "formula_forever": 0.4128772471249995
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.1095,
+       "formula_forever": 0.1095348646640564
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.0115,
+       "formula_forever": 0.01199788657697315
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0,
+       "formula_forever": 0.00014394928231391252
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 2.072139587869049e-08
+      }
+     ]
+    },
+    {
+     "name": "index plays, every round",
+     "share_played": 1.0,
+     "per_100_dealt": 1.124275,
+     "per_100_dealt_ci95": 0.0653139379838237,
+     "per_round": 0.01124275,
+     "variance": 4.441806013072437,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.581,
+       "formula_forever": 0.6027671746251293
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.2785,
+       "formula_forever": 0.28208109700064965
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.077,
+       "formula_forever": 0.07956974528508991
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0045,
+       "formula_forever": 0.006331344364734087
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 4.0085921464850075e-05
+      }
+     ]
+    },
+    {
+     "name": "index plays, sit down at +1",
+     "share_played": 0.2814518,
+     "per_100_dealt": 1.7999162499999999,
+     "per_100_dealt_ci95": 0.0578756587948931,
+     "per_round": 0.0179991625,
+     "variance": 3.4877049988992987,
+     "ruin": [
+      {
+       "bankroll": 100,
+       "sim_100k": 0.3425,
+       "formula_forever": 0.3562404463498008
+      },
+      {
+       "bankroll": 250,
+       "sim_100k": 0.078,
+       "formula_forever": 0.07574571434048033
+      },
+      {
+       "bankroll": 500,
+       "sim_100k": 0.0055,
+       "formula_forever": 0.0057374132409496485
+      },
+      {
+       "bankroll": 1000,
+       "sim_100k": 0.0,
+       "formula_forever": 3.291791069742435e-05
+      },
+      {
+       "bankroll": 2000,
+       "sim_100k": 0.0,
+       "formula_forever": 1.0835888446836041e-09
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

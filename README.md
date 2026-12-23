@@ -25,6 +25,7 @@ python wonging.py    # which count to sit down at, saves out/wonging.json
 python chart_wonging.py      # draws assets/wonging.png from those results (needs Playwright)
 python hopping.py    # watching 2 or 3 tables, saves results/hopping.json
 python chart_hopping.py      # draws assets/hopping.png from those results
+python everything.py   # all of it at once and the chance of going broke, saves results/everything.json
 python readme_numbers.py     # prints the simulation results quoted here, from the saved files
 python -m unittest discover -s tests -t .
 ```
@@ -86,6 +87,10 @@ A counter doesn't have to stick to one table. hopping.py lets them watch up to t
 
 At 4.5 decks one table makes 0.99 units per 100 rounds, two make 1.87 and three make 2.67. With three tables you're playing 60% of the time instead of 27%. This is the best case: walking takes no time and you never lose a count.
 
+## Everything at once
+
+The last run puts it together: a deep shoe, the changed plays and only sitting down at +1. At 5 of 6 decks that counter makes 1.80 units per 100 rounds dealt, about two and a half times what plain counting makes playing every round (0.73). With 500 minimum bets behind them they went broke 0.5% of the time in 100,000 rounds, against 14.6% for the plain counter.
+
 Full results are in THEORY.md.
 
 ## Interactive page
@@ -104,7 +109,7 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 
 ## Project layout
 ```
-blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py, hopping.py   the blackjack simulations, in the order they build on each other
+blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py, hopping.py, everything.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
 readme_numbers.py   prints the simulation results quoted here, and the tests fail if one stops matching
@@ -125,7 +130,7 @@ Other simulation output goes to out/, which isn't committed.
 - [x] Casinos that shuffle early, and only sitting down at good counts as the answer (Dec 12)
 - [x] Which count to sit down at, with buttons on the page (Dec 15)
 - [x] Table hopping: a counter who watches two or three tables and walks to whichever count is highest (Dec 23)
-- [ ] Everything at once: changed plays, a deep shoe and sitting down at +1, and how likely that counter is to go broke
+- [x] Everything at once: changed plays, a deep shoe and sitting down at +1, and how likely that counter is to go broke (Dec 23)
 
 ## Done on Dec 11
 - [x] Added splits to blackjack and a new game (roulette martingale)

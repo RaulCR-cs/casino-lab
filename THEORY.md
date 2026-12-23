@@ -184,4 +184,23 @@ Units won per 100 rounds:
 - +1 is still the best count to sit down at with 2 or 3 tables, at all four depths.
 - What this leaves out: time spent walking, mistakes from keeping three counts at once, tables that don't let you join mid-shoe, and a casino noticing someone who follows the good counts around. So the real gain would be smaller.
 
+## 11. Everything at once (Dec 23, 2026)
+- Why: each earlier section changed one thing. This one puts the deep shoe, the changed plays and sitting down at +1 together, and asks how likely that counter is to go broke.
+- How: 40,000,000 rounds at each of two depths. Every round is played twice from the same cards, with and without the changed plays. The bet is 1 unit up to a count of +1, then one more per count, up to 8. Then 2,000 made up bankrolls play 100,000 rounds each.
+
+| Decks dealt | How they play | Units per 100 rounds | Broke with 250 units | with 500 | with 1,000 |
+|---|---|---|---|---|---|
+| 4.5 of 6 | Plain counting, every round | +0.40 | 47.6% | 19.1% | 2.7% |
+| 4.5 of 6 | Sits down at +1 | +1.06 | 11.3% | 1.2% | 0.1% |
+| 4.5 of 6 | Changed plays, every round | +0.64 | 37.3% | 12.8% | 1.7% |
+| 4.5 of 6 | Changed plays, sits down at +1 | +1.26 | 8.6% | 0.9% | 0.0% |
+| 5 of 6 | Plain counting, every round | +0.73 | 39.2% | 14.6% | 2.2% |
+| 5 of 6 | Sits down at +1 | +1.46 | 10.9% | 1.1% | 0.0% |
+| 5 of 6 | Changed plays, every round | +1.12 | 27.9% | 7.7% | 0.4% |
+| 5 of 6 | Changed plays, sits down at +1 | +1.80 | 7.8% | 0.5% | 0.0% |
+
+- Sitting down at +1 cuts the risk far more than the changed plays do.
+- This run landed on the high side. A second one on other cards gave 0.67 instead of 0.73 for plain counting at 5 decks, and 1.72 instead of 1.80 for the best counter. So read the units to within about 0.1.
+- What this leaves out: the same things as section 10, plus betting mistakes and a casino asking a counter to leave.
+
 Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, `assets/hopping.png`, and the interactive page in `docs/`.

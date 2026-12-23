@@ -27,10 +27,21 @@ def quotes():
     one, two, three = hop[4.5]          # sit down at +1 with 1, 2 and 3 tables
     broke = next(r for r in bank["ruin"] if r["bankroll"] == 1000)
 
+    full = {d["decks_dealt"]: {w["name"]: w for w in d["ways"]} for d in load("results/everything.json")["depths"]}
+    best = full[5.0]["index plays, sit down at +1"]
+    plain = full[5.0]["basic strategy, every round"]
+
+    def broke_with(way, units):
+        return next(r["sim_100k"] for r in way["ruin"] if r["bankroll"] == units)
+
     def edge(decks):
         return f"{cut[decks]['spread']['per_unit_bet_pct']:+.2f}%"
 
     return [
+        f"At 5 of 6 decks that counter makes {best['per_100_dealt']:.2f} units per 100 rounds dealt",
+        f"what plain counting makes playing every round ({plain['per_100_dealt']:.2f})",
+        f"With 500 minimum bets behind them they went broke {broke_with(best, 500):.1%} of the time in 100,000 rounds, "
+        f"against {broke_with(plain, 500):.1%} for the plain counter.",
         f"Over {hands['hands'] // 10**6} million hands each, full basic strategy loses {basic:.2f}% of the first bet "
         f"per hand ({lose['full basic + surrender']:.2f}% with late surrender).",
         f"Copying the dealer loses {copy:.2f}%, about {copy / basic:.0f} times faster.",
@@ -62,6 +73,8 @@ def claims():
     cut = {d["decks_dealt"]: d for d in load("results/penetration.json")["depths"]}
     sit = {d["decks_dealt"]: {e["entry"]: e for e in d["entries"]} for d in load("docs/data/wonging.json")["depths"]}
     mid = sit[4.5]
+    deep = {w["name"]: w for w in load("results/everything.json")["depths"][1]["ways"]}
+    best, plain = deep["index plays, sit down at +1"], deep["basic strategy, every round"]
     return [
         ("the calculator's 0.43% is inside my margin of error", abs(-basic["mean"] - 0.43) < basic["ci95"]),
         ("about a million rounds before 95% of counters are ahead",
@@ -75,6 +88,8 @@ def claims():
             abs(w["per_100_dealt"] - d["entries"][2]["per_100_dealt"]) < w["per_100_dealt_ci95"]
             for hop in [load("results/hopping.json")]
             for w, d in zip(hop["walked"]["tables"], next(x for x in hop["depths"] if x["dealt"] == 0.75)["tables"]))),
+        ("all of it at once makes about two and a half times plain counting",
+         2.25 < best["per_100_dealt"] / plain["per_100_dealt"] < 2.75),
         ("waiting for +4 wins more per dollar", mid[4]["per_unit_bet_pct"] > mid[1]["per_unit_bet_pct"]),
     ]
 
