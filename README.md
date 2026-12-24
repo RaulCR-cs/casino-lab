@@ -10,7 +10,7 @@ Each experiment works out the answer in theory first, then simulates it to check
 
 ```
 pip install -r requirements.txt
-python dice.py       # re-roll game, the maths says you average 4.25
+python dice.py       # re-roll game, the math says you average 4.25
 python kelly.py      # how much to bet with an edge, saves out/kelly.png
 python blackjack.py  # full basic strategy (splits, surrender) vs copying the dealer, saves out/blackjack.png
 python roulette.py   # double your bet on red after every loss: theory vs simulation, saves out/roulette.png
@@ -119,6 +119,6 @@ docs/trainer.js  the count practice on the page
 docs/*.webp      smaller copies of the Blender banner and the three posters for the page
 tests/           unit tests, run on every push
 assets/          charts, posters and screenshots, including blackjack-page.png
-THEORY.md        the maths and full results for every experiment
+THEORY.md        the math and full results for every experiment
 ```
 Other simulation output goes to out/, which isn't committed.
