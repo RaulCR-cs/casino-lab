@@ -89,7 +89,7 @@ At 4.5 decks one table makes 0.99 units per 100 rounds, two make 1.87 and three 
 
 ## Everything at once
 
-The last run puts it together: a deep shoe, the changed plays and only sitting down at +1. At 5 of 6 decks that counter makes 1.80 units per 100 rounds dealt, about two and a half times what plain counting makes playing every round (0.73). With 500 minimum bets behind them they went broke 0.5% of the time in 100,000 rounds, against 14.6% for the plain counter.
+The last run puts it together: a deep shoe, the changed plays and only sitting down at +1. At 5 of 6 decks that counter makes 1.80 units per 100 rounds dealt, about two and a half times what plain counting makes playing every round (0.73). With 500 minimum bets behind them they went broke 0.55% of the time in 100,000 rounds, against 14.6% for the plain counter.
 
 Full results are in THEORY.md.
 

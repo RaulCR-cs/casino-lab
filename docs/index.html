@@ -562,19 +562,19 @@ function coinTool() {
       el("text", { x: L - 8, y: y(10 ** e) + 4, "text-anchor": "end" }, svg, labels[e]);
     }
     for (let i = 0; i <= N; i += W < 500 ? 500 : 250) el("text", { x: x(i), y: H - B + 18, "text-anchor": "middle" }, svg, i);
-    el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, W < 500 ? "round (log scale)" : "round (bankroll as a multiple of the start, log scale)");
+    el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, W < 500 ? "round (bankroll: log scale)" : "round (bankroll is a multiple of the start, on a log scale)");
     const line = q => { let d = ""; for (let i = 0; i <= N; i += 5) d += (i ? "L" : "M") + x(i).toFixed(1) + "," + y(q[i]).toFixed(1); return d; };
     paths.forEach(q => el("path", { d: line(q), fill: "none", stroke: C("wine-light"), "stroke-width": 1, opacity: .45 }, svg));
     el("path", { d: line(med), fill: "none", stroke: C("ink"), "stroke-width": 2 }, svg);
     const final = paths.map(q => q[N]);
     const below = final.filter(v => v < 1).length, broke = final.filter(v => v < 0.01).length;
-    const g = p * Math.log(1 + f) + (1 - p) * Math.log(1 - f);
+    const g = p * Math.log(1 + f) + (1 - p) * Math.log(1 - f), per = Math.expm1(g) * 100;
     const fmt = v => v >= 100 ? Math.round(v).toLocaleString() + "x" : v >= 0.01 ? v.toFixed(2) + "x" : "under 0.01x";
     $("#coinStats").innerHTML = `
       <div><b>${fmt(med[N])}</b><span>middle player's bankroll after 1,000 rounds</span></div>
       <div><b>${below}%</b><span>of players end below where they started</span></div>
       <div><b>${broke}%</b><span>lose 99% or more</span></div>
-      <div><b>${minus((g * 100 >= 0 ? "+" : "") + (g * 100).toFixed(2))}%</b><span>growth per round in theory</span></div>`;
+      <div><b>${minus((per >= 0 ? "+" : "") + per.toFixed(2))}%</b><span>typical growth per round in theory</span></div>`;
   }
   P.oninput = draw; F.oninput = draw;
   redraw.push(draw);

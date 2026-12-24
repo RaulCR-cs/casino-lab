@@ -40,7 +40,7 @@ def quotes():
     return [
         f"At 5 of 6 decks that counter makes {best['per_100_dealt']:.2f} units per 100 rounds dealt",
         f"what plain counting makes playing every round ({plain['per_100_dealt']:.2f})",
-        f"With 500 minimum bets behind them they went broke {broke_with(best, 500):.1%} of the time in 100,000 rounds, "
+        f"With 500 minimum bets behind them they went broke {broke_with(best, 500):.2%} of the time in 100,000 rounds, "
         f"against {broke_with(plain, 500):.1%} for the plain counter.",
         f"Over {hands['hands'] // 10**6} million hands each, full basic strategy loses {basic:.2f}% of the first bet "
         f"per hand ({lose['full basic + surrender']:.2f}% with late surrender).",
