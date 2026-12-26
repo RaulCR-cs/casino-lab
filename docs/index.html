@@ -154,6 +154,7 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
 #entry button,#depth button{min-width:40px;padding:7px 10px}
 }
 [hidden]{display:none !important}
+#who{display:flex;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -171,6 +172,7 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
     <nav aria-label="On this page">
       <a href="#counts">Counting</a>
       <a href="#wong">Sitting down</a>
+      <a href="#caught">Getting caught</a>
       <a href="#risk">Bankroll</a>
       <a href="#bets">Kelly bets</a>
       <a href="#play">Coin toss</a>
@@ -220,6 +222,21 @@ figure{margin-top:8px}nav{gap:0 12px;margin-top:6px}nav a{font-size:13px}figcapt
       <svg id="wongChart" viewBox="0 0 700 260" role="group" aria-label="Units won per 100 rounds dealt for each sit-down count"></svg>
       <div class="results" id="wongStats"></div>
       <p class="note" id="wongNote"></p>
+    </div>
+  </section>
+
+  <section id="caught">
+    <h2>Can the casino catch you?</h2>
+    <p class="sub">The casino keeps the same count you do. Each time a shoe ends, it scores how much more money you had out when the count was high. Pick a way of betting and watch one player's score.</p>
+    <div class="panel">
+      <div class="controls">
+        <div><label>How the player bets</label><div class="seg" id="who" role="group" aria-label="How the player bets"></div></div>
+        <button type="button" class="btn" id="watch-next">Next player</button>
+      </div>
+      <svg id="watch" viewBox="0 0 700 290" role="img" aria-label="One player's score climbing or not against the casino's alarm line"></svg>
+      <p class="count-line num" id="watch-now"></p>
+      <p class="count-line" id="watch-end" role="status"></p>
+      <p class="note">The shaded band holds 98 in 100 players who don't count. The dashed alarm line flags at most 1 in 100 of them over 5,000 rounds. Every line is a player from the simulation, at 4.5 of 6 decks.</p>
     </div>
   </section>
 
@@ -349,12 +366,12 @@ function barPath(x, w, y0, y1, r = 4) {
   return `M${x},${y0}V${y1 - r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 - r}V${y0}Z`;
 }
 
-Promise.all(["counting", "bankroll", "indexes", "wonging"].map(async name => {
+Promise.all(["counting", "bankroll", "indexes", "wonging", "surveillance"].map(async name => {
   const response = await fetch("data/" + name + ".json");
   if (!response.ok) throw new Error("Could not load " + name);
   return response.json();
 }))
-  .then(([counting, bankroll, indexes, wonging]) => {
+  .then(([counting, bankroll, indexes, wonging, surveillance]) => {
     const one = counting.buckets.find(row => row.tc === 1);
     if (one) $("#count-result").textContent = "At a true count of +1, the player's edge was " + pct(one.edge) + ".";
     tiles(counting, indexes);
@@ -363,6 +380,7 @@ Promise.all(["counting", "bankroll", "indexes", "wonging"].map(async name => {
     ruinTool(counting, bankroll);
     kellyTable(bankroll);
     coinTool();
+    casinoTool(surveillance);
   })
   .catch(() => {
     const alert = $("#load-error");
@@ -535,6 +553,83 @@ function kellyTable(b) {
       <td>${r.half_kelly_pct > 0 ? "$" + Math.round(m * r.half_kelly_pct / 100).toLocaleString() : "table minimum"}</td></tr>`).join("");
   }
   money.oninput = draw; draw();
+}
+
+function casinoTool(d) {
+  const kinds = [["spread", "Bets 1 to 8"], ["streak", "Follows streaks"], ["wong_flat", "Waits, bets 1"],
+                 ["chase", "Doubles after losing"], ["drift", "Comes and goes"]];
+  const row = Object.fromEntries(d.styles.map(r => [r.key, r]));
+  const svg = $("#watch"), line = d.lines.table, END = 2000, LO = -4, HI = 6;
+  let kind = "spread", n = 0, frame = 0;
+
+  function draw(upto) {
+    const p = d.samples[kind][n], H = 290, L = 30, R = 8, T = 10, B = 44, W = fit(svg, H);
+    const x = r => L + r / END * (W - L - R);
+    const y = v => T + (HI - Math.max(LO, Math.min(HI, v))) / (HI - LO) * (H - T - B);
+    const t = d.trace;
+    const band = t.rounds.map((r, i) => `${x(r)},${y(t.ordinary_high[i])}`)
+      .concat(t.rounds.map((r, i) => `${x(r)},${y(t.ordinary_low[i])}`).reverse()).join(" ");
+    el("polygon", { points: band, fill: C("wine"), opacity: .13 }, svg);
+    for (let v = LO; v <= HI; v += 2) {
+      el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? C("ink2") : C("grid") }, svg);
+      el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg, minus(v));
+    }
+    for (let r = 0; r <= END; r += W < 500 ? 1000 : 500)
+      el("text", { x: x(r), y: H - B + 18, "text-anchor": r === END ? "end" : "middle" }, svg, r.toLocaleString());
+    el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, "rounds watched");
+    el("line", { x1: L, x2: W - R, y1: y(line), y2: y(line), stroke: C("ink"), "stroke-width": 1.5, "stroke-dasharray": "6 5" }, svg);
+    el("text", { x: W - R, y: y(line) - 7, "text-anchor": "end" }, svg, "alarm line");
+
+    const last = p.rounds[p.rounds.length - 1], stop = Math.min(END, last);
+    const seen = p.rounds.map((r, i) => [r, p.score[i]]).filter(([r]) => r <= upto);
+    const done = upto >= stop;
+    if (seen.length) {
+      const [r, z] = seen[seen.length - 1];
+      el("path", { d: "M" + seen.map(([a, b]) => `${x(a).toFixed(1)},${y(b).toFixed(1)}`).join("L"), fill: "none",
+                   stroke: C("wine"), "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+      el("circle", { cx: x(r), cy: y(z), r: done && p.caught ? 7 : 4, fill: done && p.caught ? C("gold") : C("wine") }, svg);
+      $("#watch-now").textContent = `Player ${n + 1} of ${d.samples[kind].length}. Round ${r.toLocaleString()}, score ${minus(z.toFixed(1))}.`;
+    } else $("#watch-now").textContent = "The casino waits for 5 shoes before it judges anyone.";
+
+    const s = row[kind].table;
+    let end = "";
+    if (done && p.caught)
+      end = `Flagged at round ${last.toLocaleString()}. Half of the players who bet this way were flagged by round ${Math.round(s.median_rounds).toLocaleString()}.`;
+    else if (done)
+      end = `Not flagged. Of ${d.players.toLocaleString()} players who bet this way, ${(s.flagged * 100).toFixed(2)}% ever were in ${d.rounds.toLocaleString()} rounds.`;
+    if (done && kind === "wong_flat") end += " A camera that only looks at bet sizes would never flag them.";
+    if ($("#watch-end").textContent !== end) $("#watch-end").textContent = end;
+  }
+
+  function play() {
+    cancelAnimationFrame(frame);
+    const p = d.samples[kind][n], stop = Math.min(END, p.rounds[p.rounds.length - 1]);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(END);
+    const ms = Math.max(1200, Math.min(3000, stop * 3));
+    let start;
+    const tick = now => {
+      start ??= now;
+      const part = Math.min(1, (now - start) / ms);
+      draw(part * stop);
+      if (part < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  kinds.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.dataset.kind = key;
+    b.setAttribute("aria-pressed", key === kind);
+    b.onclick = () => {
+      kind = key; n = 0;
+      $("#who").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+      play();
+    };
+    $("#who").appendChild(b);
+  });
+  $("#watch-next").onclick = () => { n = (n + 1) % d.samples[kind].length; play(); };
+  redraw.push(() => { cancelAnimationFrame(frame); draw(END); });
+  draw(END);
 }
 
 function coinTool() {

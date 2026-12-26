@@ -221,10 +221,10 @@ Units won per 100 rounds:
 
 | Non-counter (on other cards) | Ever flagged |
 |---|---|
-| Random bets from 1 to 8 | 0.2% |
-| Doubles after a win | 0.1% |
-| Doubles after a loss | 0.6% |
-| 1 unit, gets up and sits back down at random | 0.2% |
+| Random bets from 1 to 8 | 0.22% |
+| Doubles after a win | 0.15% |
+| Doubles after a loss | 0.60% |
+| 1 unit, gets up and sits back down at random | 0.25% |
 
 - Every counter in every row above was flagged within 5,000 rounds.
 - The streak counter only raises the bet after a win and only lowers it after a loss, so it looks like someone riding luck. That delays the flag by about 90 rounds.

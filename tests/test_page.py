@@ -1,7 +1,10 @@
+import json
 import pathlib
+import re
 import unittest
 
-PAGE = (pathlib.Path(__file__).parent.parent / "docs" / "index.html").read_text(encoding="utf-8")
+DOCS = pathlib.Path(__file__).parent.parent / "docs"
+PAGE = (DOCS / "index.html").read_text(encoding="utf-8")
 
 
 class CoinTool(unittest.TestCase):
@@ -11,6 +14,15 @@ class CoinTool(unittest.TestCase):
     def test_the_axis_note_says_the_bankroll_is_the_log_part(self):
         self.assertNotIn("round (log scale)", PAGE)
         self.assertNotIn("start, log scale)", PAGE)
+
+
+class CasinoTool(unittest.TestCase):
+    def test_every_button_has_sample_players_to_show(self):
+        data = json.loads((DOCS / "data" / "surveillance.json").read_text())
+        buttons = re.findall(r'\["(\w+)", "[^"]+"\]', PAGE.split("function casinoTool")[1].split("const row")[0])
+        self.assertEqual(len(buttons), 5)
+        for key in buttons:
+            self.assertTrue(data["samples"][key], key)
 
 
 if __name__ == "__main__":
