@@ -37,7 +37,19 @@ def quotes():
     def edge(decks):
         return f"{cut[decks]['spread']['per_unit_bet_pct']:+.2f}%"
 
+    watched = load("results/surveillance.json")
+    seen = {r["key"]: r for r in watched["styles"]}
+
+    def half_by(key):
+        return f"{seen[key]['table']['median_rounds']:.0f}"
+
     return [
+        f"Half the counters betting 1 to 8 are flagged within {half_by('spread')} rounds. Judging the same players on "
+        f"their winnings alone would take about {round(watched['rounds_from_winnings'], -5):,.0f} rounds.",
+        f"Betting only 1 to 2 got caught sooner ({half_by('small')} rounds) and lost money.",
+        f"pushed it to {half_by('streak')} rounds, and making 1 bet in 10 random pushed it to {half_by('cover')} while "
+        f"cutting earnings from {seen['spread']['per_100_dealt']:.2f} to {seen['cover']['per_100_dealt']:.2f} units per 100 rounds.",
+        f"half are flagged by round {half_by('wong_flat')}.",
         f"At 5 of 6 decks that counter makes {best['per_100_dealt']:.2f} units per 100 rounds dealt",
         f"what plain counting makes playing every round ({plain['per_100_dealt']:.2f})",
         f"With 500 minimum bets behind them they went broke {broke_with(best, 500):.2%} of the time in 100,000 rounds, "
@@ -75,7 +87,15 @@ def claims():
     mid = sit[4.5]
     deep = {w["name"]: w for w in load("results/everything.json")["depths"][1]["ways"]}
     best, plain = deep["index plays, sit down at +1"], deep["basic strategy, every round"]
+    seen = {r["key"]: r for r in load("results/surveillance.json")["styles"]}
+    spread, small = seen["spread"], seen["small"]
     return [
+        ("betting 1 to 2 gets caught sooner and loses money",
+         small["table"]["median_rounds"] < spread["table"]["median_rounds"] and small["per_100_dealt"] < 0),
+        ("a casino that only looks at bet sizes has nothing to see on the flat player",
+         seen["wong_flat"]["bets"]["flagged"] == 0),
+        ("no kind of gambler who doesn't count crosses the line more than 1 time in 100",
+         all(r[cam]["flagged"] <= 0.01 for r in seen.values() if r["kind"] == "ordinary" for cam in ("table", "bets"))),
         ("the calculator's 0.43% is inside my margin of error", abs(-basic["mean"] - 0.43) < basic["ci95"]),
         ("about a million rounds before 95% of counters are ahead",
          0.9e6 < count["spreads"]["1-8"]["rounds_to_95pct_ahead"] < 1.1e6),

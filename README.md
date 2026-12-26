@@ -26,6 +26,8 @@ python chart_wonging.py      # draws assets/wonging.png from those results (need
 python hopping.py    # watching 2 or 3 tables, saves results/hopping.json
 python chart_hopping.py      # draws assets/hopping.png from those results
 python everything.py   # all of it at once and the chance of going broke, saves results/everything.json
+python surveillance.py # how fast the casino spots each kind of counter, saves results/surveillance.json
+python chart_surveillance.py # draws assets/surveillance.png from those results (needs Playwright)
 python readme_numbers.py     # prints the simulation results quoted here, from the saved files
 python -m unittest discover -s tests -t .
 ```
@@ -91,6 +93,21 @@ At 4.5 decks one table makes 0.99 units per 100 rounds, two make 1.87 and three 
 
 The last run puts it together: a deep shoe, the changed plays and only sitting down at +1. At 5 of 6 decks that counter makes 1.80 units per 100 rounds dealt, about two and a half times what plain counting makes playing every round (0.73). With 500 minimum bets behind them they went broke 0.55% of the time in 100,000 rounds, against 14.6% for the plain counter.
 
+## Can the casino tell?
+
+Yes, and much faster than your winnings would give you away. surveillance.py gives the casino the same count I keep and scores each player on whether more of their money is out when the count is high. Half the counters betting 1 to 8 are flagged within 566 rounds. Judging the same players on their winnings alone would take about 700,000 rounds.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/surveillance-dark.png">
+  <img alt="The casino's score for two card counters climbing past the alarm line, while ordinary gamblers stay below it" src="assets/surveillance.png" width="600">
+</picture>
+
+Disguises didn't help much. Betting only 1 to 2 got caught sooner (482 rounds) and lost money. Moving the bet the way the last hand went pushed it to 658 rounds, and making 1 bet in 10 random pushed it to 647 while cutting earnings from 0.33 to 0.13 units per 100 rounds.
+
+One disguise did work, against a weaker camera. A player who bets 1 unit every time and only sits down at +1 never changes their bet, so a casino that only looks at bet sizes has nothing to see. Once it also counts the rounds they stand and watch, half are flagged by round 396.
+
+The alarm line is set so that no kind of gambler who doesn't count crosses it more than 1 time in 100. This casino never miscounts and never looks away, so it does better than real staff would.
+
 Full results are in THEORY.md.
 
 ## Interactive page
@@ -107,13 +124,20 @@ The [interactive page](https://raulcr-cs.github.io/casino-lab/) ([source](docs/i
 
 ![Re-roll a die](assets/dice.png)
 
+## Next steps
+
+- [x] Let the casino watch the counter and see how long they last
+- [ ] Look for the bet pattern that wins the most before the casino flags it
+- [ ] Let the casino watch how hands are played too, since changing a play at a high count can give you away
+- [ ] Two players sharing one count, where neither one's bets look odd alone
+
 ## Project layout
 ```
-blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py, hopping.py, everything.py   the blackjack simulations, in the order they build on each other
+blackjack.py, counting.py, indexes.py, bankroll.py, penetration.py, wonging.py, hopping.py, everything.py, surveillance.py   the blackjack simulations, in the order they build on each other
 dice.py, kelly.py, roulette.py   smaller experiments
 chart_*.py       draw the README charts from saved results
 readme_numbers.py   prints the simulation results quoted here, and the tests fail if one stops matching
-results/         the saved blackjack and early shuffle results
+results/         saved results for blackjack, early shuffles, table hopping, the combined run and the casino
 docs/            the interactive page, its JSON results and the link preview
 docs/trainer.js  the count practice on the page
 docs/*.webp      smaller copies of the Blender banner and the three posters for the page

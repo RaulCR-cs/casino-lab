@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<rect width="400" height="460" fill="#efdfe3"/>
+<text x="16.0" y="24.0" font-size="15" font-weight="600" text-anchor="start" fill="#240a13">Can the casino spot a card counter?</text>
+<text x="16.0" y="43.0" font-size="11.5" font-weight="400" text-anchor="start" fill="#5e2d3a">Casino's score for the middle player of 4,000. The score grows</text>
+<text x="16.0" y="59.0" font-size="11.5" font-weight="400" text-anchor="start" fill="#5e2d3a">when more money is out at high counts. Over the line is flagged.</text>
+<line x1="34" x2="388" y1="330.0" y2="330.0" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="334.0" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">-4</text>
+<line x1="34" x2="388" y1="291.5" y2="291.5" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="295.5" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">-2</text>
+<line x1="34" x2="388" y1="253.1" y2="253.1" stroke="#cfb2ba" stroke-width="1"/>
+<text x="28.0" y="257.1" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">0</text>
+<line x1="34" x2="388" y1="214.6" y2="214.6" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="218.6" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">2</text>
+<line x1="34" x2="388" y1="176.2" y2="176.2" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="180.2" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">4</text>
+<line x1="34" x2="388" y1="137.7" y2="137.7" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="141.7" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">6</text>
+<line x1="34" x2="388" y1="99.2" y2="99.2" stroke="#e0c6cd" stroke-width="1"/>
+<text x="28.0" y="103.2" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">8</text>
+<text x="34.0" y="346.0" font-size="11" font-weight="400" text-anchor="middle" fill="#5e2d3a">0</text>
+<text x="122.5" y="346.0" font-size="11" font-weight="400" text-anchor="middle" fill="#5e2d3a">500</text>
+<text x="211.0" y="346.0" font-size="11" font-weight="400" text-anchor="middle" fill="#5e2d3a">1,000</text>
+<text x="299.5" y="346.0" font-size="11" font-weight="400" text-anchor="middle" fill="#5e2d3a">1,500</text>
+<text x="388.0" y="346.0" font-size="11" font-weight="400" text-anchor="end" fill="#5e2d3a">2,000</text>
+<text x="211.0" y="362.0" font-size="11" font-weight="400" text-anchor="middle" fill="#5e2d3a">rounds watched</text>
+<polygon points="87.1,208.0 95.9,207.8 104.8,208.0 113.7,208.0 122.5,208.0 131.4,207.6 140.2,207.8 149.1,207.2 157.9,207.6 166.8,207.2 175.6,207.1 184.4,207.5 193.3,207.2 202.2,207.5 211.0,207.1 219.8,207.1 228.7,207.8 237.5,207.7 246.4,207.7 255.2,207.8 264.1,207.4 273.0,207.8 281.8,207.8 290.6,207.0 299.5,206.8 308.4,207.1 317.2,207.0 326.1,206.9 334.9,206.9 343.8,206.8 352.6,206.9 361.4,206.3 370.3,206.7 379.1,206.5 388.0,207.1 388.0,299.0 379.1,299.2 370.3,299.4 361.4,299.0 352.6,298.9 343.8,299.0 334.9,298.8 326.1,299.4 317.2,299.6 308.4,299.6 299.5,299.3 290.6,299.2 281.8,298.9 273.0,298.5 264.1,298.7 255.2,298.7 246.4,298.4 237.5,299.0 228.7,298.8 219.8,298.7 211.0,298.6 202.2,298.2 193.3,298.2 184.4,298.2 175.6,298.4 166.8,298.1 157.9,298.5 149.1,298.7 140.2,299.2 131.4,298.7 122.5,298.0 113.7,298.2 104.8,297.9 95.9,297.6 87.1,297.4" fill="#cfb2ba" fill-opacity="0.55"><title>98 in 100 ordinary gamblers are in here</title></polygon>
+<text x="237.5" y="286.9" font-size="11" font-weight="400" text-anchor="middle" fill="#240a13">98 in 100 ordinary gamblers</text>
+<line x1="34" x2="388" y1="183.5" y2="183.5" stroke="#240a13" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="388.0" y="197.5" font-size="11" font-weight="400" text-anchor="end" fill="#240a13">alarm line</text>
+<polyline points="87.1,203.6 95.9,197.9 104.8,194.2 113.7,191.0 122.5,187.8 131.4,185.3 140.2,182.7 149.1,179.5 157.9,175.8 166.8,173.0 175.6,170.7 184.4,168.5 193.3,166.4 202.2,163.7 211.0,161.0 219.8,158.3 228.7,156.1 237.5,154.3 246.4,152.3 255.2,150.4 264.1,148.3 273.0,145.9 281.8,143.8 290.6,141.7 299.5,140.0 308.4,138.4 317.2,136.7 326.1,134.9 334.9,132.7 343.8,130.8 352.6,129.0 361.4,127.5 370.3,126.2 379.1,124.6 388.0,122.9" fill="none" stroke="#a3324f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.1,196.0 95.9,188.4 104.8,183.3 113.7,179.1 122.5,175.6 131.4,172.0 140.2,168.8 149.1,164.8 157.9,160.0 166.8,156.6 175.6,153.5 184.4,151.0 193.3,148.1 202.2,145.0 211.0,142.0 219.8,138.6 228.7,135.7 237.5,133.2 246.4,131.0 255.2,128.7 264.1,126.0 273.0,123.1 281.8,120.1 290.6,117.9 299.5,115.8 308.4,113.7 317.2,111.6 326.1,109.4 334.9,106.7 343.8,104.2 352.6,102.0 361.4,100.1 370.3,98.4 379.1,96.6 388.0,94.3" fill="none" stroke="#a07820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="87.1,253.1 95.9,253.1 104.8,253.1 113.7,253.1 122.5,253.1 131.4,253.1 140.2,253.1 149.1,253.1 157.9,253.1 166.8,253.1 175.6,253.1 184.4,253.1 193.3,253.1 202.2,253.1 211.0,253.1 219.8,253.1 228.7,253.1 237.5,253.1 246.4,253.1 255.2,253.1 264.1,253.1 273.0,253.1 281.8,253.1 290.6,253.1 299.5,253.1 308.4,253.1 317.2,253.1 326.1,253.1 334.9,253.1 343.8,253.1 352.6,253.1 361.4,253.1 370.3,253.1 379.1,253.1 388.0,253.1" fill="none" stroke="#a07820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4"/>
+<text x="290.6" y="93.5" font-size="11" font-weight="400" text-anchor="end" fill="#240a13">waits for +1, never changes bet</text>
+<text x="388.0" y="153.9" font-size="11" font-weight="400" text-anchor="end" fill="#240a13">bets 1 to 8</text>
+<text x="237.5" y="246.1" font-size="11" font-weight="400" text-anchor="middle" fill="#240a13">that same player, bet sizes only</text>
+<line x1="16" x2="36" y1="382" y2="382" stroke="#a3324f" stroke-width="2"/>
+<text x="44.0" y="386.0" font-size="11" font-weight="400" text-anchor="start" fill="#5e2d3a">bets 1 to 8 with the count: half flagged by round 566</text>
+<line x1="16" x2="36" y1="399" y2="399" stroke="#a07820" stroke-width="2"/>
+<text x="44.0" y="403.0" font-size="11" font-weight="400" text-anchor="start" fill="#5e2d3a">bets 1 unit at +1 or more: half flagged by round 396</text>
+<line x1="16" x2="36" y1="416" y2="416" stroke="#a07820" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="44.0" y="420.0" font-size="11" font-weight="400" text-anchor="start" fill="#5e2d3a">a camera that skips the rounds they sit out: 0% flagged</text>
+<text x="16.0" y="442.0" font-size="10.5" font-weight="400" text-anchor="start" fill="#5e2d3a">6 decks, 4.5 dealt. The line flags at most 1 ordinary gambler in 100.</text>
+</svg>

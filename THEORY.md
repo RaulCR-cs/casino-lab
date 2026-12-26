@@ -204,4 +204,34 @@ Units won per 100 rounds:
 - This run landed on the high side. A second one on other cards gave 0.67 instead of 0.73 for plain counting at 5 decks, and 1.72 instead of 1.80 for the best counter. So read the units to within about 0.1.
 - What this leaves out: the same things as section 10, plus betting mistakes and a casino asking a counter to leave.
 
-Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, `assets/hopping.png`, and the interactive page in `docs/`.
+## 12. Can the casino tell? (Dec 26, 2026)
+- Why: the last three sections each end by saying a casino might notice. This one measures how fast it would.
+- The casino's test: it sees every card, so it keeps the same count. After each shoe it adds up (bet minus the player's average bet) times the true count over every round, which is above zero when more money was out at high counts. It divides that by the noise the total would have if the bets ignored the cards.
+- The noise: inside a shoe the expected true count after the next round is about the count now (a martingale). So the count can be written as the sum of its moves since the shuffle, and the total as each move times the bets still to come in that shoe. The moves don't correlate with each other, so their variances add. How much the count moves at each point of a shoe comes from the cards alone.
+- Setup: 4,000 players of each kind play 5,000 rounds at 4.5 of 6 decks, with full basic strategy. Nobody is judged before 5 finished shoes. The alarm line, 3.62, is the lowest one that no kind of non-counter crosses more than 1 time in 100.
+
+| How the counter bets | Half flagged by round | 95% flagged by | Units won before the flag | Units per 100 rounds dealt |
+|---|---|---|---|---|
+| 1 to 8 with the count | 566 | 966 | +1.92 | +0.33 |
+| 1 to 2 with the count | 482 | 835 | -0.58 | -0.12 |
+| 1 to 8, moves only with the streak | 658 | 1,135 | +1.61 | +0.23 |
+| 1 to 8, 1 bet in 10 at random | 647 | 1,182 | +0.91 | +0.13 |
+| Sits down at +1, 1 to 8 | 477 | 744 | +4.73 | +0.99 |
+| Sits down at +1, never changes the bet | 396 | 651 | +1.29 | +0.31 |
+
+| Non-counter (on other cards) | Ever flagged |
+|---|---|
+| Random bets from 1 to 8 | 0.2% |
+| Doubles after a win | 0.1% |
+| Doubles after a loss | 0.6% |
+| 1 unit, gets up and sits back down at random | 0.2% |
+
+- Every counter in every row above was flagged within 5,000 rounds.
+- The streak counter only raises the bet after a win and only lowers it after a loss, so it looks like someone riding luck. That delays the flag by about 90 rounds.
+- A camera that looks at bets and ignores the rounds you stand out changes one player completely. Flat betting from +1 is never flagged, because every bet they make is the same, and they win 15.4 units over the 5,000 rounds. The same camera takes 1,525 rounds (half) to flag the 1 to 8 player who sits down at +1.
+- Judged on winnings alone, the 1 to 8 counter would take about 700,000 rounds to stand out by the same margin. That one is from a formula, not a simulation.
+- Doubling after a loss looks a little like counting. The true count rose by 0.049 on average after a lost round and fell by 0.039 after a won one (959,395 and 828,294 rounds), so the bigger bets land on slightly higher counts.
+- Check on the noise formula: for 4,000 players of each non-counter kind, the spread of the scores was between 0.98 and 1.02 after 5, 25 and 100 shoes, where it should be 1.
+- What this leaves out: the casino here never miscounts and never looks away, and it doesn't look at how hands are played. The counter never miscounts either. The four non-counters are made up, and a real crowd would be more mixed, which would move the line.
+
+Charts: `assets/kelly.png`, `assets/blackjack.png`, `assets/counting.png`, `assets/roulette.png`, `assets/penetration.png`, `assets/wonging.png`, `assets/hopping.png`, `assets/surveillance.png`, and the interactive page in `docs/`.
