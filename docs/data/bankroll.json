@@ -88,33 +88,33 @@
  ],
  "spread_1_8": {
   "per_round": 0.003052275,
-  "variance": 3.4251621165277504
+  "variance": 3.4189437211173246
  },
  "ruin": [
   {
    "bankroll": 100,
    "sim_100k": 0.78,
-   "formula_forever": 0.8367527934495288
+   "formula_forever": 0.8364815959456666
   },
   {
    "bankroll": 250,
    "sim_100k": 0.505,
-   "formula_forever": 0.6404613511762173
+   "formula_forever": 0.639942532170141
   },
   {
    "bankroll": 500,
    "sim_100k": 0.2335,
-   "formula_forever": 0.4101907423504659
+   "formula_forever": 0.40952644448033193
   },
   {
    "bankroll": 1000,
    "sim_100k": 0.033,
-   "formula_forever": 0.16825644511002627
+   "formula_forever": 0.1677119087287024
   },
   {
    "bankroll": 2000,
    "sim_100k": 0.0,
-   "formula_forever": 0.028310231321063282
+   "formula_forever": 0.0281272843294246
   }
  ],
  "after_100k": {

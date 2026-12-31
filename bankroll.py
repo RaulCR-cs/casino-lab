@@ -65,7 +65,9 @@ def main():
 
     units = np.clip(np.floor(tcs), 1, 8)
     won = units * res
-    mu, var = big["spreads"]["1-8"]["per_round"], won.var()
+    spread = big["spreads"]["1-8"]
+    # same mean and swing as the page curve, so both give one answer
+    mu, var = spread["per_round"], spread["sd_per_round"] ** 2
     won = won - won.mean() + mu
     formula = {b: float(np.exp(-2 * mu * b / var)) for b in BANKROLLS}
     sim, final = ruin(won, BANKROLLS, np.random.default_rng(3))

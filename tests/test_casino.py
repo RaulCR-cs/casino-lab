@@ -1,3 +1,6 @@
+import json
+import math
+import pathlib
 import unittest
 
 import numpy as np
@@ -76,6 +79,15 @@ class Bankroll(unittest.TestCase):
     def test_constant_returns_cannot_size_a_positive_bet(self):
         with self.assertRaisesRegex(ValueError, "count 3"):
             kelly_table(np.array([3.2, 3.5]), np.ones(2), {3: 1.5})
+
+
+class SavedRuin(unittest.TestCase):
+    def test_saved_formula_matches_the_page_curve(self):
+        data = pathlib.Path(__file__).resolve().parents[1] / "docs" / "data"
+        spread = json.loads((data / "counting.json").read_text())["spreads"]["1-8"]
+        for row in json.loads((data / "bankroll.json").read_text())["ruin"]:
+            curve = math.exp(-2 * spread["per_round"] * row["bankroll"] / spread["sd_per_round"] ** 2)
+            self.assertAlmostEqual(row["formula_forever"], curve, places=9)
 
 
 class Simulation(unittest.TestCase):
